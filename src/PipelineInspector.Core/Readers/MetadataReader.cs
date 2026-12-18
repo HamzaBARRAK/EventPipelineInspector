@@ -68,9 +68,22 @@ namespace PipelineInspector.Core.Readers
                     var response = (RetrieveEntityResponse)context.Execute("Metadata", new RetrieveEntityRequest
                     {
                         LogicalName = e,
-                        EntityFilters = EntityFilters.Attributes,
+                        EntityFilters = EntityFilters.Attributes | EntityFilters.Relationships,
                         RetrieveAsIfPublished = false
                     }, ct);
+                    relationships[e] = (response.EntityMetadata.OneToManyRelationships ?? new OneToManyRelationshipMetadata[0])
+                        .Where(r => r.CascadeConfiguration != null && !string.Equals(r.ReferencingEntity, e, StringComparison.OrdinalIgnoreCase))
+                        .Select(r => new RelationshipCascade
+                        {
+                            SchemaName = r.SchemaName,
+                            ReferencedEntity = r.ReferencedEntity,
+                            ReferencingEntity = r.ReferencingEntity,
+                            ReferencingAttribute = r.ReferencingAttribute,
+                            Assign = r.CascadeConfiguration.Assign?.ToString(),
+                            Delete = r.CascadeConfiguration.Delete?.ToString()
+                        })
+                        .Where(r => r.CascadesAssign || r.CascadesDelete || r.RemovesLinkOnDelete || r.RestrictsDelete)
+                        .ToList();
                     return response.EntityMetadata.Attributes
                         .Where(a => a.AttributeOf == null)
                         .Select(a => new ColumnInfo
@@ -93,6 +106,16 @@ namespace PipelineInspector.Core.Readers
                     return new List<ColumnInfo>();
                 }
             });
+        }
+
+        private readonly ConcurrentDictionary<string, List<RelationshipCascade>> relationships = new ConcurrentDictionary<string, List<RelationshipCascade>>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>1:N relationships where the table is the parent, with a cascade (loaded with the columns).</summary>
+        public List<RelationshipCascade> Relationships(string entity, CancellationToken ct = default)
+        {
+            if (string.IsNullOrEmpty(entity) || entity == "*" || entity == "none") return new List<RelationshipCascade>();
+            if (!relationships.ContainsKey(entity)) Columns(entity, ct);
+            return relationships.TryGetValue(entity, out var list) ? list : new List<RelationshipCascade>();
         }
 
         /// <summary>Lets an offline snapshot pre-fill the cache.</summary>

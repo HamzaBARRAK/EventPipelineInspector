@@ -15,6 +15,8 @@ namespace PipelineInspector.XTB.Forms
         private readonly TextBox others = new TextBox { Dock = DockStyle.Top };
         private readonly TextBox creates = new TextBox { Dock = DockStyle.Top };
         private readonly TextBox notes = new TextBox { Dock = DockStyle.Top };
+        private readonly CheckBox depthGuard = new CheckBox { Dock = DockStyle.Top, AutoSize = true };
+        private readonly CheckBox preImageGuard = new CheckBox { Dock = DockStyle.Top, AutoSize = true };
         private readonly string entity;
 
         public AnnotationForm(EventNode node, IEnumerable<ColumnInfo> tableColumns, PluginAnnotation existing)
@@ -33,6 +35,10 @@ namespace PipelineInspector.XTB.Forms
                 .Select(kv => $"{kv.Key}: {string.Join(", ", kv.Value)}"));
             creates.Text = string.Join(", ", existing?.Creates ?? node.CreatesRecords);
             notes.Text = existing?.Notes;
+            depthGuard.Text = L.T("Ui.GuardDepth");
+            preImageGuard.Text = L.T("Ui.GuardPreImage");
+            depthGuard.Checked = existing?.Guards.Contains("depth") ?? node.HasDepthGuard;
+            preImageGuard.Checked = existing?.Guards.Contains("preimage") ?? node.ComparesPreImage;
 
             var ok = new Button { Text = "OK", DialogResult = DialogResult.OK, AutoSize = true };
             var cancel = new Button { Text = L.T("Ui.Cancel"), DialogResult = DialogResult.Cancel, AutoSize = true };
@@ -41,7 +47,9 @@ namespace PipelineInspector.XTB.Forms
             AcceptButton = ok;
             CancelButton = cancel;
 
-            var bottom = new Panel { Dock = DockStyle.Bottom, Height = 150, Padding = new Padding(4) };
+            var bottom = new Panel { Dock = DockStyle.Bottom, Height = 200, Padding = new Padding(4) };
+            bottom.Controls.Add(preImageGuard);
+            bottom.Controls.Add(depthGuard);
             bottom.Controls.Add(notes);
             bottom.Controls.Add(new Label { Text = L.T("Ui.Notes"), Dock = DockStyle.Top, AutoSize = true });
             bottom.Controls.Add(creates);
@@ -58,6 +66,8 @@ namespace PipelineInspector.XTB.Forms
         public PluginAnnotation Result()
         {
             var a = new PluginAnnotation { Notes = string.IsNullOrWhiteSpace(notes.Text) ? null : notes.Text.Trim() };
+            if (depthGuard.Checked) a.Guards.Add("depth");
+            if (preImageGuard.Checked) a.Guards.Add("preimage");
             a.Writes[entity] = columns.CheckedItems.Cast<Item>().Select(i => i.Column.LogicalName).ToList();
             foreach (var part in others.Text.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
             {

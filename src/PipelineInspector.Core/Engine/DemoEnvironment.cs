@@ -45,8 +45,17 @@ namespace PipelineInspector.Core.Engine
             {
                 n.Solutions = core; n.SolutionIds = coreIds; n.IsManaged = true;
                 n.Statistics = new ExecutionStatistics { AverageExecuteTimeMs = 45, ExecuteCount = 12000, FailureCount = 30 };
+                n.WritesSource = WritesSource.AssemblyScan; // read in the assembly: writes nothing
             });
             Workflow(s, "account", "Update", true, Stages.PreOperation, 1, "Recalcul du segment", new[] { "revenue" }, writes: new[] { "customertypecode" });
+            // "Update record" step inside "If revenue > 1,000,000".
+            var segment = s.Nodes.Last();
+            segment.WriteGroups.Add(new WriteGroup
+            {
+                Entity = "account",
+                Columns = { "customertypecode" },
+                Condition = ConditionNode.Compare("revenue", "GreaterThan", "1000000")
+            });
             Plugin(s, "account", "Update", Stages.PreOperation, 2, "Contoso.Plugins.Account.CalculateCreditLimit", new[] { "revenue", "numberofemployees" }, n =>
             {
                 n.Writes = new List<string> { "creditlimit" };
@@ -130,7 +139,17 @@ namespace PipelineInspector.Core.Engine
                 n.WritesOtherTables["account"] = new List<string> { "revenue" };
                 n.WritesSource = WritesSource.Annotation;
             });
-            Plugin(s, "task", "Create", Stages.PostOperation, 1, "Contoso.Plugins.Task.AssignToQueue", Array.Empty<string>(), _ => { });
+            Plugin(s, "task", "Create", Stages.PostOperation, 1, "Contoso.Plugins.Task.AssignToQueue", Array.Empty<string>(), n => n.WritesSource = WritesSource.AssemblyScan);
+            Plugin(s, "contact", "Assign", Stages.PostOperation, 1, "Contoso.Plugins.Contact.NotifyNewOwner", Array.Empty<string>(), n => n.WritesSource = WritesSource.AssemblyScan);
+
+            // Account → contacts: owner and deletion cascade to the contacts of the account.
+            s.Relationships["account"] = new List<RelationshipCascade>
+            {
+                new RelationshipCascade { SchemaName = "contact_customer_accounts", ReferencedEntity = "account", ReferencingEntity = "contact", ReferencingAttribute = "parentcustomerid", Assign = "Cascade", Delete = "Cascade" },
+                new RelationshipCascade { SchemaName = "Account_Tasks", ReferencedEntity = "account", ReferencingEntity = "task", ReferencingAttribute = "regardingobjectid", Assign = "Cascade", Delete = "Cascade" }
+            };
+            s.Relationships["contact"] = new List<RelationshipCascade>();
+            s.Relationships["task"] = new List<RelationshipCascade>();
 
             s.Columns["account"] = new[]
             {

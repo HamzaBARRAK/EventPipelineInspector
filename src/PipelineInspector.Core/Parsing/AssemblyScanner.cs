@@ -26,6 +26,12 @@ namespace PipelineInspector.Core.Parsing
         /// <summary>Methods of IOrganizationService called (Update, Create, Delete, Execute...).</summary>
         public HashSet<string> ServiceCalls { get; } = new HashSet<string>(StringComparer.Ordinal);
 
+        /// <summary>The code reads IExecutionContext.Depth (usual guard against loops).</summary>
+        public bool UsesDepth { get; set; }
+
+        /// <summary>The code reads PreEntityImages (compares old and new values).</summary>
+        public bool UsesPreImage { get; set; }
+
         internal void AddWrite(Dictionary<string, HashSet<string>> target, string entity, string column)
         {
             var key = entity ?? string.Empty;
@@ -126,6 +132,8 @@ namespace PipelineInspector.Core.Parsing
                 {
                     var token = BitConverter.ToInt32(il, i);
                     var (owner, member) = ResolveMember(md, token);
+                    if (member == "get_Depth") scan.UsesDepth = true;
+                    else if (member == "get_PreEntityImages") scan.UsesPreImage = true;
                     if (opcode == 0x73 && owner == "Entity" && member == ".ctor")
                     {
                         var entity = pending.LastOrDefault(isEntity);

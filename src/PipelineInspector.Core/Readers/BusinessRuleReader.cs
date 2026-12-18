@@ -68,6 +68,8 @@ namespace PipelineInspector.Core.Readers
                     RunAs = Localization.L.T("RunAs.Caller"),
                     Reads = analysis.Reads.ToList(),
                     Writes = analysis.BusinessRuleSets.ToList(),
+                    // "Set field value" actions with the condition of their branch (evaluated on the sample values).
+                    WriteGroups = analysis.WriteGroups.Where(g => g.Columns.Count > 0).ToList(),
                     WritesSource = WritesSource.Definition,
                     ClientEvent = isEntityScope ? null : "onload/onchange",
                     IsMicrosoft = WorkflowReader.IsMicrosoftName(rule.Text("uniquename")),

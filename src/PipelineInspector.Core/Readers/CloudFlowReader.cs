@@ -98,9 +98,21 @@ namespace PipelineInspector.Core.Readers
                         WritesSource = WritesSource.Definition,
                         IsMicrosoft = WorkflowReader.IsMicrosoftName(wf.Text("uniquename")),
                         Detail = trigger.TriggerConditions.Count == 0 ? null
-                            : Localization.L.T("Detail.TriggerConditions") + ": " + string.Join(" AND ", trigger.TriggerConditions)
+                            : Localization.L.T("Detail.TriggerConditions") + ": " + string.Join(" AND ", trigger.TriggerConditions),
+                        TriggerConditions = trigger.TriggerConditions.ToList(),
+                        TriggerCondition = trigger.TriggerCondition
                     };
                     ApplyWrites(context, template, definition);
+                    template.WriteGroups = definition.Writes
+                        .Select(w => new WriteGroup
+                        {
+                            Entity = WorkflowStore.ToLogicalName(context, w.EntityName),
+                            Operation = w.Operation,
+                            Columns = w.Columns.ToList(),
+                            Condition = w.Condition
+                        })
+                        .Where(g => !string.IsNullOrEmpty(g.Entity))
+                        .ToList();
 
                     foreach (var message in FlowClientDataParser.Messages(trigger.MessageCode))
                         if (string.IsNullOrEmpty(query.Message) || string.Equals(query.Message, message, StringComparison.OrdinalIgnoreCase))

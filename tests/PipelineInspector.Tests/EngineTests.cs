@@ -132,8 +132,135 @@ namespace PipelineInspector.Tests
             Assert.Equal(SimulationOutcome.NotTriggered, Outcome(wave, "Notifier le commercial"));
             Assert.Equal(SimulationOutcome.NotTriggered, Outcome(wave, "ShareWithTeam"));   // Assign: ownerid not modified
             Assert.Equal(SimulationOutcome.Triggered, Outcome(wave, "Synchronisation Teams"));
-            Assert.Single(result.Waves, w => w.Entity == "contact"); // cascade through the flow
+            Assert.Contains(result.Waves, w => w.Entity == "contact" && !w.IsConditional); // through the flow
         }
+
+        private static SimulationEngine Engine(EnvironmentSnapshot snapshot)
+        {
+            var builder = new EventGraphBuilder();
+            var full = new PipelineQuery { IncludeDisabled = true, IncludeMicrosoft = true };
+            return new SimulationEngine((e, m) => builder.BuildGraph(snapshot, e, m, full), e => snapshot.RelationshipsOf(e, false));
+        }
+
+        [Fact]
+        public void Conditional_writes_are_evaluated_on_sample_values()
+        {
+            var snapshot = DemoEnvironment.Create();
+            var request = new SimulationRequest { Entity = "account", Message = "Update", ChangedColumns = { "revenue" }, FollowOtherTables = false };
+
+            // No sample value: "Recalcul du segment" may write customertypecode.
+            var item = Item(Engine(snapshot).Simulate(request).Waves[0], "Recalcul du segment");
+            Assert.Contains("customertypecode", item.Reason);
+
+            request.SampleValues["revenue"] = "10";
+            Assert.DoesNotContain("customertypecode", Item(Engine(snapshot).Simulate(request).Waves[0], "Recalcul du segment").Reason);
+
+            request.SampleValues["revenue"] = "5000000";
+            Assert.Contains("customertypecode", Item(Engine(snapshot).Simulate(request).Waves[0], "Recalcul du segment").Reason);
+        }
+
+        [Fact]
+        public void Conditional_columns_make_what_they_trigger_conditional()
+        {
+            var node = new EventNode { Id = Guid.NewGuid(), Kind = EventKind.CloudFlow, Entity = "account", Message = "Update", Mode = ExecutionMode.Async, Stage = Stages.Async, FilteringAttributes = { "revenue" } };
+            node.WriteGroups.Add(new WriteGroup { Entity = "account", Columns = { "creditlimit" }, Condition = ConditionNode.Compare("revenue", "GreaterThan", "100") });
+            var listener = new EventNode { Id = Guid.NewGuid(), Kind = EventKind.PluginStep, Entity = "account", Message = "Update", Mode = ExecutionMode.Sync, Stage = Stages.PostOperation, FilteringAttributes = { "creditlimit" }, WritesSource = WritesSource.Annotation };
+            var snapshot = new EnvironmentSnapshot { Nodes = { node, listener } };
+            var result = Engine(snapshot).Simulate(new SimulationRequest { Entity = "account", Message = "Update", ChangedColumns = { "revenue" } });
+
+            var wave2 = result.Waves[1];
+            Assert.Equal(new[] { "creditlimit" }, wave2.ConditionalColumns);
+            Assert.Equal(SimulationOutcome.Conditional, wave2.Items.Single(i => i.NodeKey == listener.Key).Outcome);
+        }
+
+        [Fact]
+        public void Relationship_cascades_are_followed()
+        {
+            var snapshot = DemoEnvironment.Create();
+            var result = Engine(snapshot).Simulate(new SimulationRequest { Entity = "account", Message = "Assign" });
+
+            var cascade = result.Waves.Single(w => w.Entity == "contact" && w.Message == "Assign");
+            Assert.Equal("contact_customer_accounts", cascade.Cascade);
+            Assert.Equal(SimulationOutcome.Triggered, Item(cascade, "NotifyNewOwner").Outcome);
+
+            // Update of ownerid = Assign: the cascade applies too.
+            var update = Engine(snapshot).Simulate(new SimulationRequest { Entity = "account", Message = "Update", ChangedColumns = { "ownerid" } });
+            Assert.Contains(update.Waves, w => w.Entity == "contact" && w.Message == "Assign");
+
+            // No cascade when the owner does not change.
+            var other = Engine(snapshot).Simulate(new SimulationRequest { Entity = "account", Message = "Update", ChangedColumns = { "name" } });
+            Assert.DoesNotContain(other.Waves, w => w.Cascade != null);
+        }
+
+        [Fact]
+        public void Unknown_writes_follow_the_pessimistic_hypothesis()
+        {
+            var snapshot = DemoEnvironment.Create();
+            var request = new SimulationRequest { Entity = "account", Message = "Update", ChangedColumns = { "vatnumber" }, FollowOtherTables = false };
+
+            // SyncToErp (no annotation) may write anything: filtered elements of the next wave become conditional.
+            var pessimistic = Engine(snapshot).Simulate(request);
+            var unknownWave = pessimistic.Waves.Single(w => w.UnknownWritesBy.Count > 0);
+            Assert.True(unknownWave.IsConditional);
+            Assert.Equal(SimulationOutcome.Conditional, Item(unknownWave, "CalculateCreditLimit").Outcome);
+            Assert.Contains(pessimistic.Notes, n => n.Contains("SyncToErp"));
+
+            request.AssumeUnknownWrites = false;
+            Assert.DoesNotContain(Engine(snapshot).Simulate(request).Waves, w => w.UnknownWritesBy.Count > 0);
+        }
+
+        [Fact]
+        public void Guards_lower_the_loop_severity()
+        {
+            var graph = Graph();
+            graph.Nodes.First(n => n.Name.Contains("RollupToParent")).HasDepthGuard = true;
+            var a01 = new RuleEngine().Evaluate(graph, new RuleSettings()).Single(a => a.Code == "A01" && a.Reason.Contains("RollupToParent"));
+            Assert.Equal(Severity.Medium, a01.Severity);
+
+            var snapshot = DemoEnvironment.Create();
+            snapshot.Nodes.First(n => n.Name.Contains("RollupToParent")).ComparesPreImage = true;
+            var result = Engine(snapshot).Simulate(new SimulationRequest { Entity = "account", Message = "Update", ChangedColumns = { "revenue" }, FollowOtherTables = false, AssumeUnknownWrites = false });
+            Assert.NotEmpty(result.GuardedLoopNodeKeys);
+        }
+
+        [Fact]
+        public void Annotations_cover_webhooks_and_custom_activities()
+        {
+            var webhook = new EventNode { Kind = EventKind.Webhook, Entity = "account", TypeName = "ERP webhook" };
+            var workflow = new EventNode { Kind = EventKind.BackgroundWorkflow, Entity = "account" };
+            workflow.WriteGroups.Add(new WriteGroup { Entity = "account", UnknownColumns = true, Via = "Contoso.Workflows.ComputeScore", Condition = ConditionNode.Unknown("x") });
+            Assert.True(webhook.HasUnknownWrites);
+
+            PluginWritesResolver.ApplyAnnotations(new[] { webhook, workflow }, new PluginAnnotations
+            {
+                ["ERP webhook"] = new PluginAnnotation { Writes = { ["account"] = new System.Collections.Generic.List<string> { "accountnumber" } }, Guards = { "preimage" } },
+                ["Contoso.Workflows.ComputeScore"] = new PluginAnnotation { Writes = { ["account"] = new System.Collections.Generic.List<string> { "new_score" } } }
+            });
+
+            Assert.Equal(new[] { "accountnumber" }, webhook.Writes);
+            Assert.True(webhook.ComparesPreImage);
+            Assert.False(webhook.HasUnknownWrites);
+            var group = Assert.Single(workflow.WriteGroups);
+            Assert.False(group.UnknownColumns);
+            Assert.Equal(new[] { "new_score" }, group.Columns);
+            Assert.NotNull(group.Condition);
+            Assert.Equal(new[] { "new_score" }, workflow.Writes);
+        }
+
+        [Fact]
+        public void Simulation_sees_elements_hidden_by_the_display_filters()
+        {
+            var snapshot = DemoEnvironment.Create();
+            var hidden = snapshot.Nodes.First(n => n.Name.Contains("SyncToErp"));
+            hidden.IsMicrosoft = true;
+            var displayed = new EventGraphBuilder().BuildGraph(snapshot, "account", "Update", new PipelineQuery());
+            Assert.DoesNotContain(displayed.Nodes, n => n.Key == hidden.Key);
+
+            var result = Engine(snapshot).Simulate(new SimulationRequest { Entity = "account", Message = "Update", ChangedColumns = { "name" } });
+            Assert.Equal(SimulationOutcome.Triggered, result.Waves[0].Items.Single(i => i.NodeKey == hidden.Key).Outcome);
+        }
+
+        private static SimulationItem Item(SimulationWave wave, string name) => wave.Items.First(i => i.NodeName.Contains(name));
 
         [Fact]
         public void Simulation_follows_writes_and_detects_loops()

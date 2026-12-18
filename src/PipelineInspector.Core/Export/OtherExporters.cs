@@ -245,7 +245,7 @@ table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1p
                 sb.AppendLine($"<h2>{H(L.T("Export.Simulation"))}</h2><p>{H(L.T("Export.ChangedColumns"))}: {H(string.Join(", ", simulation.Request.ChangedColumns))}<br>{H(SimulationSummary(simulation))}</p>");
                 foreach (var wave in simulation.Waves)
                 {
-                    sb.AppendLine($"<h3>{H(L.T("Export.Wave"))} {wave.Number} – {H(wave.Entity)} / {H(wave.Message)}</h3><table>");
+                    sb.AppendLine($"<h3>{H(WaveTitle(wave))}</h3><table>");
                     foreach (var i in wave.Items.OrderBy(i => i.Outcome))
                         sb.AppendLine($"<tr><td>{H(Outcome(i.Outcome))}</td><td>{H(i.NodeName)}</td><td>{H(i.Reason)}</td></tr>");
                     sb.AppendLine("</table>");

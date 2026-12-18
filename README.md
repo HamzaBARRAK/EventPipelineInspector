@@ -18,11 +18,11 @@ Spécifications complètes : [Pipeline Inspector – Spécifications du plugin X
 | Module | Contenu |
 | --- | --- |
 | Frise unifiée | Couloirs PreValidation, PreOperation, MainOperation, opération de la plateforme, PostOperation, Commit, Asynchrone. Zone transactionnelle, badge « ordre non déterministe », bandeau des règles métier de portée Entité. Vue Tableau triable (automatique au-delà de 30 éléments). |
-| Simulation | Colonnes cochées → se déclenche / conditionnel / ne se déclenche pas, avec la raison. Effet domino vague après vague (8 au maximum), cascade sur les autres tables, Assign/SetState implicites, valeurs d'exemple pour les filtres OData des flows, temps synchrone estimé. |
+| Simulation | Colonnes cochées → se déclenche / conditionnel / ne se déclenche pas, avec la raison. Effet domino vague après vague (8 au maximum) :<br>• écritures des branches If/Else (workflows, règles métier), If/Switch (flows) et conditions de déclenchement des flows, évaluées sur les valeurs d'exemple ;<br>• workflows enfants suivis récursivement ;<br>• cascades Assign/Delete des relations 1:N ;<br>• Assign/SetState implicites ;<br>• hypothèse pessimiste pour les écritures inconnues.<br>La simulation porte toujours sur le pipeline complet, quels que soient les filtres d'affichage. Elle estime aussi le temps synchrone. |
 | Alertes | A01 à A15 : boucle, Update sans filtrage, rang en double, plugin lent, taux d'échec, jobs async conservés, image complète, appel externe synchrone, impersonation invalide, flow trop large, conflit d'écriture, plugin sur lecture, couche non managée, workflow classique, élément inactif. Seuils réglables, alertes ignorables par environnement. |
 | Mode observé | Plugin Trace Log regroupé par corrélation, pipelines enfants imbriqués par profondeur. |
 | Export | Markdown, Excel, HTML autonome, Mermaid, JSON, presse-papier. Export multi-tables ou d'une solution entière avec sommaire. Comparaison de deux environnements (DEV ↔ PROD). |
-| Colonnes écrites par les plugins | Fichier d'annotations local, déclarable depuis le panneau de détails, ou lecture heuristique de l'assembly (IL : `entity["x"] = …`, setters early-bound). |
+| Écritures du code | Fichier d'annotations local, déclarable depuis le panneau de détails. Il couvre les plugins, les webhooks et service endpoints (écritures du système externe) et les activités de workflow personnalisées, avec les gardes `depth` et `preimage`. La lecture de l'assembly est active par défaut ; elle repère `entity["x"] = …`, les setters early-bound et les gardes `context.Depth` / PreImage. |
 
 Raccourcis : `Ctrl+F` recherche, `F5` rafraîchir, `Ctrl+E` export.
 Le menu `⋯` > **Environnement de démonstration** permet d'essayer l'outil sans connexion.
@@ -81,8 +81,9 @@ Dans `%APPDATA%\MscrmTools\XrmToolBox\Settings\PipelineInspector\` :
 
 ## Limites connues
 
-- Analyse statique : les écritures faites par le code des plugins ne sont connues que par les annotations, la lecture heuristique de l'assembly ou le mode observé.
-- Les branches internes des flows et des workflows ne sont pas évaluées. Seuls les filtres OData des déclencheurs sont évalués, sur des valeurs d'exemple.
+- Écritures du code : annotations, lecture approximative de l'assembly ou mode observé. Ce qui reste inconnu est traité par l'hypothèse pessimiste (résultat « conditionnel »).
+- Conditions : seules les comparaisons entre une colonne de la ligne et une valeur fixe sont évaluées. Le reste (variables, lignes liées, attentes, boucles « Appliquer à chacun ») est classé « conditionnel ».
+- Un système externe qui réécrit dans Dataverse lance une nouvelle opération, avec une autre corrélation. Ses écritures ne sont connues que si elles sont déclarées dans les annotations.
 - La position exacte des règles métier de portée Entité dans le pipeline reste à confirmer. Elles sont affichées dans un bandeau séparé.
 - Les configurations sécurisées des steps ne sont jamais lues.
 

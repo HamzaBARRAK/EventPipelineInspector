@@ -55,8 +55,27 @@ namespace PipelineInspector.Core.Engine
                 if (Columns.TryGetValue(entity, out var cached)) return cached;
             if (Metadata == null) return new List<ColumnInfo>();
             var cols = Metadata.Columns(entity);
-            lock (Columns) Columns[entity] = cols;
+            var rels = Metadata.Relationships(entity);
+            lock (Columns)
+            {
+                Columns[entity] = cols;
+                Relationships[entity] = rels;
+            }
             return cols;
+        }
+
+        /// <summary>Cascading 1:N relationships of the tables already opened (Assign / Delete cascades for the simulation).</summary>
+        public Dictionary<string, List<RelationshipCascade>> Relationships { get; set; } = new Dictionary<string, List<RelationshipCascade>>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Relationships where the table is the parent; loads them (network) when connected and not cached yet.</summary>
+        public List<RelationshipCascade> RelationshipsOf(string entity, bool allowNetwork)
+        {
+            if (string.IsNullOrEmpty(entity)) return new List<RelationshipCascade>();
+            lock (Columns)
+                if (Relationships.TryGetValue(entity, out var cached)) return cached;
+            if (!allowNetwork || Metadata == null) return new List<RelationshipCascade>();
+            ColumnsOf(entity);
+            lock (Columns) return Relationships.TryGetValue(entity, out var loaded) ? loaded : new List<RelationshipCascade>();
         }
 
         /// <summary>Columns already loaded (no network call): used when building graphs on the UI thread.</summary>

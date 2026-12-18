@@ -16,6 +16,7 @@ namespace PipelineInspector.XTB.Controls
         private readonly CheckedListBox columns = new CheckedListBox { Dock = DockStyle.Fill, CheckOnClick = true, IntegralHeight = false };
         private readonly CheckBox allColumns = new CheckBox { AutoSize = true };
         private readonly CheckBox followTables = new CheckBox { AutoSize = true, Checked = true };
+        private readonly CheckBox assumeUnknown = new CheckBox { AutoSize = true, Checked = true };
         private readonly Button simulate = new Button { AutoSize = true };
         private readonly Button clear = new Button { AutoSize = true };
         private readonly DataGridView samples = new DataGridView { Dock = DockStyle.Fill, AllowUserToAddRows = true, RowHeadersVisible = false, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill };
@@ -31,6 +32,8 @@ namespace PipelineInspector.XTB.Controls
             filter.SetCueBanner(L.T("Ui.SearchColumn"));
             allColumns.Text = L.T("Sim.AllColumnsOption");
             followTables.Text = L.T("Ui.FollowTables");
+            assumeUnknown.Text = L.T("Ui.AssumeUnknown");
+            new ToolTip().SetToolTip(assumeUnknown, L.T("Ui.AssumeUnknownTip"));
             simulate.Text = "▶ " + L.T("Ui.Simulate");
             clear.Text = L.T("Ui.Clear");
             samples.Columns.Add("column", L.T("Ui.SampleColumn"));
@@ -41,7 +44,7 @@ namespace PipelineInspector.XTB.Controls
             left.Controls.Add(filter);
 
             var options = new FlowLayoutPanel { Dock = DockStyle.Bottom, AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false };
-            options.Controls.AddRange(new Control[] { allColumns, followTables });
+            options.Controls.AddRange(new Control[] { allColumns, followTables, assumeUnknown });
             var buttons = new FlowLayoutPanel { AutoSize = true };
             buttons.Controls.AddRange(new Control[] { simulate, clear });
             options.Controls.Add(buttons);
@@ -94,6 +97,18 @@ namespace PipelineInspector.XTB.Controls
         public event EventHandler Cleared;
         public event EventHandler<SimulationItem> ItemActivated;
 
+        public bool AssumeUnknownWrites
+        {
+            get => assumeUnknown.Checked;
+            set => assumeUnknown.Checked = value;
+        }
+
+        public event EventHandler AssumeUnknownWritesChanged
+        {
+            add => assumeUnknown.CheckedChanged += value;
+            remove => assumeUnknown.CheckedChanged -= value;
+        }
+
         public void ApplyTheme(Theme t)
         {
             theme = t;
@@ -132,7 +147,8 @@ namespace PipelineInspector.XTB.Controls
             {
                 ChangedColumns = checkedColumns.ToList(),
                 CallerSendsAllColumns = allColumns.Checked,
-                FollowOtherTables = followTables.Checked
+                FollowOtherTables = followTables.Checked,
+                AssumeUnknownWrites = assumeUnknown.Checked
             };
             foreach (DataGridViewRow row in samples.Rows)
             {
@@ -149,7 +165,8 @@ namespace PipelineInspector.XTB.Controls
             waves.Nodes.Clear();
             foreach (var wave in result.Waves)
             {
-                var waveNode = waves.Nodes.Add($"■ {L.T("Export.Wave")} {wave.Number} – {wave.Entity} / {wave.Message} ({string.Join(", ", wave.Columns)})");
+                var waveNode = waves.Nodes.Add("■ " + ExportHelper.WaveTitle(wave));
+                if (theme != null && wave.IsConditional) waveNode.ForeColor = theme.OutcomeColor(SimulationOutcome.Conditional);
                 foreach (var group in wave.Items.GroupBy(i => i.Outcome).OrderBy(g => g.Key))
                 {
                     var groupNode = waveNode.Nodes.Add($"{ExportHelper.Outcome(group.Key)} ({group.Count()})");

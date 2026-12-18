@@ -86,14 +86,18 @@ namespace PipelineInspector.Core.Rules
             {
                 var nodes = simulation.LoopNodeKeys.Select(k => graph.Find(k)).Where(n => n != null).ToList();
                 var names = simulation.Waves.SelectMany(w => w.Items).Where(i => simulation.LoopNodeKeys.Contains(i.NodeKey)).Select(i => i.NodeName).Distinct();
+                var guarded = simulation.LoopNodeKeys.Count > 0 && simulation.LoopNodeKeys.All(k => simulation.GuardedLoopNodeKeys.Contains(k));
+                var reason = simulation.DepthLimitReached
+                    ? string.Format(Localization.L.T("A01.ReasonDepth"), simulation.Request.MaxWaves, string.Join(", ", names))
+                    : string.Format(Localization.L.T("A01.ReasonSimulation"), string.Join(", ", names));
+                if (guarded) reason += " " + Localization.L.T("A01.Guarded");
+                else if (simulation.LoopIsConditional) reason += " " + Localization.L.T("A01.Conditional");
                 alerts.Add(new Alert
                 {
                     Code = "A01",
-                    Severity = Severity.Critical,
+                    Severity = guarded ? Severity.Medium : simulation.LoopIsConditional ? Severity.High : Severity.Critical,
                     Title = Localization.L.T("A01.Title"),
-                    Reason = simulation.DepthLimitReached
-                        ? string.Format(Localization.L.T("A01.ReasonDepth"), simulation.Request.MaxWaves, string.Join(", ", names))
-                        : string.Format(Localization.L.T("A01.ReasonSimulation"), string.Join(", ", names)),
+                    Reason = reason,
                     Recommendation = Localization.L.T("A01.Recommendation"),
                     Entity = graph.Entity,
                     Message = graph.Message,

@@ -16,7 +16,9 @@ namespace PipelineInspector.Core.Readers
 
         public IEnumerable<EventNode> Read(ReadContext context, PipelineQuery query, CancellationToken ct)
         {
-            foreach (var wf in WorkflowStore.Get(context, query, ct))
+            var all = WorkflowStore.Get(context, query, ct);
+            var byId = all.Where(w => w.OptionValue("category") == WorkflowStore.CategoryWorkflow).GroupBy(w => w.Id).ToDictionary(g => g.Key, g => g.First());
+            foreach (var wf in all)
             {
                 ct.ThrowIfCancellationRequested();
                 if (wf.OptionValue("category") != WorkflowStore.CategoryWorkflow) continue;
@@ -63,13 +65,10 @@ namespace PipelineInspector.Core.Readers
                 if (template.ImpersonatingUserId.HasValue)
                     template.RunAs += $" ({owner?.Name})";
 
-                foreach (var kv in analysis.Updates)
-                {
-                    if (string.Equals(kv.Key, entity, StringComparison.OrdinalIgnoreCase)) template.Writes.AddRange(kv.Value);
-                    else template.WritesOtherTables[kv.Key.ToLowerInvariant()] = kv.Value.ToList();
-                }
-                template.CreatesRecords.AddRange(analysis.Creates.Keys.Select(k => k.ToLowerInvariant()));
-                template.Writes = template.Writes.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                // Writes of the workflow, of its child workflows (followed recursively) and of its custom activities.
+                template.WriteGroups = WriteGroups(analysis, entity.ToLowerInvariant(), byId, new HashSet<Guid> { wf.Id });
+                template.CustomActivities = template.WriteGroups.Where(g => g.UnknownColumns && g.Via != null).Select(g => g.Via).Distinct().ToList();
+                ApplyFlatWrites(template);
 
                 var details = new List<string>();
                 if (analysis.CustomActivities.Count > 0)
@@ -89,6 +88,55 @@ namespace PipelineInspector.Core.Readers
                         yield return node;
                 }
             }
+        }
+
+        /// <summary>Write groups of a workflow: its own steps, child workflows (recursively) and custom activities (unknown columns).</summary>
+        internal static List<WriteGroup> WriteGroups(XamlAnalysis analysis, string entity, IDictionary<Guid, Entity> workflows, HashSet<Guid> visited, string via = null, ConditionNode outer = null)
+        {
+            var groups = analysis.WriteGroups
+                .Select(g => new WriteGroup
+                {
+                    Entity = g.Entity,
+                    Operation = g.Operation,
+                    Columns = g.Columns.ToList(),
+                    Condition = ConditionNode.And(new[] { outer, g.Condition }),
+                    Via = via
+                })
+                .ToList();
+
+            foreach (var (typeName, condition) in analysis.CustomActivityCalls)
+                groups.Add(new WriteGroup { Entity = entity, UnknownColumns = true, Condition = ConditionNode.And(new[] { outer, condition }), Via = typeName });
+
+            foreach (var (childId, childEntity, condition) in analysis.ChildWorkflowCalls)
+            {
+                if (visited.Contains(childId)) continue; // recursion between workflows
+                var branchVisited = new HashSet<Guid>(visited) { childId };
+                if (workflows == null || !workflows.TryGetValue(childId, out var child))
+                {
+                    groups.Add(new WriteGroup { Entity = childEntity ?? entity, UnknownColumns = true, Condition = ConditionNode.And(new[] { outer, condition }), Via = childId.ToString() });
+                    continue;
+                }
+                var childPrimary = child.Text("primaryentity")?.ToLowerInvariant() ?? childEntity ?? entity;
+                var childAnalysis = WorkflowXamlParser.Parse(child.Text("xaml"), childPrimary);
+                // Conditions of the child are expressed on its own record: only meaningful when it is the same table.
+                var childGroups = WriteGroups(childAnalysis, childPrimary, workflows, branchVisited, child.Text("name"), ConditionNode.And(new[] { outer, condition }));
+                if (!string.Equals(childPrimary, entity, StringComparison.OrdinalIgnoreCase))
+                    foreach (var g in childGroups.Where(g => g.Condition != null)) g.Condition = ConditionNode.Unknown(child.Text("name"));
+                groups.AddRange(childGroups);
+            }
+            return groups;
+        }
+
+        /// <summary>Flat lists (display, rules) derived from the write groups.</summary>
+        internal static void ApplyFlatWrites(EventNode node)
+        {
+            node.Writes = node.WriteGroups.Where(g => g.Operation == "Update" && string.Equals(g.Entity, node.Entity, StringComparison.OrdinalIgnoreCase))
+                .SelectMany(g => g.Columns).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            node.WritesOtherTables = node.WriteGroups.Where(g => g.Operation == "Update" && !string.Equals(g.Entity, node.Entity, StringComparison.OrdinalIgnoreCase) && g.Columns.Count > 0)
+                .GroupBy(g => g.Entity, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.SelectMany(x => x.Columns).Distinct(StringComparer.OrdinalIgnoreCase).ToList(), StringComparer.OrdinalIgnoreCase);
+            node.CreatesRecords = node.WriteGroups.Where(g => g.Operation == "Create").Select(g => g.Entity).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            node.DeletesRecords = node.WriteGroups.Where(g => g.Operation == "Delete").Select(g => g.Entity).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         }
 
         internal static bool IsMicrosoftName(string name)

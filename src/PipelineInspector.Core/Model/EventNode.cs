@@ -79,6 +79,25 @@ namespace PipelineInspector.Core.Model
         /// <summary>Tables where the element deletes records.</summary>
         public List<string> DeletesRecords { get; set; } = new List<string>();
 
+        /// <summary>
+        /// Detailed writes with their conditions (workflow branches, flow If / Switch, child workflows, custom activities).
+        /// When present, the simulation uses them instead of <see cref="Writes"/> / <see cref="WritesOtherTables"/>.
+        /// </summary>
+        public List<WriteGroup> WriteGroups { get; set; } = new List<WriteGroup>();
+
+        /// <summary>Flow trigger conditions (Power Automate expressions) and their parsed form.</summary>
+        public List<string> TriggerConditions { get; set; } = new List<string>();
+        public ConditionNode TriggerCondition { get; set; }
+
+        /// <summary>Custom workflow activities used by a workflow (type names).</summary>
+        public List<string> CustomActivities { get; set; } = new List<string>();
+
+        /// <summary>The code tests context.Depth (found in the assembly or declared): loops are probably stopped.</summary>
+        public bool HasDepthGuard { get; set; }
+
+        /// <summary>The code reads the PreImage (compares old and new values before writing).</summary>
+        public bool ComparesPreImage { get; set; }
+
         /// <summary>Where <see cref="Writes"/> comes from.</summary>
         public WritesSource WritesSource { get; set; }
 
@@ -187,6 +206,28 @@ namespace PipelineInspector.Core.Model
         [JsonIgnore]
         public string KindLabel => Localization.L.Kind(Kind);
 
+        /// <summary>True when what the element writes is not known (plugin or external system without annotation).</summary>
+        [JsonIgnore]
+        public bool HasUnknownWrites
+            => WritesSource == WritesSource.Unknown
+               && (Kind == EventKind.PluginStep || Kind == EventKind.CustomApiMain || Kind == EventKind.Webhook || Kind == EventKind.ServiceEndpoint);
+
+        /// <summary>Writes used by the simulation: detailed groups, or the flat lists as unconditional writes.</summary>
+        public List<WriteGroup> EffectiveWriteGroups()
+        {
+            var groups = new List<WriteGroup>();
+            if (WriteGroups.Count > 0) groups.AddRange(WriteGroups);
+            else
+            {
+                if (Writes.Count > 0) groups.Add(new WriteGroup { Entity = Entity, Columns = Writes.ToList() });
+                groups.AddRange(WritesOtherTables.Where(kv => kv.Value.Count > 0).Select(kv => new WriteGroup { Entity = kv.Key, Columns = kv.Value.ToList() }));
+                groups.AddRange(CreatesRecords.Select(t => new WriteGroup { Entity = t, Operation = "Create" }));
+                groups.AddRange(DeletesRecords.Select(t => new WriteGroup { Entity = t, Operation = "Delete" }));
+            }
+            if (HasUnknownWrites) groups.Add(new WriteGroup { Entity = Entity, UnknownColumns = true });
+            return groups;
+        }
+
         public EventNode CloneFor(string message)
         {
             var clone = (EventNode)MemberwiseClone();
@@ -203,6 +244,9 @@ namespace PipelineInspector.Core.Model
             clone.DeletesRecords = DeletesRecords.ToList();
             clone.TriggerAttributes = TriggerAttributes.ToList();
             clone.ImplicitTriggerColumns = ImplicitTriggerColumns.ToList();
+            clone.WriteGroups = WriteGroups.ToList();
+            clone.TriggerConditions = TriggerConditions.ToList();
+            clone.CustomActivities = CustomActivities.ToList();
             return clone;
         }
 

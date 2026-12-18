@@ -48,6 +48,9 @@ namespace PipelineInspector.XTB.Controls
         public event EventHandler SearchAssemblyRequested;
         public event EventHandler CopySummaryRequested;
 
+        /// <summary>Declare the writes of a custom workflow activity (type name).</summary>
+        public event EventHandler<string> DeclareActivityWritesRequested;
+
         public EventNode Node { get; private set; }
 
         public void ApplyTheme(Theme theme)
@@ -125,6 +128,12 @@ namespace PipelineInspector.XTB.Controls
             var data = Group(L.T("Ui.Data"));
             Add(data, L.T("Col.Writes"), ExportHelper.Writes(node));
             Add(data, L.T("Ui.WritesSource"), L.T("WritesSource." + node.WritesSource));
+            foreach (var g in node.WriteGroups.Where(g => g.Condition != null || g.Via != null || g.UnknownColumns))
+                Add(data, g.Condition != null ? L.T("Ui.ConditionalWrite") : L.T("Col.Writes"),
+                    g.UnknownColumns ? $"{L.T("Writes.Unknown")} ({g.Via})" + (g.Condition != null ? $" if {g.Condition}" : "") : g.ToString());
+            if (node.TriggerCondition != null) Add(data, L.T("Detail.TriggerConditions"), node.TriggerCondition.ToString());
+            if (node.HasDepthGuard || node.ComparesPreImage)
+                Add(data, L.T("Ui.Guards"), string.Join(", ", new[] { node.HasDepthGuard ? "context.Depth" : null, node.ComparesPreImage ? "PreImage" : null }.Where(s => s != null)));
             if (node.Reads.Count > 0) Add(data, L.T("Ui.Reads"), string.Join(", ", node.Reads));
             if (node.Kind == EventKind.RealtimeWorkflow || node.Kind == EventKind.BackgroundWorkflow)
                 Add(data, L.T("Ui.TriggerColumns"), node.TriggerAttributes.Count == 0 ? "–" : string.Join(", ", node.TriggerAttributes));
@@ -167,6 +176,11 @@ namespace PipelineInspector.XTB.Controls
                 AddAction(L.T("Ui.OpenPrt"), OpenInPluginRegistrationRequested);
                 if (!string.IsNullOrEmpty(node.TypeName)) AddAction(L.T("Ui.DeclareWrites"), DeclareWritesRequested);
                 if (node.AssemblyId.HasValue) AddAction(L.T("Ui.SearchAssembly"), SearchAssemblyRequested);
+            }
+            foreach (var activity in node.CustomActivities)
+            {
+                var name = activity;
+                AddAction(string.Format(L.T("Ui.DeclareActivityWrites"), name.Substring(name.LastIndexOf('.') + 1)), (s, e) => DeclareActivityWritesRequested?.Invoke(this, name));
             }
             AddAction(L.T("Ui.CopySummary"), CopySummaryRequested);
         }

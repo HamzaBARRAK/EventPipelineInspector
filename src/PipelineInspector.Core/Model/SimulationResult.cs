@@ -17,8 +17,14 @@ namespace PipelineInspector.Core.Model
         /// <summary>Sample values used to evaluate flow filter expressions and business rule conditions.</summary>
         public Dictionary<string, object> SampleValues { get; set; } = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
 
-        /// <summary>Follow writes made on other tables (cascade).</summary>
+        /// <summary>Follow writes made on other tables and the cascades of relationships.</summary>
         public bool FollowOtherTables { get; set; } = true;
+
+        /// <summary>
+        /// Pessimistic hypothesis: an element whose writes are unknown (plugin without annotation, external system, custom activity)
+        /// may write any column of its table; filtered elements become "conditional" instead of being ignored.
+        /// </summary>
+        public bool AssumeUnknownWrites { get; set; } = true;
 
         public int MaxWaves { get; set; } = 8;
     }
@@ -62,6 +68,18 @@ namespace PipelineInspector.Core.Model
         /// <summary>Columns that start this wave.</summary>
         public List<string> Columns { get; set; } = new List<string>();
 
+        /// <summary>Columns written only under a condition (branch not evaluable with the sample values).</summary>
+        public List<string> ConditionalColumns { get; set; } = new List<string>();
+
+        /// <summary>The wave may write any column: started by an element whose writes are unknown.</summary>
+        public List<string> UnknownWritesBy { get; set; } = new List<string>();
+
+        /// <summary>The wave itself only happens under a condition.</summary>
+        public bool IsConditional { get; set; }
+
+        /// <summary>Relationship cascade that started the wave (schema name), if any.</summary>
+        public string Cascade { get; set; }
+
         /// <summary>Key of the element whose writes started this wave (null for wave 1).</summary>
         public List<string> CausedBy { get; set; } = new List<string>();
 
@@ -81,6 +99,12 @@ namespace PipelineInspector.Core.Model
 
         /// <summary>Elements that re-trigger themselves through their own writes.</summary>
         public List<string> LoopNodeKeys { get; set; } = new List<string>();
+
+        /// <summary>Elements of the loop protected by a context.Depth test or a PreImage comparison.</summary>
+        public List<string> GuardedLoopNodeKeys { get; set; } = new List<string>();
+
+        /// <summary>Loops found only through conditional writes.</summary>
+        public bool LoopIsConditional { get; set; }
 
         public List<string> Notes { get; set; } = new List<string>();
 

@@ -215,6 +215,17 @@ namespace PipelineInspector.XTB
             alertsGrid.AlertActivated += (s, a) => SelectNode(a.NodeKeys.FirstOrDefault());
             alertsGrid.IgnoreToggled += (s, a) => ToggleIgnore(a);
             simulationPanel.SimulateRequested += (s, r) => Simulate(r);
+            simulationPanel.AssumeUnknownWrites = settings.AssumeUnknownWrites;
+            simulationPanel.AssumeUnknownWritesChanged += (s, e) =>
+            {
+                settings.AssumeUnknownWrites = simulationPanel.AssumeUnknownWrites;
+                SaveSettings();
+            };
+            details.DeclareActivityWritesRequested += (s, activity) =>
+            {
+                if (details.Node != null)
+                    DeclareWrites(new EventNode { Kind = EventKind.PluginStep, Entity = details.Node.Entity, TypeName = activity }, details.Node.Key);
+            };
             simulationPanel.Cleared += (s, e) => ClearSimulation();
             simulationPanel.ItemActivated += (s, i) => SelectNode(i.NodeKey);
             traceLogPanel.LoadRequested += (s, e) => ExecuteMethod(LoadTraceLog);
@@ -690,14 +701,37 @@ namespace PipelineInspector.XTB
             request.Entity = graph.Entity;
             request.Message = graph.Message;
             request.MaxWaves = settings.MaxSimulationWaves;
-            var filters = Filters();
-            var current = graph;
-            var engine = new SimulationEngine((e, m) =>
-                string.Equals(e, current.Entity, StringComparison.OrdinalIgnoreCase) && string.Equals(m, current.Message, StringComparison.OrdinalIgnoreCase)
-                    ? current
-                    : builder.BuildGraph(snapshot, e, m, filters));
-            simulation = engine.Simulate(request);
-            simulationAlerts = ruleEngine.EvaluateSimulation(simulation, graph, settings);
+
+            // The simulation ignores the display filters: Microsoft elements and elements outside the selected solution run too.
+            var full = new PipelineQuery { IncludeDisabled = true, IncludeMicrosoft = true, IncludeInformational = true, IncludeClientScripts = false };
+            var graphs = new Dictionary<string, EventGraph>(StringComparer.OrdinalIgnoreCase);
+            EventGraph Provider(string e, string m)
+            {
+                var key = e + "|" + m;
+                if (!graphs.TryGetValue(key, out var g)) graphs[key] = g = builder.BuildGraph(snapshot, e, m, full);
+                return g;
+            }
+            var connected = Service != null && snapshot.Metadata != null;
+            var engine = new SimulationEngine(Provider, e => snapshot.RelationshipsOf(e, allowNetwork: connected));
+            var fullGraph = Provider(graph.Entity, graph.Message);
+            WorkAsync(new WorkAsyncInfo
+            {
+                Message = L.T("Ui.Simulating"),
+                // Relationship metadata of the tables reached may be loaded: run in the background.
+                Work = (w, a) => a.Result = engine.Simulate(request),
+                PostWorkCallBack = a =>
+                {
+                    RefreshJournal();
+                    if (a.Error != null) { ShowErrorDialog(a.Error, L.T("Export.Simulation")); return; }
+                    ShowSimulation((SimulationResult)a.Result, fullGraph);
+                }
+            });
+        }
+
+        private void ShowSimulation(SimulationResult result, EventGraph fullGraph)
+        {
+            simulation = result;
+            simulationAlerts = ruleEngine.EvaluateSimulation(simulation, fullGraph, settings);
             simulationPanel.ShowResult(simulation);
             timeline.SetSimulation(simulation);
             timeline.SetAlerts(AllAlerts);
@@ -895,7 +929,7 @@ namespace PipelineInspector.XTB
             }
         }
 
-        private void DeclareWrites(EventNode node)
+        private void DeclareWrites(EventNode node, string selectKey = null)
         {
             if (node?.TypeName == null || snapshot == null) return;
             annotations.TryGetValue(node.TypeName, out var existing);
@@ -905,7 +939,7 @@ namespace PipelineInspector.XTB
                 annotations[node.TypeName] = form.Result();
                 annotations.Save(AnnotationsPath);
                 PluginWritesResolver.ApplyAnnotations(snapshot.Nodes, annotations);
-                var key = node.Key;
+                var key = selectKey ?? node.Key;
                 ShowGraph();
                 RefreshTree();
                 SelectNode(key);

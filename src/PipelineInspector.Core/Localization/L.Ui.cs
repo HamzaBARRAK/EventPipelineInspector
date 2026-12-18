@@ -89,6 +89,14 @@ namespace PipelineInspector.Core.Localization
             ("Ui.AlertCount", "{0} alerts · {1} ignored", "{0} alertes · {1} ignorées"),
 
             // Simulation tab
+            ("Ui.AssumeUnknown", "Unknown writes may trigger (pessimistic)", "Écritures inconnues potentiellement déclenchantes (pessimiste)"),
+            ("Ui.AssumeUnknownTip", "Plugins, external systems and custom activities whose writes are unknown may write any column: filtered elements become \"conditional\" instead of being ignored.", "Les plugins, systèmes externes et activités personnalisées dont les écritures sont inconnues peuvent écrire n'importe quelle colonne : les éléments filtrés deviennent « conditionnels » au lieu d'être ignorés."),
+            ("Ui.Simulating", "Simulating…", "Simulation en cours…"),
+            ("Ui.ConditionalWrite", "Conditional write", "Écriture conditionnelle"),
+            ("Ui.GuardDepth", "The code stops when context.Depth > 1 (loop guard)", "Le code s'arrête si context.Depth > 1 (garde anti-boucle)"),
+            ("Ui.GuardPreImage", "The code compares with the PreImage before writing", "Le code compare avec la PreImage avant d'écrire"),
+            ("Ui.DeclareActivityWrites", "Declare the writes of the activity {0}…", "Déclarer les écritures de l'activité {0}…"),
+            ("Ui.Guards","Loop guards", "Gardes anti-boucle"),
             ("Ui.SearchColumn", "Search a column", "Rechercher une colonne"),
             ("Ui.FollowTables", "Follow writes on other tables", "Suivre les écritures sur d'autres tables"),
             ("Ui.Simulate", "Simulate", "Simuler"),

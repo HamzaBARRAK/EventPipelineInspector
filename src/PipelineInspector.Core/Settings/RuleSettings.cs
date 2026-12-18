@@ -35,8 +35,11 @@ namespace PipelineInspector.Core.Settings
         /// <summary>Maximum number of simulation waves (default Dataverse depth limit).</summary>
         public int MaxSimulationWaves { get; set; } = 8;
 
-        /// <summary>Read the plugin assemblies to detect written columns (heuristic, downloads the assemblies).</summary>
-        public bool ScanAssemblies { get; set; }
+        /// <summary>Read the plugin assemblies to detect written columns and loop guards (heuristic, downloads the assemblies).</summary>
+        public bool ScanAssemblies { get; set; } = true;
+
+        /// <summary>Simulation: an element whose writes are unknown may write any column (pessimistic hypothesis).</summary>
+        public bool AssumeUnknownWrites { get; set; } = true;
 
         /// <summary>Read the component layers to detect unmanaged layers (A13); one query per managed component.</summary>
         public bool CheckComponentLayers { get; set; } = true;

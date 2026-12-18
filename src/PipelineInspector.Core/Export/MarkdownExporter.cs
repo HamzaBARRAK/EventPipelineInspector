@@ -63,7 +63,7 @@ namespace PipelineInspector.Core.Export
                 sb.AppendLine();
                 foreach (var wave in simulation.Waves)
                 {
-                    sb.AppendLine($"### {L.T("Export.Wave")} {wave.Number} – {wave.Entity} / {wave.Message} ({string.Join(", ", wave.Columns)})");
+                    sb.AppendLine($"### {Md(WaveTitle(wave))}");
                     sb.AppendLine($"| {L.T("Col.Outcome")} | {L.T("Col.Type")} | {L.T("Col.Name")} | {L.T("Col.Reason")} |");
                     sb.AppendLine("|---|---|---|---|");
                     foreach (var i in wave.Items.OrderBy(i => i.Outcome))

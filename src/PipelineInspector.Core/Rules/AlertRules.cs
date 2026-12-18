@@ -23,7 +23,7 @@ namespace PipelineInspector.Core.Rules
             {
                 var self = n.Writes.Where(c => Triggers(n, c)).ToList();
                 if (self.Count > 0)
-                    yield return Create(graph, F("A01.ReasonSelf", n.Name, string.Join(", ", self)), n);
+                    yield return Adjust(Create(graph, F("A01.ReasonSelf", n.Name, string.Join(", ", self)), n), n);
             }
 
             for (var i = 0; i < writers.Count; i++)
@@ -34,8 +34,27 @@ namespace PipelineInspector.Core.Rules
                 var ab = a.Writes.Where(c => Triggers(b, c)).ToList();
                 var ba = b.Writes.Where(c => Triggers(a, c)).ToList();
                 if (ab.Count > 0 && ba.Count > 0)
-                    yield return Create(graph, F("A01.ReasonCycle", a.Name, b.Name, string.Join(", ", ab.Union(ba))), a, b);
+                    yield return Adjust(Create(graph, F("A01.ReasonCycle", a.Name, b.Name, string.Join(", ", ab.Union(ba))), a, b), a, b);
             }
+        }
+
+        /// <summary>
+        /// A loop is less likely when every element tests context.Depth or compares with the PreImage,
+        /// or when the writes only happen under a condition.
+        /// </summary>
+        private static Alert Adjust(Alert alert, params EventNode[] nodes)
+        {
+            if (nodes.All(n => n.HasDepthGuard || n.ComparesPreImage))
+            {
+                alert.Severity = Severity.Medium;
+                alert.Reason += " " + Localization.L.T("A01.Guarded");
+            }
+            else if (nodes.All(n => n.WriteGroups.Count > 0 && n.WriteGroups.Where(g => g.Columns.Any(c => Triggers(n, c))).All(g => g.Condition != null)))
+            {
+                alert.Severity = Severity.High;
+                alert.Reason += " " + Localization.L.T("A01.Conditional");
+            }
+            return alert;
         }
 
         internal static bool Triggers(EventNode n, string column)

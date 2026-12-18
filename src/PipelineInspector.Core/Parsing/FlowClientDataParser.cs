@@ -25,6 +25,9 @@ namespace PipelineInspector.Core.Parsing
 
         /// <summary>Trigger conditions (expressions evaluated by Power Automate after the trigger fires).</summary>
         public List<string> TriggerConditions { get; set; } = new List<string>();
+
+        /// <summary>Trigger conditions combined (AND) and parsed; Unknown parts are kept as such.</summary>
+        public Model.ConditionNode TriggerCondition => Model.ConditionNode.And(TriggerConditions.Select(FlowExpressionParser.FromString));
     }
 
     /// <summary>Dataverse action of a flow writing a row.</summary>
@@ -33,6 +36,9 @@ namespace PipelineInspector.Core.Parsing
         public string Operation { get; set; }
         public string EntityName { get; set; }
         public HashSet<string> Columns { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Conditions of the If / Switch / Foreach containing the action (null = always).</summary>
+        public Model.ConditionNode Condition { get; set; }
     }
 
     public class FlowDefinition
@@ -97,12 +103,12 @@ namespace PipelineInspector.Core.Parsing
             }
 
             if (definition["actions"] is JObject actions)
-                WalkActions(actions, result);
+                WalkActions(actions, result, null);
 
             return result;
         }
 
-        private static void WalkActions(JObject actions, FlowDefinition result)
+        private static void WalkActions(JObject actions, FlowDefinition result, Model.ConditionNode condition)
         {
             foreach (var prop in actions.Properties())
             {
@@ -126,7 +132,7 @@ namespace PipelineInspector.Core.Parsing
                     if (kind != null)
                     {
                         var entity = (parameters["entityName"] ?? parameters["entityname"] ?? parameters["dataset"])?.ToString();
-                        var write = new FlowWrite { Operation = kind, EntityName = NormalizeEntity(entity) };
+                        var write = new FlowWrite { Operation = kind, EntityName = NormalizeEntity(entity), Condition = condition };
                         foreach (var p in parameters.Properties().Where(p => p.Name.StartsWith("item/", StringComparison.OrdinalIgnoreCase)))
                             write.Columns.Add(NormalizeColumn(p.Name.Substring(5)));
                         if (parameters["item"] is JObject item)
@@ -135,13 +141,37 @@ namespace PipelineInspector.Core.Parsing
                     }
                 }
 
-                // Nested containers: Scope, If (actions/else), Switch (cases/default), Foreach, Until.
-                if (action["actions"] is JObject nested) WalkActions(nested, result);
-                if (action.SelectToken("else.actions") is JObject elseActions) WalkActions(elseActions, result);
-                if (action.SelectToken("default.actions") is JObject defaultActions) WalkActions(defaultActions, result);
-                if (action["cases"] is JObject cases)
-                    foreach (var c in cases.Properties())
-                        if (c.Value.SelectToken("actions") is JObject caseActions) WalkActions(caseActions, result);
+                // Nested containers, each with the condition under which its actions run.
+                var type = action["type"]?.ToString() ?? "";
+                if (string.Equals(type, "If", StringComparison.OrdinalIgnoreCase))
+                {
+                    var test = FlowExpressionParser.FromJson(action["expression"]) ?? Model.ConditionNode.Unknown("if");
+                    if (action["actions"] is JObject thenActions) WalkActions(thenActions, result, Model.ConditionNode.And(new[] { condition, test }));
+                    if (action.SelectToken("else.actions") is JObject elseActions) WalkActions(elseActions, result, Model.ConditionNode.And(new[] { condition, Model.ConditionNode.Not(test) }));
+                }
+                else if (string.Equals(type, "Switch", StringComparison.OrdinalIgnoreCase))
+                {
+                    var column = FlowExpressionParser.ColumnOf(action["expression"]?.ToString());
+                    var caseConditions = new List<Model.ConditionNode>();
+                    if (action["cases"] is JObject cases)
+                        foreach (var c in cases.Properties())
+                        {
+                            var value = c.Value["case"]?.ToString();
+                            var test = column != null && value != null ? Model.ConditionNode.Compare(column, "Equal", value) : Model.ConditionNode.Unknown("case " + c.Name);
+                            caseConditions.Add(test);
+                            if (c.Value.SelectToken("actions") is JObject caseActions) WalkActions(caseActions, result, Model.ConditionNode.And(new[] { condition, test }));
+                        }
+                    if (action.SelectToken("default.actions") is JObject defaultActions)
+                        WalkActions(defaultActions, result, Model.ConditionNode.And(new[] { condition, Model.ConditionNode.Not(Model.ConditionNode.Or(caseConditions) ?? Model.ConditionNode.Unknown("switch")) }));
+                }
+                else if (action["actions"] is JObject nested)
+                {
+                    // Foreach may run zero times; Scope and Until run their actions.
+                    var inner = string.Equals(type, "Foreach", StringComparison.OrdinalIgnoreCase)
+                        ? Model.ConditionNode.And(new[] { condition, Model.ConditionNode.Unknown("foreach") })
+                        : condition;
+                    WalkActions(nested, result, inner);
+                }
             }
         }
 

@@ -12,6 +12,7 @@ namespace PipelineInspector.Core.Settings
     ///   "Contoso.Plugins.Account.CalculateCreditLimit": {
     ///     "writes": { "account": [ "creditlimit" ] },
     ///     "creates": [ "task" ],
+    ///     "guards": [ "depth" ],
     ///     "notes": "Updates the parent account"
     ///   }
     /// }
@@ -58,6 +59,10 @@ namespace PipelineInspector.Core.Settings
 
         [JsonProperty("deletes")]
         public List<string> Deletes { get; set; } = new List<string>();
+
+        /// <summary>Loop guards present in the code: "depth" (context.Depth test), "preimage" (comparison with the PreImage).</summary>
+        [JsonProperty("guards")]
+        public List<string> Guards { get; set; } = new List<string>();
 
         [JsonProperty("notes")]
         public string Notes { get; set; }

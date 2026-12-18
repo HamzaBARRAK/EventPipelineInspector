@@ -91,6 +91,18 @@ namespace PipelineInspector.Core.Export
         public static IEnumerable<IGrouping<Lane, EventNode>> ByLane(EventGraph graph)
             => graph.Nodes.GroupBy(n => n.Lane).OrderBy(g => Array.IndexOf(PipelineOrderer.LaneOrder, g.Key));
 
+        /// <summary>"Wave 2 – contact / Update (description; if: jobtitle) – conditional – cascade X".</summary>
+        public static string WaveTitle(SimulationWave wave)
+        {
+            var columns = string.Join(", ", wave.Columns);
+            if (wave.ConditionalColumns.Count > 0) columns += (columns.Length > 0 ? "; " : "") + L.T("Sim.IfPrefix") + " " + string.Join(", ", wave.ConditionalColumns);
+            if (wave.UnknownWritesBy.Count > 0) columns += (columns.Length > 0 ? "; " : "") + "? " + string.Join(", ", wave.UnknownWritesBy);
+            var text = $"{L.T("Export.Wave")} {wave.Number} – {wave.Entity} / {wave.Message}" + (columns.Length > 0 ? $" ({columns})" : "");
+            if (wave.IsConditional) text += " – " + L.T("Outcome.Conditional").ToLowerInvariant();
+            if (wave.Cascade != null) text += " – cascade " + wave.Cascade;
+            return text;
+        }
+
         public static string SimulationSummary(SimulationResult sim)
         {
             var text = string.Format(L.T("Sim.Summary"), sim.TriggeredCount, sim.SyncTriggeredCount, Math.Round(sim.EstimatedSyncDurationMs));
