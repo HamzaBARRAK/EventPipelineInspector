@@ -45,8 +45,8 @@ namespace PipelineInspector.XTB.Forms
             layers.Text = L.T("Ui.CheckLayers");
             layers.Checked = settings.CheckComponentLayers;
             annotations.Text = string.IsNullOrEmpty(settings.AnnotationsPath) ? defaultAnnotationsPath : settings.AnnotationsPath;
-            language.Items.AddRange(new object[] { L.T("Ui.LanguageAuto"), "English", "Français" });
-            language.SelectedIndex = settings.Language == "en" ? 1 : settings.Language == "fr" ? 2 : 0;
+            language.Items.AddRange(new object[] { "English", "Français" });
+            language.SelectedIndex = settings.Language == "fr" ? 1 : 0;
 
             foreach (var rule in new RuleEngine().Rules)
             {
@@ -105,7 +105,7 @@ namespace PipelineInspector.XTB.Forms
             settings.ScanAssemblies = scan.Checked;
             settings.CheckComponentLayers = layers.Checked;
             settings.AnnotationsPath = annotations.Text.Trim();
-            settings.Language = language.SelectedIndex == 1 ? "en" : language.SelectedIndex == 2 ? "fr" : null;
+            settings.Language = language.SelectedIndex == 1 ? "fr" : "en";
             var all = new RuleEngine().Rules;
             settings.DisabledRules = all.Where((r, i) => !rules.GetItemChecked(i)).Select(r => r.Code).ToList();
         }

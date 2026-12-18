@@ -77,7 +77,13 @@ namespace PipelineInspector.Core.Settings
             try
             {
                 if (File.Exists(path))
-                    return JsonConvert.DeserializeObject<RuleSettings>(File.ReadAllText(path)) ?? new RuleSettings();
+                {
+                    // Replace: otherwise the saved lists are appended to the default ones on every load
+                    var settings = JsonConvert.DeserializeObject<RuleSettings>(File.ReadAllText(path),
+                        new JsonSerializerSettings { ObjectCreationHandling = ObjectCreationHandling.Replace }) ?? new RuleSettings();
+                    settings.IgnoredPrefixes = (settings.IgnoredPrefixes ?? new List<string>()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                    return settings;
+                }
             }
             catch (Exception)
             {

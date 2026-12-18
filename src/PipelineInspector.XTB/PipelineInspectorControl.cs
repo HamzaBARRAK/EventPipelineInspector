@@ -96,7 +96,7 @@ namespace PipelineInspector.XTB
         /// <summary>The language must be set before the field initializers build the panels.</summary>
         static PipelineInspectorControl()
         {
-            try { L.Language = RuleSettings.Load(SettingsPath).Language ?? L.Language; }
+            try { L.Language = RuleSettings.Load(SettingsPath).Language; }
             catch (Exception) { /* XrmToolBox paths not available */ }
         }
 

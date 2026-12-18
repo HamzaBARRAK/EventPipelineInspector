@@ -134,7 +134,6 @@ namespace PipelineInspector.Core.Localization
             ("Ui.AnnotationsFile", "Plugin annotations file", "Fichier d'annotations des plugins"),
             ("Ui.Open", "Open", "Ouvrir"),
             ("Ui.Language", "Language", "Langue"),
-            ("Ui.LanguageAuto", "XrmToolBox / Windows", "XrmToolBox / Windows"),
             ("Ui.ResetIgnored", "Reset ignored alerts", "Réinitialiser les alertes ignorées"),
             ("Ui.Cancel", "Cancel", "Annuler"),
             ("Ui.RestartForLanguage", "The new language applies when the tool is reopened.", "La nouvelle langue s'applique à la réouverture de l'outil."),

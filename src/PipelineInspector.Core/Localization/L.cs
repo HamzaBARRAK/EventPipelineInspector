@@ -7,18 +7,17 @@ using PipelineInspector.Core.Model;
 namespace PipelineInspector.Core.Localization
 {
     /// <summary>
-    /// Texts of the tool: English by default, French when the UI culture (or the setting) is French.
+    /// Texts of the tool: English by default, French only when chosen in the settings.
     /// Keys are listed in <see cref="Texts"/> and <see cref="UiTexts"/>.
     /// </summary>
     public static partial class L
     {
         private static Dictionary<string, (string En, string Fr)> table;
 
-        /// <summary>Forced language ("en" / "fr"); null = current UI culture.</summary>
+        /// <summary>"fr" for French; anything else (null included) = English.</summary>
         public static string Language { get; set; }
 
-        public static bool IsFrench
-            => string.Equals(Language ?? Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName, "fr", StringComparison.OrdinalIgnoreCase);
+        public static bool IsFrench => string.Equals(Language, "fr", StringComparison.OrdinalIgnoreCase);
 
         public static string T(string key)
         {
