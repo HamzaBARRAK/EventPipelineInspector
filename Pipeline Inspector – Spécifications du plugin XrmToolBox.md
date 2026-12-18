@@ -1,6 +1,6 @@
 # Pipeline Inspector – Spécifications du plugin XrmToolBox
 
-Dec 16, 2026 · @Hamza
+Dec 16, 2026 · @Hamza BARRAK
 
 ## Vision et positionnement
 
