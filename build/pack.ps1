@@ -35,6 +35,13 @@ Copy-Item (Join-Path $bin "EventPipelineInspector.dll") $plugins
 Get-ChildItem $bin -Filter *.dll | Where-Object { $_.Name -ne "EventPipelineInspector.dll" -and $shared -notcontains $_.BaseName } |
     ForEach-Object { Copy-Item $_.FullName $sub }
 
+# Package readme shown by nuget.org: relative links and images only work on GitHub, so they become absolute.
+$github = "https://github.com/HamzaBARRAK/EventPipelineInspector"
+$readme = [IO.File]::ReadAllText((Join-Path $root "README.md"))
+$readme = [regex]::Replace($readme, '(!\[[^\]]*\])\((?!https?:|#)([^)]+)\)', "`$1(https://raw.githubusercontent.com/HamzaBARRAK/EventPipelineInspector/main/`$2)")
+$readme = [regex]::Replace($readme, '\]\((?!https?:|#)([^)]+)\)', "]($github/blob/main/`$1)")
+[IO.File]::WriteAllText((Join-Path $staging "README.md"), $readme, (New-Object Text.UTF8Encoding $false))
+
 New-Item -ItemType Directory -Force $artifacts | Out-Null
 $nuget = Join-Path $artifacts "nuget.exe"
 if (-not (Test-Path $nuget)) {
