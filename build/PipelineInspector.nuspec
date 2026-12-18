@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>PipelineInspector</id>
+    <version>$version$</version>
+    <title>Pipeline Inspector</title>
+    <authors>Hamza</authors>
+    <owners>Hamza</owners>
+    <license type="expression">MIT</license>
+    <projectUrl>https://github.com/hamzabarrak/PipelineInspector</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/hamzabarrak/PipelineInspector/main/build/icon.png</iconUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Everything Dataverse runs when a record of a table receives a message: plugin steps, real-time and background workflows, cloud flows, business rules, webhooks and Custom APIs on one ordered timeline. Field change simulation with domino effect, 15 alert rules (loops, unfiltered updates, duplicate ranks, slow plugins...), observed mode from the Plugin Trace Log, environment comparison, and Markdown / Excel / HTML / Mermaid / JSON export. Read only.</description>
+    <summary>Unified, ordered view of the Dataverse event pipeline with simulation, alerts and documentation export.</summary>
+    <releaseNotes>$releaseNotes$</releaseNotes>
+    <tags>XrmToolBox Plugins Dataverse Pipeline Plugin Workflow Flow Audit Documentation</tags>
+    <dependencies>
+      <dependency id="XrmToolBoxPackage" version="1.2025.10.74" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="staging\Plugins\**\*.*" target="lib\net48\Plugins" />
+  </files>
+</package>

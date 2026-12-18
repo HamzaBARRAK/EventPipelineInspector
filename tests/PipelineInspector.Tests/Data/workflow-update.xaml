@@ -1,0 +1,23 @@
+<Activity x:Class="XrmWorkflow5c1f0a6e" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mxswa="clr-namespace:Microsoft.Xrm.Sdk.Workflow.Activities;assembly=Microsoft.Xrm.Sdk.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" xmlns:mcwc="clr-namespace:Microsoft.Crm.Workflow.ClientActivities;assembly=Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" xmlns:contoso="clr-namespace:Contoso.Workflows;assembly=Contoso.Workflows, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <mxswa:Workflow>
+    <Sequence DisplayName="ConditionStep1">
+      <mxswa:GetEntityProperty Attribute="revenue" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="account" Value="[ConditionBranchStep2_1]" />
+      <mxswa:GetEntityProperty Attribute="fullname" Entity="[InputEntities(&quot;related_primarycontactid#contact&quot;)]" EntityName="contact" Value="[ConditionBranchStep2_2]" />
+    </Sequence>
+    <Sequence DisplayName="UpdateStep1: Segment">
+      <mxswa:SetEntityProperty Attribute="customertypecode" Entity="[UpdatedEntities(&quot;primaryEntity#Temp&quot;)]" EntityName="account" Value="[UpdateStep1_1]" />
+      <mxswa:SetEntityProperty Attribute="creditonhold" Entity="[UpdatedEntities(&quot;primaryEntity#Temp&quot;)]" EntityName="account" Value="[UpdateStep1_2]" />
+      <mxswa:UpdateEntity DisplayName="UpdateStep1" Entity="[UpdatedEntities(&quot;primaryEntity#Temp&quot;)]" EntityName="account" />
+    </Sequence>
+    <Sequence DisplayName="UpdateStep2: Contact">
+      <mxswa:SetEntityProperty Attribute="description" Entity="[UpdatedEntities(&quot;related_primarycontactid#contact#Temp&quot;)]" EntityName="contact" Value="[UpdateStep2_1]" />
+      <mxswa:UpdateEntity DisplayName="UpdateStep2" Entity="[UpdatedEntities(&quot;related_primarycontactid#contact#Temp&quot;)]" EntityName="contact" />
+    </Sequence>
+    <Sequence DisplayName="CreateStep3: Task">
+      <mxswa:SetEntityProperty Attribute="subject" Entity="[CreatedEntities(&quot;CreateStep3_localParameter#Temp&quot;)]" EntityName="task" Value="[CreateStep3_1]" />
+      <mxswa:CreateEntity EntityId="{x:Null}" DisplayName="CreateStep3" Entity="[CreatedEntities(&quot;CreateStep3_localParameter#Temp&quot;)]" EntityName="task" />
+    </Sequence>
+    <mxswa:StartChildWorkflow DisplayName="ChildStep4" EntityId="[InputEntities(&quot;primaryEntity&quot;).Id]" EntityName="account" WorkflowId="b0a1c2d3-0000-4000-8000-123456789abc" />
+    <contoso:ComputeScore DisplayName="Score" />
+  </mxswa:Workflow>
+</Activity>

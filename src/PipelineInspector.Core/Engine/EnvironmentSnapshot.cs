@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+using PipelineInspector.Core.Model;
+using PipelineInspector.Core.Readers;
+
+namespace PipelineInspector.Core.Engine
+{
+    /// <summary>
+    /// Everything read from one environment, kept in memory for the connection: the timeline of any table and message,
+    /// the simulation and the exports are computed from it without any new network call.
+    /// </summary>
+    public class EnvironmentSnapshot
+    {
+        /// <summary>Messages that, when no table filter is registered, apply to every table.</summary>
+        public static readonly HashSet<string> TableMessages = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "Create", "Update", "Delete", "Retrieve", "RetrieveMultiple", "Assign", "SetState", "SetStateDynamicEntity",
+            "Associate", "Disassociate", "GrantAccess", "ModifyAccess", "RevokeAccess", "Merge", "Upsert", "CreateMultiple", "UpdateMultiple"
+        };
+
+        public string EnvironmentName { get; set; }
+        public string EnvironmentUrl { get; set; }
+        public Guid OrganizationId { get; set; }
+
+        /// <summary>Power Platform environment id (maker portal links).</summary>
+        public string EnvironmentId { get; set; }
+
+        public string OrganizationVersion { get; set; }
+        public DateTime LoadedOn { get; set; } = DateTime.Now;
+        public string ToolVersion { get; set; }
+
+        /// <summary>True when the current user has the System Administrator role (required).</summary>
+        public bool IsSystemAdministrator { get; set; }
+
+        public List<EventNode> Nodes { get; set; } = new List<EventNode>();
+        public List<EntityInfo> Entities { get; set; } = new List<EntityInfo>();
+        public List<SolutionInfo> Solutions { get; set; } = new List<SolutionInfo>();
+        public List<string> Warnings { get; set; } = new List<string>();
+
+        /// <summary>Columns of the tables already opened (kept in the JSON snapshot for offline use).</summary>
+        public Dictionary<string, List<ColumnInfo>> Columns { get; set; } = new Dictionary<string, List<ColumnInfo>>(StringComparer.OrdinalIgnoreCase);
+
+        [JsonIgnore]
+        public EntityMetadataCache Metadata { get; set; }
+
+        [JsonIgnore]
+        public List<QueryLogEntry> Log { get; set; } = new List<QueryLogEntry>();
+
+        public List<ColumnInfo> ColumnsOf(string entity)
+        {
+            if (string.IsNullOrEmpty(entity)) return new List<ColumnInfo>();
+            lock (Columns)
+                if (Columns.TryGetValue(entity, out var cached)) return cached;
+            if (Metadata == null) return new List<ColumnInfo>();
+            var cols = Metadata.Columns(entity);
+            lock (Columns) Columns[entity] = cols;
+            return cols;
+        }
+
+        /// <summary>Columns already loaded (no network call): used when building graphs on the UI thread.</summary>
+        public List<ColumnInfo> CachedColumnsOf(string entity)
+        {
+            if (string.IsNullOrEmpty(entity)) return new List<ColumnInfo>();
+            lock (Columns) return Columns.TryGetValue(entity, out var cached) ? cached : new List<ColumnInfo>();
+        }
+
+        public bool HasColumns(string entity)
+        {
+            lock (Columns) return Columns.ContainsKey(entity ?? "");
+        }
+
+        public EntityInfo Entity(string logicalName)
+            => Entities.FirstOrDefault(e => string.Equals(e.LogicalName, logicalName, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>Nodes applying to a table, including steps registered without a table on generic messages.</summary>
+        public IEnumerable<EventNode> NodesOf(string entity)
+            => Nodes.Where(n => string.Equals(n.Entity, entity, StringComparison.OrdinalIgnoreCase)
+                                || (n.Entity == "*" && TableMessages.Contains(n.Message ?? "")));
+
+        /// <summary>Tables having at least one element, with their messages (navigation tree).</summary>
+        public IEnumerable<(string Entity, IEnumerable<string> Messages)> TablesWithMessages(Func<EventNode, bool> visible)
+            => Nodes.Where(visible)
+                    .Where(n => n.Mode == ExecutionMode.Sync || n.Mode == ExecutionMode.Async || n.Kind == EventKind.BusinessRule)
+                    .GroupBy(n => n.Entity, StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(g => g.Key == "*" ? "~" : g.Key)
+                    .Select(g => (g.Key, (IEnumerable<string>)g.Select(n => n.Message).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(MessageOrder).ToList()));
+
+        public IEnumerable<string> MessagesOf(string entity)
+            => NodesOf(entity).Select(n => n.Message).Where(m => !string.IsNullOrEmpty(m))
+                              .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(MessageOrder);
+
+        /// <summary>Messages first in the usual order: Create, Update, Delete...</summary>
+        public static string MessageOrder(string message)
+        {
+            var known = new[] { "Create", "Update", "Delete", "Assign", "SetState", "Associate", "Disassociate", "Retrieve", "RetrieveMultiple" };
+            var i = Array.FindIndex(known, k => string.Equals(k, message, StringComparison.OrdinalIgnoreCase));
+            return i >= 0 ? i.ToString("00") : "99" + message;
+        }
+    }
+}
