@@ -5,7 +5,8 @@
   Also copies the plugin into the local XrmToolBox Plugins folder (XrmToolBox must be closed).
 #>
 param(
-    [string]$Version = (Get-Date -Format "yyyy.M.d") + ".1",
+    # XrmToolBox convention 1.YYYY.M.D: four parts at most for .NET and NuGet
+    [string]$Version = "1." + (Get-Date -Format "yyyy.M.d"),
     [string]$ReleaseNotes = "Initial release.",
     [switch]$Deploy,
     [switch]$SkipTests
@@ -14,7 +15,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
 $artifacts = Join-Path $root "artifacts"
 $staging = Join-Path $PSScriptRoot "staging"
-$xtbVersion = "1." + $Version
+$xtbVersion = $Version
 
 dotnet build "$root\PipelineInspector.sln" -c Release -nologo -p:Version=$xtbVersion
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
