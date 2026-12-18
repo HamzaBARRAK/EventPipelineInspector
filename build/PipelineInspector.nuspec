@@ -15,7 +15,7 @@
     <releaseNotes>$releaseNotes$</releaseNotes>
     <tags>XrmToolBox Plugins Dataverse Pipeline Plugin Workflow Flow Audit Documentation</tags>
     <dependencies>
-      <dependency id="XrmToolBoxPackage" version="1.2025.10.74" />
+      <dependency id="XrmToolBox" version="1.2025.10.74" />
     </dependencies>
   </metadata>
   <files>
