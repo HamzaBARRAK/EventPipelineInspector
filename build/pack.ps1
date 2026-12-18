@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Builds Pipeline Inspector, runs the tests and produces the XrmToolBox NuGet package.
+  Builds Event Pipeline Inspector, runs the tests and produces the XrmToolBox NuGet package.
 .PARAMETER Deploy
   Also copies the plugin into the local XrmToolBox Plugins folder (XrmToolBox must be closed).
 #>

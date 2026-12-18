@@ -23,7 +23,7 @@ namespace PipelineInspector.XTB.Forms
         public MultiExportForm(EnvironmentSnapshot snapshot, IEnumerable<string> entities, string currentEntity)
         {
             this.snapshot = snapshot;
-            Text = "Pipeline Inspector – " + L.T("Ui.MultiExport");
+            Text = "Event Pipeline Inspector – " + L.T("Ui.MultiExport");
             StartPosition = FormStartPosition.CenterParent;
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;

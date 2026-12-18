@@ -27,7 +27,7 @@ namespace PipelineInspector.XTB.Forms
         public SettingsForm(RuleSettings settings, string defaultAnnotationsPath)
         {
             this.settings = settings;
-            Text = "Pipeline Inspector – " + L.T("Ui.Settings");
+            Text = "Event Pipeline Inspector – " + L.T("Ui.Settings");
             StartPosition = FormStartPosition.CenterParent;
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;

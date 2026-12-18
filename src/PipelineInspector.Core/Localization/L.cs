@@ -149,14 +149,14 @@ namespace PipelineInspector.Core.Localization
             ("Col.Difference", "Difference", "Différence"),
 
             // Exports
-            ("Export.Header", "Environment: {0} · Generated on {1} by Pipeline Inspector {2}", "Environnement : {0} · Généré le {1} par Pipeline Inspector {2}"),
+            ("Export.Header", "Environment: {0} · Generated on {1} by Event Pipeline Inspector {2}", "Environnement : {0} · Généré le {1} par Event Pipeline Inspector {2}"),
             ("Export.Alerts", "Alerts", "Alertes"),
             ("Export.NoAlert", "No alert.", "Aucune alerte."),
             ("Export.Simulation", "Simulation", "Simulation"),
             ("Export.ChangedColumns", "Modified columns", "Colonnes modifiées"),
             ("Export.Wave", "Wave", "Vague"),
             ("Export.Clipboard", "Copy summary to clipboard", "Copier le résumé dans le presse-papier"),
-            ("Export.IndexTitle", "Pipeline Inspector – summary", "Pipeline Inspector – sommaire"),
+            ("Export.IndexTitle", "Event Pipeline Inspector – summary", "Event Pipeline Inspector – sommaire"),
             ("Export.GeneratedOn", "Generated on", "Généré le"),
             ("Export.TotalAlerts", "Alerts", "Alertes"),
             ("Sheet.Timeline", "Timeline", "Frise"),

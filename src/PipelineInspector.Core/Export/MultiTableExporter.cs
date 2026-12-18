@@ -74,7 +74,7 @@ namespace PipelineInspector.Core.Export
         {
             var sb = new StringBuilder();
             sb.AppendLine($"# {L.T("Export.IndexTitle")} – {snapshot.EnvironmentName}");
-            sb.AppendLine($"{L.T("Export.GeneratedOn")} {DateTime.Now:yyyy-MM-dd HH:mm} · Pipeline Inspector {snapshot.ToolVersion}");
+            sb.AppendLine($"{L.T("Export.GeneratedOn")} {DateTime.Now:yyyy-MM-dd HH:mm} · Event Pipeline Inspector {snapshot.ToolVersion}");
             sb.AppendLine();
             sb.AppendLine($"| {L.T("Col.Table")} | {L.T("Col.Message")} | {L.T("Col.Elements")} | {L.Severity(Severity.Critical)} | {L.Severity(Severity.High)} | {L.Severity(Severity.Medium)} | {L.Severity(Severity.Info)} |");
             sb.AppendLine("|---|---|---|---|---|---|---|");

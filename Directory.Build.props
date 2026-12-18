@@ -4,7 +4,7 @@
     <Nullable>disable</Nullable>
     <Authors>Hamza BARRAK</Authors>
     <Company>Hamza BARRAK</Company>
-    <Product>Pipeline Inspector</Product>
+    <Product>Event Pipeline Inspector</Product>
     <Copyright>Copyright © 2026 Hamza BARRAK</Copyright>
     <Version>1.2026.12.18</Version>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>

@@ -899,7 +899,7 @@ namespace PipelineInspector.XTB
 
         private void OpenSnapshot()
         {
-            using (var dlg = new OpenFileDialog { Filter = "Pipeline Inspector JSON|*.json" })
+            using (var dlg = new OpenFileDialog { Filter = "Event Pipeline Inspector JSON|*.json" })
             {
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
                 try

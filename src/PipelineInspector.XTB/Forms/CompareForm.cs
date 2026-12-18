@@ -28,7 +28,7 @@ namespace PipelineInspector.XTB.Forms
         public CompareForm(Func<PipelineDocument> currentEnvironment)
         {
             current = currentEnvironment;
-            Text = "Pipeline Inspector – " + L.T("Compare.Title");
+            Text = "Event Pipeline Inspector – " + L.T("Compare.Title");
             StartPosition = FormStartPosition.CenterParent;
             Width = 1100;
             Height = 700;
@@ -70,7 +70,7 @@ namespace PipelineInspector.XTB.Forms
             var b = new Button { Text = "…", Width = 30 };
             b.Click += (s, e) =>
             {
-                using (var dlg = new OpenFileDialog { Filter = "Pipeline Inspector JSON (*.json)|*.json" })
+                using (var dlg = new OpenFileDialog { Filter = "Event Pipeline Inspector JSON (*.json)|*.json" })
                     if (dlg.ShowDialog(this) == DialogResult.OK) box.Text = dlg.FileName;
             };
             return b;

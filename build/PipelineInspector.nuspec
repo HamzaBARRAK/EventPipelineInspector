@@ -3,7 +3,7 @@
   <metadata>
     <id>PipelineInspector</id>
     <version>$version$</version>
-    <title>Pipeline Inspector</title>
+    <title>Event Pipeline Inspector</title>
     <authors>Hamza BARRAK</authors>
     <owners>Hamza BARRAK</owners>
     <license type="expression">MIT</license>

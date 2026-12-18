@@ -1,7 +1,7 @@
-# Pipeline Inspector (XrmToolBox)
+# Event Pipeline Inspector (XrmToolBox)
 
 Que se passe-t-il exactement quand un enregistrement de la table X reçoit le message Y ?
-Pipeline Inspector réunit sur une seule frise ordonnée tout ce que Dataverse déclenche :
+Event Pipeline Inspector réunit sur une seule frise ordonnée tout ce que Dataverse déclenche :
 - steps de plugins, webhooks, service endpoints et Custom API ;
 - workflows classiques temps réel et en arrière-plan ;
 - cloud flows, y compris ceux créés hors solution ;

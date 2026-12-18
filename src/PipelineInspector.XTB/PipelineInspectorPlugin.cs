@@ -9,7 +9,7 @@ namespace PipelineInspector.XTB
 {
     /// <summary>MEF entry point of the XrmToolBox tool.</summary>
     [Export(typeof(IXrmToolBoxPlugin)),
-     ExportMetadata("Name", "Pipeline Inspector"),
+     ExportMetadata("Name", "Event Pipeline Inspector"),
      ExportMetadata("Description", "Everything Dataverse runs when a record of a table receives a message: plugins, workflows, cloud flows and business rules on one ordered timeline, with field simulation, alerts and documentation export."),
      ExportMetadata("SmallImageBase64", SmallImage),
      ExportMetadata("BigImageBase64", BigImage),

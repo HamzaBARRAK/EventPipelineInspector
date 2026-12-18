@@ -1,10 +1,10 @@
-# Pipeline Inspector – Spécifications du plugin XrmToolBox
+# Event Pipeline Inspector – Spécifications du plugin XrmToolBox
 
 Dec 16, 2026 · @Hamza BARRAK
 
 ## Vision et positionnement
 
-Pipeline Inspector répond à une question unique : « que se passe-t-il exactement quand un enregistrement de la table X reçoit le message Y ? ». L'outil réunit sur une seule frise tout ce que Dataverse déclenche, dans l'ordre réel, avec des alertes et un export de documentation.
+Event Pipeline Inspector répond à une question unique : « que se passe-t-il exactement quand un enregistrement de la table X reçoit le message Y ? ». L'outil réunit sur une seule frise tout ce que Dataverse déclenche, dans l'ordre réel, avec des alertes et un export de documentation.
 
 **Problème.** Sur un projet D365 CE mature, la logique d'une table est éclatée entre plugins, workflows classiques temps réel et asynchrones, flows Power Automate déclenchés par Dataverse, règles métier et colonnes calculées. Comprendre un comportement inattendu oblige à ouvrir trois ou quatre outils et à reconstruire l'ordre de tête.
 
@@ -24,7 +24,7 @@ Pipeline Inspector répond à une question unique : « que se passe-t-il exactem
 | [FlowEventExplorer](https://www.nuget.org/packages/FlowEventExplorer) | Flows automatisés par table et événement | Flows uniquement |
 | [Plugin Dependency Graph](https://packages.nuget.org/packages/XrmToolSuite.PluginDependencyGraph) | Graphe assembly → step → image, steps en double | Plugins uniquement, pas de frise ni de simulation |
 
-**Proposition de valeur.** Pipeline Inspector est le seul outil qui combine les quatre sources sur une frise ordonnée, simule l'effet d'une modification de champ, détecte les risques et produit une documentation exportable. Il reste en lecture seule en V1 : aucun risque pour l'environnement analysé.
+**Proposition de valeur.** Event Pipeline Inspector est le seul outil qui combine les quatre sources sur une frise ordonnée, simule l'effet d'une modification de champ, détecte les risques et produit une documentation exportable. Il reste en lecture seule en V1 : aucun risque pour l'environnement analysé.
 
 ## Périmètre fonctionnel
 
@@ -223,7 +223,7 @@ L'export transforme une analyse en livrable : documentation technique, annexe d'
 
 ```markdown
 # Pipeline – account / Update
-Environnement : contoso-prod · Généré le 2026-12-16 par Pipeline Inspector 1.0
+Environnement : contoso-prod · Généré le 2026-12-16 par Event Pipeline Inspector 1.0
 
 ## PreOperation (20) – dans la transaction
 | Rang | Type | Nom | Filtrage | Run as |
@@ -359,7 +359,7 @@ Un MVP publiable en environ 6 semaines à temps partiel, puis une V2 guidée par
 - [ ] Position exacte des règles métier de portée Entité dans le pipeline serveur.
 - [x] Droits : le rôle **System Administrator** est requis. L'outil vérifie le rôle à la connexion et affiche un avertissement si l'utilisateur ne l'a pas.
 - [x] Cloud flows hors solution : ils sont **toujours inclus** (lecture directe de workflow et callbackregistration, sans passer par solutioncomponent). Le filtre « Solution » ne fait que marquer les éléments ; il n'en masque aucun qui s'exécute réellement, sinon la frise serait fausse.
-- [ ] Nom définitif du plugin (vérifier qu'aucun outil de la Tool Library ne porte déjà « Pipeline Inspector »).
+- [x] Nom définitif du plugin : **Event Pipeline Inspector** (décidé le 18/12/2026).
 
 **Périmètre de développement.** Le projet est développé en une seule fois : toutes les fonctionnalités marquées MVP et V2 font partie de la livraison.
 
