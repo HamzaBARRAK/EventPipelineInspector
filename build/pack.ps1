@@ -17,22 +17,22 @@ $artifacts = Join-Path $root "artifacts"
 $staging = Join-Path $PSScriptRoot "staging"
 $xtbVersion = $Version
 
-dotnet build "$root\PipelineInspector.sln" -c Release -nologo -p:Version=$xtbVersion
+dotnet build "$root\EventPipelineInspector.sln" -c Release -nologo -p:Version=$xtbVersion
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 if (-not $SkipTests) {
-    dotnet test "$root\tests\PipelineInspector.Tests\PipelineInspector.Tests.csproj" -c Release --no-build -nologo
+    dotnet test "$root\tests\EventPipelineInspector.Tests\EventPipelineInspector.Tests.csproj" -c Release --no-build -nologo
     if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
 }
 
-# Plugins\PipelineInspector.dll + Plugins\PipelineInspector\<dependencies>
+# Plugins\EventPipelineInspector.dll + Plugins\EventPipelineInspector\<dependencies>
 # Assemblies shared with XrmToolBox (SDK, Newtonsoft) are never shipped: their types must be the host's.
 $shared = @("Microsoft.Xrm.Sdk", "Microsoft.Crm.Sdk.Proxy", "Newtonsoft.Json", "System.ServiceModel.Http", "System.ServiceModel.Primitives")
-$bin = Join-Path $root "src\PipelineInspector.XTB\bin\Release\net48"
+$bin = Join-Path $root "src\EventPipelineInspector.XTB\bin\Release\net48"
 if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
 $plugins = New-Item -ItemType Directory -Force (Join-Path $staging "Plugins")
-$sub = New-Item -ItemType Directory -Force (Join-Path $plugins "PipelineInspector")
-Copy-Item (Join-Path $bin "PipelineInspector.dll") $plugins
-Get-ChildItem $bin -Filter *.dll | Where-Object { $_.Name -ne "PipelineInspector.dll" -and $shared -notcontains $_.BaseName } |
+$sub = New-Item -ItemType Directory -Force (Join-Path $plugins "EventPipelineInspector")
+Copy-Item (Join-Path $bin "EventPipelineInspector.dll") $plugins
+Get-ChildItem $bin -Filter *.dll | Where-Object { $_.Name -ne "EventPipelineInspector.dll" -and $shared -notcontains $_.BaseName } |
     ForEach-Object { Copy-Item $_.FullName $sub }
 
 New-Item -ItemType Directory -Force $artifacts | Out-Null
@@ -40,12 +40,14 @@ $nuget = Join-Path $artifacts "nuget.exe"
 if (-not (Test-Path $nuget)) {
     Invoke-WebRequest "https://dist.nuget.org/win-x86-commandline/v6.11.1/nuget.exe" -OutFile $nuget
 }
-& $nuget pack (Join-Path $PSScriptRoot "PipelineInspector.nuspec") -OutputDirectory $artifacts -BasePath $PSScriptRoot `
+& $nuget pack (Join-Path $PSScriptRoot "EventPipelineInspector.nuspec") -OutputDirectory $artifacts -BasePath $PSScriptRoot `
     -Properties "version=$xtbVersion;releaseNotes=$ReleaseNotes" -NoPackageAnalysis
 if ($LASTEXITCODE -ne 0) { throw "Pack failed" }
 
 if ($Deploy) {
     $target = Join-Path $env:APPDATA "MscrmTools\XrmToolBox\Plugins"
+    # Files of the versions named "PipelineInspector": otherwise XrmToolBox lists the tool twice
+    Remove-Item (Join-Path $target "PipelineInspector.dll"), (Join-Path $target "PipelineInspector") -Recurse -Force -ErrorAction SilentlyContinue
     Copy-Item (Join-Path $plugins "*") $target -Recurse -Force
     Write-Host "Deployed to $target"
 }

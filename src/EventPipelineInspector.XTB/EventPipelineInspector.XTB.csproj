@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>EventPipelineInspector.XTB</RootNamespace>
+    <AssemblyName>EventPipelineInspector</AssemblyName>
+    <GenerateResourceUsePreserializedResources>false</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Provided by XrmToolBox at run time: compile only, never copied. -->
+    <PackageReference Include="XrmToolBoxPackage" Version="1.2025.10.74">
+      <ExcludeAssets>runtime</ExcludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <!-- Version used by XrmToolBox.Extensibility (the package itself pulls an older one). -->
+    <PackageReference Include="MscrmTools.Xrm.Connection" Version="1.2025.9.64">
+      <ExcludeAssets>runtime</ExcludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EventPipelineInspector.Core\EventPipelineInspector.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+</Project>
