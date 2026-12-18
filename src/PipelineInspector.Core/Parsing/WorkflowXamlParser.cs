@@ -144,6 +144,7 @@ namespace PipelineInspector.Core.Parsing
                         });
                         break;
                     }
+                    case "SetState":
                     case "SetStateEntity":
                     {
                         var entity = Attr(el, "EntityName") ?? primaryEntity;
