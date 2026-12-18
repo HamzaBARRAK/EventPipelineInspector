@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using McTools.Xrm.Connection;
 using Microsoft.Xrm.Sdk;
@@ -49,6 +50,9 @@ namespace PipelineInspector.XTB
         private bool viewChosenByUser;
         private bool updatingSelectors;
         private Dictionary<string, Severity?> treeSeverity = new Dictionary<string, Severity?>();
+        private readonly Dictionary<string, List<NavigationTable>> treeCache = new Dictionary<string, List<NavigationTable>>();
+        private EnvironmentSnapshot treeSnapshot;
+        private CancellationTokenSource treeCancel;
 
         // Toolbar
         private readonly ToolStrip toolbar = new ToolStrip { GripStyle = ToolStripGripStyle.Hidden, ImageScalingSize = new Size(16, 16) };
@@ -451,38 +455,73 @@ namespace PipelineInspector.XTB
         };
 
         /// <summary>Left column: tables → messages with at least one element, count and highest severity.</summary>
-        private void RefreshTree()
+        /// <remarks>
+        /// With the Microsoft steps of a large environment this means thousands of graphs: they are computed in the
+        /// background (the timeline stays usable meanwhile) and kept per filter combination.
+        /// </remarks>
+        /// <param name="invalidate">The alerts or the elements changed: computed trees are obsolete.</param>
+        private void RefreshTree(bool invalidate = false)
         {
+            treeCancel?.Cancel();
             if (snapshot == null) return;
+            if (invalidate || !ReferenceEquals(treeSnapshot, snapshot))
+            {
+                treeCache.Clear();
+                treeSnapshot = snapshot;
+            }
             var filters = Filters();
             var display = Filters(true);
+            var key = $"{display.IncludeDisabled}|{filters.IncludeMicrosoft}|{filters.RestrictToSolution}|{filters.SolutionId}";
+            if (treeCache.TryGetValue(key, out var cached))
+            {
+                FillTree(cached);
+                return;
+            }
+
+            navigation.BeginUpdate();
+            navigation.Nodes.Clear();
+            navigation.Nodes.Add(new TreeNode(L.T("Ui.ComputingTree")) { ImageKey = "none", SelectedImageKey = "none" });
+            navigation.EndUpdate();
+
+            var cancel = treeCancel = new CancellationTokenSource();
+            var current = snapshot;
+            var currentSettings = settings;
+            Task.Run(() => NavigationSummary.Build(current, builder, ruleEngine, currentSettings, filters, display, cancel.Token), cancel.Token)
+                .ContinueWith(t =>
+                {
+                    if (cancel.IsCancellationRequested || IsDisposed || !ReferenceEquals(current, snapshot)) return;
+                    if (t.IsFaulted)
+                    {
+                        navigation.Nodes.Clear();
+                        navigation.Nodes.Add(new TreeNode(t.Exception.GetBaseException().Message));
+                        return;
+                    }
+                    treeCache[key] = t.Result;
+                    FillTree(t.Result);
+                }, TaskScheduler.FromCurrentSynchronizationContext());
+        }
+
+        private void FillTree(List<NavigationTable> tables)
+        {
             treeSeverity = new Dictionary<string, Severity?>();
             navigation.BeginUpdate();
             navigation.Nodes.Clear();
-            foreach (var (entity, messages) in snapshot.TablesWithMessages(n => EventGraphBuilder.IsVisible(n, display)))
+            foreach (var table in tables)
             {
-                var tableNode = new TreeNode(entity == "*" ? L.T("Ui.AllTables") : DisplayName(entity)) { Tag = entity };
-                Severity? tableMax = null;
-                var total = 0;
-                foreach (var message in messages)
+                var tableNode = new TreeNode($"{(table.Entity == "*" ? L.T("Ui.AllTables") : DisplayName(table.Entity))} ({table.Total})") { Tag = table.Entity };
+                foreach (var m in table.Messages)
                 {
-                    var g = builder.BuildGraph(snapshot, entity, message, filters);
-                    var count = g.ServerNodes.Count(n => EventGraphBuilder.IsVisible(n, display) && n.ViaMessage == null);
-                    if (count == 0) continue;
-                    var max = ruleEngine.Evaluate(g, settings).Where(a => !a.IsIgnored).Select(a => (Severity?)a.Severity).DefaultIfEmpty(null).Max();
-                    treeSeverity[$"{entity}|{message}"] = max;
-                    if (max.HasValue && (!tableMax.HasValue || max > tableMax)) tableMax = max;
-                    total += count;
-                    var key = max?.ToString() ?? "none";
-                    tableNode.Nodes.Add(new TreeNode($"{message} ({count})") { Tag = $"{entity}|{message}", ImageKey = key, SelectedImageKey = key });
+                    treeSeverity[$"{table.Entity}|{m.Message}"] = m.MaxSeverity;
+                    var key = m.MaxSeverity?.ToString() ?? "none";
+                    tableNode.Nodes.Add(new TreeNode($"{m.Message} ({m.Count})") { Tag = $"{table.Entity}|{m.Message}", ImageKey = key, SelectedImageKey = key });
                 }
-                if (tableNode.Nodes.Count == 0) continue;
-                tableNode.Text += $" ({total})";
+                var tableMax = table.MaxSeverity;
                 tableNode.ImageKey = tableNode.SelectedImageKey = tableMax?.ToString() ?? "none";
                 tableNode.ToolTipText = tableMax.HasValue ? $"{L.T("Col.Severity")}: {L.Severity(tableMax.Value)}" : null;
                 navigation.Nodes.Add(tableNode);
             }
             navigation.EndUpdate();
+            if (graph != null) SelectTreeNode(graph.Entity, graph.Message);
         }
 
         private string DisplayName(string entity)
@@ -685,7 +724,7 @@ namespace PipelineInspector.XTB
             SaveSettings();
             var selected = timeline.SelectedNode?.Key;
             ShowGraph();
-            RefreshTree();
+            RefreshTree(true);
             if (selected != null) SelectNode(selected);
         }
 
@@ -989,7 +1028,7 @@ namespace PipelineInspector.XTB
             {
                 PluginWritesResolver.ApplyAnnotations(snapshot.Nodes, annotations);
                 EventGraphBuilder.ApplyMicrosoftFlag(snapshot.Nodes, settings);
-                RefreshTree();
+                RefreshTree(true);
                 ShowGraph();
             }
             if (language != settings.Language)

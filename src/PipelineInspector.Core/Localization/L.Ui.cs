@@ -37,6 +37,7 @@ namespace PipelineInspector.Core.Localization
             ("Ui.Copied", "Summary copied to the clipboard.", "Résumé copié dans le presse-papier."),
             ("Ui.ExportDone", "Export done. Open the file?", "Export terminé. Ouvrir le fichier ?"),
             ("Ui.Exporting", "Exporting…", "Export en cours…"),
+            ("Ui.ComputingTree", "Computing the tables and alerts…", "Calcul des tables et des alertes…"),
             ("Ui.AllTables", "(all tables)", "(toutes les tables)"),
 
             // Timeline

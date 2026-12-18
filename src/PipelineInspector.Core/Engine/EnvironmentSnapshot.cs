@@ -95,8 +95,36 @@ namespace PipelineInspector.Core.Engine
 
         /// <summary>Nodes applying to a table, including steps registered without a table on generic messages.</summary>
         public IEnumerable<EventNode> NodesOf(string entity)
-            => Nodes.Where(n => string.Equals(n.Entity, entity, StringComparison.OrdinalIgnoreCase)
-                                || (n.Entity == "*" && TableMessages.Contains(n.Message ?? "")));
+        {
+            var index = Index();
+            var own = index.TryGetValue(entity ?? "", out var list) ? list : new List<EventNode>();
+            if (entity == "*") return own;
+            return index.TryGetValue("*", out var generic)
+                ? own.Concat(generic.Where(n => TableMessages.Contains(n.Message ?? "")))
+                : own;
+        }
+
+        [JsonIgnore] private Dictionary<string, List<EventNode>> nodesByEntity;
+        [JsonIgnore] private List<EventNode> indexedList;
+        [JsonIgnore] private int indexedCount = -1;
+
+        /// <summary>Nodes grouped by table, rebuilt when the node list changes (the tree builds thousands of graphs).</summary>
+        private Dictionary<string, List<EventNode>> Index()
+        {
+            var current = nodesByEntity;
+            if (current != null && ReferenceEquals(indexedList, Nodes) && indexedCount == Nodes.Count) return current;
+            lock (TableMessages)
+            {
+                if (nodesByEntity == null || !ReferenceEquals(indexedList, Nodes) || indexedCount != Nodes.Count)
+                {
+                    nodesByEntity = Nodes.GroupBy(n => n.Entity ?? "", StringComparer.OrdinalIgnoreCase)
+                                         .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
+                    indexedList = Nodes;
+                    indexedCount = Nodes.Count;
+                }
+                return nodesByEntity;
+            }
+        }
 
         /// <summary>Tables having at least one element, with their messages (navigation tree).</summary>
         public IEnumerable<(string Entity, IEnumerable<string> Messages)> TablesWithMessages(Func<EventNode, bool> visible)
