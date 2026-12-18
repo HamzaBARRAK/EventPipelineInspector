@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
   <metadata>
-    <id>PipelineInspector</id>
+    <id>HamzaBarrak.XrmToolBox.EventPipelineInspector</id>
     <version>$version$</version>
     <title>Event Pipeline Inspector</title>
     <authors>Hamza BARRAK</authors>
     <owners>Hamza BARRAK</owners>
     <license type="expression">MIT</license>
-    <projectUrl>https://github.com/hamzabarrak/PipelineInspector</projectUrl>
-    <iconUrl>https://raw.githubusercontent.com/hamzabarrak/PipelineInspector/main/build/icon.png</iconUrl>
+    <projectUrl>https://github.com/HamzaBARRAK/EventPipelineInspector</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/HamzaBARRAK/EventPipelineInspector/main/build/icon.png</iconUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>Everything Dataverse runs when a record of a table receives a message: plugin steps, real-time and background workflows, cloud flows, business rules, webhooks and Custom APIs on one ordered timeline. Field change simulation with domino effect, 15 alert rules (loops, unfiltered updates, duplicate ranks, slow plugins...), observed mode from the Plugin Trace Log, environment comparison, and Markdown / Excel / HTML / Mermaid / JSON export. Read only.</description>
     <summary>Unified, ordered view of the Dataverse event pipeline with simulation, alerts and documentation export.</summary>

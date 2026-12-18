@@ -30,8 +30,8 @@ namespace PipelineInspector.XTB
     /// <summary>Main screen: toolbar, navigation tree, timeline, details and the bottom tabs.</summary>
     public class PipelineInspectorControl : PluginControlBase, IGitHubPlugin, IHelpPlugin, IMessageBusHost
     {
-        public const string GitHubUser = "hamzabarrak";
-        public const string GitHubRepository = "PipelineInspector";
+        public const string GitHubUser = "HamzaBARRAK";
+        public const string GitHubRepository = "EventPipelineInspector";
 
         /// <summary>Snapshots kept per connection while XrmToolBox is open ("Refresh" invalidates).</summary>
         private static readonly Dictionary<Guid, EnvironmentSnapshot> Cache = new Dictionary<Guid, EnvironmentSnapshot>();

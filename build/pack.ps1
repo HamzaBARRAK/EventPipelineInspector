@@ -48,4 +48,4 @@ if ($Deploy) {
     Copy-Item (Join-Path $plugins "*") $target -Recurse -Force
     Write-Host "Deployed to $target"
 }
-Write-Host "Package: $(Get-ChildItem $artifacts -Filter PipelineInspector.*.nupkg | Sort-Object LastWriteTime | Select-Object -Last 1)"
+Write-Host "Package: $(Get-ChildItem $artifacts -Filter *.nupkg | Sort-Object LastWriteTime | Select-Object -Last 1)"
