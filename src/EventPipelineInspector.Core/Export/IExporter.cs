@@ -26,8 +26,9 @@ namespace EventPipelineInspector.Core.Export
     {
         public static IEnumerable<EventGraph> None => Enumerable.Empty<EventGraph>();
 
-        public static IEnumerable<IExporter> All()
-            => EventGraphBuilder.Discover<IExporter>(null).OrderBy(e => Order(e.Format));
+        /// <summary>Exports discovered by reflection in the core and the given assemblies (the Excel export is in its own assembly).</summary>
+        public static IEnumerable<IExporter> All(params System.Reflection.Assembly[] extraAssemblies)
+            => EventGraphBuilder.Discover<IExporter>(extraAssemblies).OrderBy(e => Order(e.Format));
 
         private static int Order(string format)
         {

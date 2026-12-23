@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dataverse side of the tool: queries (Dataverse SDK), conversion of the rows into the plain records of the core,
+       environment load and assembly scan. Merged into the XrmToolBox plugin, not published as a package. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>EventPipelineInspector.Dataverse</RootNamespace>
+    <AssemblyName>EventPipelineInspector.Dataverse</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Provided by XrmToolBox at run time. -->
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.56" />
+    <PackageReference Include="System.Reflection.Metadata" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EventPipelineInspector.Core\EventPipelineInspector.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="EventPipelineInspector.Tests" />
+  </ItemGroup>
+</Project>

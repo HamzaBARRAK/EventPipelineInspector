@@ -12,6 +12,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\EventPipelineInspector.Core\EventPipelineInspector.Core.csproj" />
+    <ProjectReference Include="..\..\src\EventPipelineInspector.Dataverse\EventPipelineInspector.Dataverse.csproj" />
+    <ProjectReference Include="..\..\src\EventPipelineInspector.Export.Excel\EventPipelineInspector.Export.Excel.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="EventPipelineInspector.Tests" />

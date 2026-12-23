@@ -63,7 +63,7 @@ namespace EventPipelineInspector.Compare
             var settings = new RuleSettings();
             var started = DateTime.Now;
             var snapshot = Loader.Load(service, () => new ReadOnlyOrganizationService(client.Clone()), settings,
-                new Progress<LoadProgress>(p => Console.WriteLine($"{p.Percent,3}% {p.Message}")), CancellationToken.None);
+                new Progress<EventPipelineInspector.Dataverse.LoadProgress>(p => Console.WriteLine($"{p.Percent,3}% {p.Message}")), CancellationToken.None);
             Log($"loaded in {(DateTime.Now - started).TotalSeconds:0} s");
             var failures = snapshot.Warnings.Where(w => w.Contains("Read only:")).ToList();
             if (failures.Count > 0) throw new ReadOnlyViolationException(string.Join("; ", failures));

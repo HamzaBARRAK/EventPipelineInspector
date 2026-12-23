@@ -21,6 +21,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\EventPipelineInspector.Core\EventPipelineInspector.Core.csproj" />
+    <ProjectReference Include="..\EventPipelineInspector.Dataverse\EventPipelineInspector.Dataverse.csproj" />
+    <ProjectReference Include="..\EventPipelineInspector.Export.Excel\EventPipelineInspector.Export.Excel.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.ComponentModel.Composition" />

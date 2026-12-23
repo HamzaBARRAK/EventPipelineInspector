@@ -6,7 +6,8 @@ using EventPipelineInspector.Core.Comparison;
 using EventPipelineInspector.Core.Engine;
 using EventPipelineInspector.Core.Export;
 using EventPipelineInspector.Core.Model;
-using EventPipelineInspector.Core.Readers;
+using EventPipelineInspector.Core.Sources;
+using EventPipelineInspector.Dataverse;
 using EventPipelineInspector.Core.Rules;
 using EventPipelineInspector.Core.Settings;
 using Xunit;
@@ -73,7 +74,7 @@ namespace EventPipelineInspector.Tests
             {
                 new EventNode { Id = id, Kind = EventKind.PluginStep, Message = "Update", TypeName = "x" },
                 new EventNode { Id = id, Kind = EventKind.PluginStep, Message = "Update", TypeName = "x" },
-                new EventNode { Id = Guid.NewGuid(), Kind = EventKind.PluginStep, Message = "Update", TypeName = PluginStepReader.SyncWorkflowPluginType }
+                new EventNode { Id = Guid.NewGuid(), Kind = EventKind.PluginStep, Message = "Update", TypeName = PluginStepNodes.SyncWorkflowPluginType }
             });
             Assert.Single(nodes);
         }
@@ -310,7 +311,7 @@ namespace EventPipelineInspector.Tests
         {
             var graph = Graph();
             var alerts = new RuleEngine().Evaluate(graph, new RuleSettings());
-            var exporters = ExportHelper.All().ToList();
+            var exporters = ExportHelper.All(typeof(Export.Excel.ExcelExporter).Assembly).ToList();
             Assert.Equal(new[] { "md", "xlsx", "html", "mmd", "json", "txt" }, exporters.Select(e => e.Format));
 
             foreach (var exporter in exporters)
@@ -379,7 +380,7 @@ namespace EventPipelineInspector.Tests
         {
             var correlation = Guid.NewGuid();
             var t0 = new DateTime(2026, 12, 16, 10, 0, 0);
-            var operations = TraceLogReader.Build(new[]
+            var operations = Enrichment.ObservedOperations(new[]
             {
                 new ObservedExecution { CorrelationId = correlation, Depth = 1, TypeName = "A", StartTime = t0, DurationMs = 100 },
                 new ObservedExecution { CorrelationId = correlation, Depth = 2, TypeName = "B", StartTime = t0.AddMilliseconds(10) },

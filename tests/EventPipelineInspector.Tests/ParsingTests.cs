@@ -5,6 +5,8 @@ using System.Linq;
 using Microsoft.Xrm.Sdk;
 using EventPipelineInspector.Core.Model;
 using EventPipelineInspector.Core.Parsing;
+using EventPipelineInspector.Core.Sources;
+using EventPipelineInspector.Dataverse;
 using Xunit;
 
 namespace EventPipelineInspector.Tests
@@ -123,14 +125,9 @@ namespace EventPipelineInspector.Tests
         public void Child_workflows_are_followed_with_the_condition_of_the_call()
         {
             var childId = new Guid("b0a1c2d3-0000-4000-8000-123456789abc");
-            var child = new Entity("workflow", childId)
-            {
-                ["name"] = "Child: notify",
-                ["primaryentity"] = "account",
-                ["xaml"] = Data("workflow-update.xaml")
-            };
+            var child = new WorkflowRecord { Id = childId, Name = "Child: notify", PrimaryEntity = "account", Xaml = Data("workflow-update.xaml") };
             var analysis = WorkflowXamlAnalyzer.Analyze(Data("workflow-conditional.xaml"), "account");
-            var groups = Core.Readers.WorkflowReader.WriteGroups(analysis, "account", new Dictionary<Guid, Entity> { [childId] = child }, new HashSet<Guid>());
+            var groups = WorkflowNodes.WriteGroups(analysis, "account", new Dictionary<Guid, WorkflowRecord> { [childId] = child }, new HashSet<Guid>());
 
             var fromChild = groups.Where(g => g.Via == "Child: notify").ToList();
             Assert.Contains(fromChild, g => g.Entity == "contact" && g.Columns.Contains("description"));

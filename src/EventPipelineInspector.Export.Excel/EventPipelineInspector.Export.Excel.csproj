@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Excel export of the tool (ClosedXML, MIT). Merged into the XrmToolBox plugin, not published as a package. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>EventPipelineInspector.Export.Excel</RootNamespace>
+    <AssemblyName>EventPipelineInspector.Export.Excel</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.102.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EventPipelineInspector.Core\EventPipelineInspector.Core.csproj" />
+  </ItemGroup>
+</Project>

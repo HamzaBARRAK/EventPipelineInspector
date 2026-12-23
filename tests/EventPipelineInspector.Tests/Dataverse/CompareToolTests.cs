@@ -63,7 +63,8 @@ namespace EventPipelineInspector.Tests.Dataverse
                 }
                 Assert.True(new FileInfo(Path.Combine(folder, "first", "graphs.jsonl")).Length > 10000);
                 Assert.True(File.ReadLines(Path.Combine(folder, "first", "simulations.jsonl")).Any());
-                Assert.Equal(0, Diff.Run(Path.Combine(folder, "first"), Path.Combine(folder, "second"), Path.Combine(folder, "report.md")));
+                var code = Diff.Run(Path.Combine(folder, "first"), Path.Combine(folder, "second"), Path.Combine(folder, "report.md"));
+                Assert.True(code == 0, File.ReadAllText(Path.Combine(folder, "report.md")));
                 Assert.Contains("no difference", File.ReadAllText(Path.Combine(folder, "report.md")));
             }
             finally

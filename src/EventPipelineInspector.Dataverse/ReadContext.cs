@@ -6,25 +6,11 @@ using System.Linq;
 using System.Threading;
 using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Query;
+using EventPipelineInspector.Core.Model;
+using EventPipelineInspector.Core.Sources;
 
-namespace EventPipelineInspector.Core.Readers
+namespace EventPipelineInspector.Dataverse
 {
-    /// <summary>Entry of the "Journal" tab: one query and its duration.</summary>
-    public class QueryLogEntry
-    {
-        public DateTime Time { get; set; } = DateTime.Now;
-        public string Source { get; set; }
-        public string Description { get; set; }
-        public int Rows { get; set; }
-        public long DurationMs { get; set; }
-        public string Error { get; set; }
-
-        public override string ToString()
-            => Error == null
-                ? $"{Time:HH:mm:ss} [{Source}] {Description} – {Rows} rows in {DurationMs} ms"
-                : $"{Time:HH:mm:ss} [{Source}] {Description} – ERROR {Error}";
-    }
-
     /// <summary>Shared state of one environment load: connection, query log and lookups shared by readers.</summary>
     public class ReadContext
     {
@@ -194,13 +180,16 @@ namespace EventPipelineInspector.Core.Readers
             return value as EntityReference;
         }
 
-        public static List<string> SplitColumns(string value)
-            => string.IsNullOrWhiteSpace(value)
-                ? new List<string>()
-                : value.Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries)
-                       .Select(s => s.Trim().ToLowerInvariant())
-                       .Where(s => s.Length > 0)
-                       .Distinct()
-                       .ToList();
+        public static List<string> SplitColumns(string value) => Columns.Split(value);
+
+        /// <summary>Value of a choice or whole number column, null when the column has no value.</summary>
+        public static int? Option(this Entity e, string attribute)
+        {
+            var value = e.OptionValue(attribute, int.MinValue);
+            return value == int.MinValue ? (int?)null : value;
+        }
+
+        public static RecordRef ToRecordRef(this EntityReference reference)
+            => reference == null ? null : new RecordRef { LogicalName = reference.LogicalName, Id = reference.Id, Name = reference.Name };
     }
 }

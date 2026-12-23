@@ -91,7 +91,7 @@ namespace EventPipelineInspector.Core.Parsing
                         Name = prop.Name,
                         EntityName = Param(parameters, "entityname")?.ToLowerInvariant(),
                         MessageCode = IntParam(parameters, "message") ?? 0,
-                        FilteringAttributes = Readers.EntityExtensions.SplitColumns(Param(parameters, "filteringattributes")),
+                        FilteringAttributes = Sources.Columns.Split(Param(parameters, "filteringattributes")),
                         FilterExpression = Param(parameters, "filterexpression"),
                         Scope = IntParam(parameters, "scope") ?? 4,
                         RunAs = IntParam(parameters, "runas")

@@ -1,66 +1,67 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
-using Microsoft.Xrm.Sdk;
 using EventPipelineInspector.Core.Model;
 using EventPipelineInspector.Core.Parsing;
 
-namespace EventPipelineInspector.Core.Readers
+namespace EventPipelineInspector.Core.Sources
 {
-    /// <summary>Classic workflows, real-time (sync) and background (async).</summary>
-    public class WorkflowReader : IEventSourceReader
+    /// <summary>Classic workflows, real-time (sync) and background (async), read with Xrm.Workflow.Core.</summary>
+    public static class WorkflowNodes
     {
-        public string SourceName => "Classic workflows";
-        public int Order => 20;
+        public const int CategoryWorkflow = 0;
+        public const int CategoryBusinessRule = 2;
+        public const int CategoryCloudFlow = 5;
 
-        public IEnumerable<EventNode> Read(ReadContext context, PipelineQuery query, CancellationToken ct)
+        /// <param name="workflows">Rows of the workflow table (every category; the other categories are ignored).</param>
+        /// <param name="query">Only <see cref="PipelineQuery.Entity"/> and <see cref="PipelineQuery.Message"/> are applied here.</param>
+        public static IEnumerable<EventNode> Build(IEnumerable<WorkflowRecord> workflows, PipelineQuery query)
         {
-            var all = WorkflowStore.Get(context, query, ct);
-            var byId = all.Where(w => w.OptionValue("category") == WorkflowStore.CategoryWorkflow).GroupBy(w => w.Id).ToDictionary(g => g.Key, g => g.First());
+            query = query ?? new PipelineQuery();
+            var all = workflows.ToList();
+            var byId = all.Where(w => (w.Category ?? -1) == CategoryWorkflow).GroupBy(w => w.Id).ToDictionary(g => g.Key, g => g.First());
             foreach (var wf in all)
             {
-                ct.ThrowIfCancellationRequested();
-                if (wf.OptionValue("category") != WorkflowStore.CategoryWorkflow) continue;
+                if ((wf.Category ?? -1) != CategoryWorkflow) continue;
 
-                var entity = wf.Text("primaryentity");
+                var entity = wf.PrimaryEntity;
                 if (string.IsNullOrEmpty(entity) || entity == "none") continue;
                 if (!string.IsNullOrEmpty(query.Entity) && !string.Equals(entity, query.Entity, StringComparison.OrdinalIgnoreCase)) continue;
 
-                var realtime = wf.OptionValue("mode", 0) == 1;
-                var updateList = wf.Text("triggeronupdateattributelist");
+                var realtime = (wf.Mode ?? 0) == 1;
+                var updateList = wf.TriggerOnUpdateAttributeList;
                 var triggers = new List<(string Message, int Stage)>();
-                if (wf.Bool("triggeroncreate")) triggers.Add(("Create", wf.OptionValue("createstage", Stages.PostOperation)));
-                if (updateList != null) triggers.Add(("Update", wf.OptionValue("updatestage", Stages.PostOperation)));
-                if (wf.Bool("triggerondelete")) triggers.Add(("Delete", wf.OptionValue("deletestage", Stages.PreOperation)));
+                if (wf.TriggerOnCreate) triggers.Add(("Create", wf.CreateStage ?? Stages.PostOperation));
+                if (updateList != null) triggers.Add(("Update", wf.UpdateStage ?? Stages.PostOperation));
+                if (wf.TriggerOnDelete) triggers.Add(("Delete", wf.DeleteStage ?? Stages.PreOperation));
                 if (triggers.Count == 0) continue; // on-demand or child-only workflow
 
-                var analysis = WorkflowXamlAnalyzer.Analyze(wf.Text("xaml"), entity);
-                var runas = wf.OptionValue("runas", 0);
-                var owner = wf.Ref("ownerid");
+                var analysis = WorkflowXamlAnalyzer.Analyze(wf.Xaml, entity);
+                var runas = wf.RunAs ?? 0;
+                var owner = wf.Owner;
 
                 var template = new EventNode
                 {
                     Id = wf.Id,
                     WorkflowId = wf.Id,
                     Kind = realtime ? EventKind.RealtimeWorkflow : EventKind.BackgroundWorkflow,
-                    Name = wf.Text("name"),
-                    Description = wf.Text("description"),
+                    Name = wf.Name,
+                    Description = wf.Description,
                     Entity = entity.ToLowerInvariant(),
                     Mode = realtime ? ExecutionMode.Sync : ExecutionMode.Async,
-                    Rank = wf.Get<int?>("rank") ?? 1,
-                    TriggerAttributes = EntityExtensions.SplitColumns(updateList),
-                    State = wf.OptionValue("statecode", 1) == 1 ? NodeState.Active : NodeState.Disabled,
-                    IsManaged = wf.Bool("ismanaged"),
-                    WorkflowCategory = WorkflowStore.CategoryWorkflow,
-                    Scope = wf.Formatted("scope"),
-                    ScopeCode = wf.OptionValue("scope"),
+                    Rank = wf.Rank ?? 1,
+                    TriggerAttributes = Columns.Split(updateList),
+                    State = (wf.StateCode ?? 1) == 1 ? NodeState.Active : NodeState.Disabled,
+                    IsManaged = wf.IsManaged,
+                    WorkflowCategory = CategoryWorkflow,
+                    Scope = wf.ScopeLabel,
+                    ScopeCode = wf.Scope ?? -1,
                     // Background workflows always run as the owner; real-time ones as the owner or the calling user.
-                    RunAs = realtime ? WorkflowStore.RunAsLabel(runas) : Localization.L.T("RunAs.Owner"),
+                    RunAs = realtime ? RunAsLabel(runas) : Localization.L.T("RunAs.Owner"),
                     ImpersonatingUserId = (!realtime || runas == 0) ? owner?.Id : null,
                     Reads = analysis.Reads.ToList(),
                     WritesSource = WritesSource.Definition,
-                    IsMicrosoft = IsMicrosoftName(wf.Text("uniquename")) || IsMicrosoftName(wf.Text("name"))
+                    IsMicrosoft = Columns.IsMicrosoftName(wf.UniqueName) || Columns.IsMicrosoftName(wf.Name)
                 };
                 if (template.ImpersonatingUserId.HasValue)
                     template.RunAs += $" ({owner?.Name})";
@@ -91,7 +92,7 @@ namespace EventPipelineInspector.Core.Readers
         }
 
         /// <summary>Write groups of a workflow: its own steps, child workflows (recursively) and custom activities (unknown columns).</summary>
-        internal static List<WriteGroup> WriteGroups(XamlAnalysis analysis, string entity, IDictionary<Guid, Entity> workflows, HashSet<Guid> visited, string via = null, ConditionNode outer = null)
+        public static List<WriteGroup> WriteGroups(XamlAnalysis analysis, string entity, IDictionary<Guid, WorkflowRecord> workflows, HashSet<Guid> visited, string via = null, ConditionNode outer = null)
         {
             var groups = analysis.WriteGroups
                 .Select(g => new WriteGroup
@@ -116,19 +117,19 @@ namespace EventPipelineInspector.Core.Readers
                     groups.Add(new WriteGroup { Entity = childEntity ?? entity, UnknownColumns = true, Condition = ConditionNode.And(new[] { outer, condition }), Via = childId.ToString() });
                     continue;
                 }
-                var childPrimary = child.Text("primaryentity")?.ToLowerInvariant() ?? childEntity ?? entity;
-                var childAnalysis = WorkflowXamlAnalyzer.Analyze(child.Text("xaml"), childPrimary);
+                var childPrimary = child.PrimaryEntity?.ToLowerInvariant() ?? childEntity ?? entity;
+                var childAnalysis = WorkflowXamlAnalyzer.Analyze(child.Xaml, childPrimary);
                 // Conditions of the child are expressed on its own record: only meaningful when it is the same table.
-                var childGroups = WriteGroups(childAnalysis, childPrimary, workflows, branchVisited, child.Text("name"), ConditionNode.And(new[] { outer, condition }));
+                var childGroups = WriteGroups(childAnalysis, childPrimary, workflows, branchVisited, child.Name, ConditionNode.And(new[] { outer, condition }));
                 if (!string.Equals(childPrimary, entity, StringComparison.OrdinalIgnoreCase))
-                    foreach (var g in childGroups.Where(g => g.Condition != null)) g.Condition = ConditionNode.Unknown(child.Text("name"));
+                    foreach (var g in childGroups.Where(g => g.Condition != null)) g.Condition = ConditionNode.Unknown(child.Name);
                 groups.AddRange(childGroups);
             }
             return groups;
         }
 
         /// <summary>Flat lists (display, rules) derived from the write groups.</summary>
-        internal static void ApplyFlatWrites(EventNode node)
+        public static void ApplyFlatWrites(EventNode node)
         {
             node.Writes = node.WriteGroups.Where(g => g.Operation == "Update" && string.Equals(g.Entity, node.Entity, StringComparison.OrdinalIgnoreCase))
                 .SelectMany(g => g.Columns).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
@@ -139,9 +140,7 @@ namespace EventPipelineInspector.Core.Readers
             node.DeletesRecords = node.WriteGroups.Where(g => g.Operation == "Delete").Select(g => g.Entity).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         }
 
-        internal static bool IsMicrosoftName(string name)
-            => !string.IsNullOrEmpty(name) && (name.StartsWith("msdyn_", StringComparison.OrdinalIgnoreCase)
-                                               || name.StartsWith("adx_", StringComparison.OrdinalIgnoreCase)
-                                               || name.StartsWith("mspp_", StringComparison.OrdinalIgnoreCase));
+        public static string RunAsLabel(int runas)
+            => runas == 1 ? Localization.L.T("RunAs.Caller") : Localization.L.T("RunAs.Owner");
     }
 }

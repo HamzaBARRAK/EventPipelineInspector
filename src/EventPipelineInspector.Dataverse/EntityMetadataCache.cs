@@ -6,13 +6,14 @@ using System.Threading;
 using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Messages;
 using Microsoft.Xrm.Sdk.Metadata;
+using EventPipelineInspector.Core.Engine;
 using EventPipelineInspector.Core.Model;
-using EventPipelineInspector.Core.Parsing;
+using EventPipelineInspector.Core.Sources;
 
-namespace EventPipelineInspector.Core.Readers
+namespace EventPipelineInspector.Dataverse
 {
     /// <summary>Table list and per-table columns (RetrieveEntityRequest), cached for the connection.</summary>
-    public class EntityMetadataCache
+    public class EntityMetadataCache : IMetadataSource
     {
         private readonly ReadContext context;
         private readonly ConcurrentDictionary<string, List<ColumnInfo>> columns = new ConcurrentDictionary<string, List<ColumnInfo>>(StringComparer.OrdinalIgnoreCase);
@@ -129,32 +130,5 @@ namespace EventPipelineInspector.Core.Readers
             return prop?.GetValue(a) as string;
         }
 
-        /// <summary>Informational nodes for calculated, rollup and formula columns of a table.</summary>
-        public static IEnumerable<EventNode> CalculatedColumnNodes(string entity, IEnumerable<ColumnInfo> cols, string message)
-        {
-            foreach (var c in cols.Where(c => c.SourceType == 1 || c.SourceType == 2 || c.SourceType == 3))
-            {
-                var reads = string.IsNullOrEmpty(c.FormulaDefinition) || c.SourceType == 3
-                    ? new List<string>()
-                    : ProvisionalXamlReader.Parse(c.FormulaDefinition, entity).Reads.ToList();
-                yield return new EventNode
-                {
-                    Id = NodeIds.Deterministic($"{entity}|{c.LogicalName}"),
-                    Kind = c.SourceType == 2 ? EventKind.RollupColumn : EventKind.CalculatedColumn,
-                    Name = c.ToString(),
-                    Entity = entity,
-                    Message = message,
-                    Mode = ExecutionMode.Informational,
-                    Stage = c.SourceType == 2 ? Stages.Async : Stages.PostOperation,
-                    State = NodeState.Active,
-                    Reads = reads,
-                    Writes = new List<string> { c.LogicalName },
-                    WritesSource = WritesSource.Definition,
-                    Detail = c.SourceType == 2
-                        ? Localization.L.T("Detail.Rollup")
-                        : c.SourceType == 3 ? Localization.L.T("Detail.Formula") : Localization.L.T("Detail.Calculated")
-                };
-            }
-        }
     }
 }

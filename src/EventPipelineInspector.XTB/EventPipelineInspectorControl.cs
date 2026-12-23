@@ -14,7 +14,7 @@ using Microsoft.Xrm.Sdk;
 using EventPipelineInspector.Core.Engine;
 using EventPipelineInspector.Core.Export;
 using EventPipelineInspector.Core.Model;
-using EventPipelineInspector.Core.Readers;
+using EventPipelineInspector.Dataverse;
 using EventPipelineInspector.Core.Rules;
 using EventPipelineInspector.Core.Settings;
 using EventPipelineInspector.XTB.Controls;
@@ -171,7 +171,7 @@ namespace EventPipelineInspector.XTB
                 searchBox, viewButton, exportButton, moreButton, helpButton
             });
 
-            foreach (var exporter in ExportHelper.All())
+            foreach (var exporter in ExportHelper.All(typeof(EventPipelineInspector.Export.Excel.ExcelExporter).Assembly))
             {
                 var e = exporter;
                 exportButton.DropDownItems.Add(e.DisplayName, null, (s, a) => ExportCurrent(e));
@@ -382,7 +382,7 @@ namespace EventPipelineInspector.XTB
                     using (var cts = new CancellationTokenSource())
                     using (new System.Threading.Timer(_ => { if (worker.CancellationPending) cts.Cancel(); }, null, 200, 200))
                     {
-                        var result = builder.LoadEnvironment(ctx, settings, annotations, new SyncProgress<LoadProgress>(p => worker.ReportProgress(p.Percent, p.Message)), cts.Token);
+                        var result = new EnvironmentLoader().LoadEnvironment(ctx, settings, annotations, new SyncProgress<LoadProgress>(p => worker.ReportProgress(p.Percent, p.Message)), cts.Token);
                         args.Result = result;
                     }
                 },
@@ -1008,7 +1008,7 @@ namespace EventPipelineInspector.XTB
             WorkAsync(new WorkAsyncInfo
             {
                 Message = L.T("Ui.SearchAssembly"),
-                Work = (w, a) => a.Result = PluginWritesResolver.SearchLiterals(ctx, node.AssemblyId.Value, node.AssemblyName, text, CancellationToken.None),
+                Work = (w, a) => a.Result = AssemblyWritesScanner.SearchLiterals(ctx, node.AssemblyId.Value, node.AssemblyName, text, CancellationToken.None),
                 PostWorkCallBack = a =>
                 {
                     RefreshJournal();

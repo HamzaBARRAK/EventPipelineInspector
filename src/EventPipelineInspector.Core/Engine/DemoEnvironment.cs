@@ -228,7 +228,7 @@ namespace EventPipelineInspector.Core.Engine
             n.FilteringAttributes = filter.ToList();
             n.FilterExpression = expression;
             n.ScopeCode = scope;
-            n.Scope = Readers.CloudFlowReader.ScopeLabel(scope);
+            n.Scope = Sources.CloudFlowNodes.ScopeLabel(scope);
             n.SubscriptionConfirmed = true;
             n.WritesSource = WritesSource.Definition;
             n.RunAs = Localization.L.T("RunAs.FlowOwner");

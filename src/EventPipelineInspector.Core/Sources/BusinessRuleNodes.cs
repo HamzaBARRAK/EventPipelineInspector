@@ -1,68 +1,63 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
-using Microsoft.Xrm.Sdk;
-using Microsoft.Xrm.Sdk.Query;
 using EventPipelineInspector.Core.Model;
 using EventPipelineInspector.Core.Parsing;
 
-namespace EventPipelineInspector.Core.Readers
+namespace EventPipelineInspector.Core.Sources
 {
     /// <summary>
     /// Business rules. Entity-scope rules run on the server (Create and Update) and are displayed in the
     /// "server-side declarative logic" banner; form-scope rules only run in the form (client lane).
+    /// Their XAML is read by the PROVISIONAL former reader until Xrm.Workflow.Core reads business rules.
     /// </summary>
-    public class BusinessRuleReader : IEventSourceReader
+    public static class BusinessRuleNodes
     {
         public const int ProcessTriggerScopeForm = 1;
         public const int ProcessTriggerScopeEntity = 2;
 
-        public string SourceName => "Business rules";
-        public int Order => 40;
-
-        public IEnumerable<EventNode> Read(ReadContext context, PipelineQuery query, CancellationToken ct)
-        {
-            var rules = WorkflowStore.Get(context, query, ct)
-                .Where(w => w.OptionValue("category") == WorkflowStore.CategoryBusinessRule)
-                .Where(w => string.IsNullOrEmpty(query.Entity) || string.Equals(w.Text("primaryentity"), query.Entity, StringComparison.OrdinalIgnoreCase))
+        /// <summary>Business rules among the rows of the workflow table, kept by <see cref="PipelineQuery.Entity"/>.</summary>
+        public static List<WorkflowRecord> Rules(IEnumerable<WorkflowRecord> workflows, PipelineQuery query)
+            => workflows
+                .Where(w => (w.Category ?? -1) == WorkflowNodes.CategoryBusinessRule)
+                .Where(w => string.IsNullOrEmpty(query?.Entity) || string.Equals(w.PrimaryEntity, query.Entity, StringComparison.OrdinalIgnoreCase))
                 .ToList();
-            if (rules.Count == 0) yield break;
 
-            var triggerQuery = new QueryExpression("processtrigger") { ColumnSet = new ColumnSet("processid", "scope", "formid", "event", "primaryentitytypecode") };
-            if (!string.IsNullOrEmpty(query.Entity))
-                triggerQuery.Criteria.AddCondition("primaryentitytypecode", ConditionOperator.Equal, query.Entity);
-            var triggers = context.TryRetrieveAll(SourceName, triggerQuery, ct)
-                .GroupBy(t => t.Ref("processid")?.Id ?? Guid.Empty)
-                .ToDictionary(g => g.Key, g => g.ToList());
+        /// <param name="workflows">Rows of the workflow table (every category; only business rules are used).</param>
+        /// <param name="triggers">processtrigger rows of the business rules.</param>
+        public static IEnumerable<EventNode> Build(IEnumerable<WorkflowRecord> workflows, IEnumerable<ProcessTriggerRecord> triggers, PipelineQuery query)
+        {
+            query = query ?? new PipelineQuery();
+            var rules = Rules(workflows, query);
+            if (rules.Count == 0) yield break;
+            var byRule = (triggers ?? Enumerable.Empty<ProcessTriggerRecord>()).GroupBy(t => t.ProcessId).ToDictionary(g => g.Key, g => g.ToList());
 
             foreach (var rule in rules)
             {
-                ct.ThrowIfCancellationRequested();
-                var entity = rule.Text("primaryentity").ToLowerInvariant();
-                triggers.TryGetValue(rule.Id, out var ruleTriggers);
-                ruleTriggers = ruleTriggers ?? new List<Entity>();
+                var entity = rule.PrimaryEntity.ToLowerInvariant();
+                byRule.TryGetValue(rule.Id, out var ruleTriggers);
+                ruleTriggers = ruleTriggers ?? new List<ProcessTriggerRecord>();
 
                 // Entity scope: a trigger with scope Entity, or no form-specific trigger at all ("All forms" is form-only).
-                var isEntityScope = ruleTriggers.Any(t => t.OptionValue("scope") == ProcessTriggerScopeEntity)
-                                    || (ruleTriggers.Count > 0 && ruleTriggers.All(t => t.Ref("formid") == null) && ruleTriggers.Any(t => t.OptionValue("scope") != ProcessTriggerScopeForm));
+                var isEntityScope = ruleTriggers.Any(t => (t.Scope ?? -1) == ProcessTriggerScopeEntity)
+                                    || (ruleTriggers.Count > 0 && ruleTriggers.All(t => t.Form == null) && ruleTriggers.Any(t => (t.Scope ?? -1) != ProcessTriggerScopeForm));
 
-                var analysis = ProvisionalXamlReader.Parse(rule.Text("xaml"), entity);
+                var analysis = ProvisionalXamlReader.Parse(rule.Xaml, entity);
                 var template = new EventNode
                 {
                     Id = rule.Id,
                     WorkflowId = rule.Id,
                     Kind = EventKind.BusinessRule,
-                    Name = rule.Text("name"),
-                    Description = rule.Text("description"),
+                    Name = rule.Name,
+                    Description = rule.Description,
                     Entity = entity,
                     Mode = isEntityScope ? ExecutionMode.Sync : ExecutionMode.Client,
                     Stage = isEntityScope ? Stages.PreOperation : 0,
                     RegisteredStage = isEntityScope ? Stages.PreOperation : 0,
                     Rank = 0,
-                    State = rule.OptionValue("statecode", 1) == 1 ? NodeState.Active : NodeState.Disabled,
-                    IsManaged = rule.Bool("ismanaged"),
-                    WorkflowCategory = WorkflowStore.CategoryBusinessRule,
+                    State = (rule.StateCode ?? 1) == 1 ? NodeState.Active : NodeState.Disabled,
+                    IsManaged = rule.IsManaged,
+                    WorkflowCategory = WorkflowNodes.CategoryBusinessRule,
                     Scope = isEntityScope ? Localization.L.T("Scope.Entity") : Localization.L.T("Scope.Form"),
                     ScopeCode = isEntityScope ? ProcessTriggerScopeEntity : ProcessTriggerScopeForm,
                     RunAs = Localization.L.T("RunAs.Caller"),
@@ -72,7 +67,7 @@ namespace EventPipelineInspector.Core.Readers
                     WriteGroups = analysis.WriteGroups.Where(g => g.Columns.Count > 0).ToList(),
                     WritesSource = WritesSource.Definition,
                     ClientEvent = isEntityScope ? null : "onload/onchange",
-                    IsMicrosoft = WorkflowReader.IsMicrosoftName(rule.Text("uniquename")),
+                    IsMicrosoft = Columns.IsMicrosoftName(rule.UniqueName),
                     Detail = isEntityScope ? Localization.L.T("BusinessRule.PositionHypothesis") : null
                 };
 

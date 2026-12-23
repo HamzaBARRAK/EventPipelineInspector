@@ -37,7 +37,7 @@ namespace EventPipelineInspector.XTB.Forms
             solution.Items.AddRange(snapshot.Solutions.Cast<object>().ToArray());
             if (solution.Items.Count > 0) solution.SelectedIndex = 0;
             bySolution.Enabled = solution.Items.Count > 0;
-            foreach (var exporter in ExportHelper.All().Where(x => x.Format != "txt")) format.Items.Add(new ExporterItem(exporter));
+            foreach (var exporter in ExportHelper.All(typeof(EventPipelineInspector.Export.Excel.ExcelExporter).Assembly).Where(x => x.Format != "txt")) format.Items.Add(new ExporterItem(exporter));
             format.SelectedIndex = 0;
             folder.Text = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "EventPipelineInspector", snapshot.EnvironmentName ?? "export");
 

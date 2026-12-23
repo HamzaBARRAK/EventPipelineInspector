@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading;
 using EventPipelineInspector.Core.Model;
 
-namespace EventPipelineInspector.Core.Readers
+namespace EventPipelineInspector.Dataverse
 {
     /// <summary>
     /// Reads one automation source from Dataverse. Implementations are discovered by reflection:

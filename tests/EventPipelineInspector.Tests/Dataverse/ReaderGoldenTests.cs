@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading;
 using EventPipelineInspector.Core.Engine;
 using EventPipelineInspector.Core.Model;
-using EventPipelineInspector.Core.Readers;
+using EventPipelineInspector.Dataverse;
 using EventPipelineInspector.Core.Settings;
 using Newtonsoft.Json;
 using Xunit;
@@ -99,7 +99,7 @@ namespace EventPipelineInspector.Tests.Dataverse
         // ---- Entry points of the readers (the only lines that follow the API of the version under test) ----
 
         private static EnvironmentSnapshot LoadEnvironment(FakeOrganizationService service, RuleSettings settings, PluginAnnotations annotations)
-            => new EventGraphBuilder().LoadEnvironment(new ReadContext(service), settings, annotations, null, CancellationToken.None);
+            => new EnvironmentLoader().LoadEnvironment(new ReadContext(service), settings, annotations, null, CancellationToken.None);
 
         private static List<ObservedOperation> Observed(FakeOrganizationService service, string entity, string message)
             => new TraceLogReader().Read(new ReadContext(service), entity, message, new DateTime(2026, 11, 1), 5000, CancellationToken.None);

@@ -4,36 +4,19 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.Crm.Sdk.Messages;
-using Microsoft.Xrm.Sdk.Query;
 using EventPipelineInspector.Core.Model;
-using EventPipelineInspector.Core.Readers;
+using EventPipelineInspector.Core.Sources;
 using EventPipelineInspector.Core.Settings;
 
 namespace EventPipelineInspector.Core.Engine
 {
-    /// <summary>Progress of an environment load.</summary>
-    public class LoadProgress
-    {
-        public int Percent { get; set; }
-        public string Message { get; set; }
-    }
-
     /// <summary>
-    /// Runs every reader in parallel, merges and deduplicates the nodes, then builds the ordered graph of a table and a message.
+    /// Builds the ordered graph of a table and a message from an environment snapshot (in memory, no network call).
+    /// The environment is loaded by EventPipelineInspector.Dataverse (EnvironmentLoader).
     /// </summary>
     public class EventGraphBuilder
     {
-        public static readonly Guid SystemAdministratorRoleTemplate = new Guid("627090FF-40A3-4053-8790-584EDC5BE201");
-
         public static string ToolVersion => typeof(EventGraphBuilder).Assembly.GetName().Version.ToString();
-
-        /// <summary>Readers discovered by reflection in the loaded assemblies (Core and extensions).</summary>
-        public static List<IEventSourceReader> DiscoverReaders(params Assembly[] extraAssemblies)
-            => Discover<IEventSourceReader>(extraAssemblies).OrderBy(r => r.Order).ToList();
-
-        public static List<INodeEnricher> DiscoverEnrichers(params Assembly[] extraAssemblies)
-            => Discover<INodeEnricher>(extraAssemblies).OrderBy(r => r.Order).ToList();
 
         internal static IEnumerable<T> Discover<T>(Assembly[] extraAssemblies)
         {
@@ -45,108 +28,12 @@ namespace EventPipelineInspector.Core.Engine
         }
 
         /// <summary>
-        /// Reads the whole environment once. Disabled and Microsoft elements are always loaded: the display filters do not need a reload.
-        /// </summary>
-        public EnvironmentSnapshot LoadEnvironment(ReadContext context, RuleSettings settings, PluginAnnotations annotations,
-            IProgress<LoadProgress> progress, CancellationToken ct)
-        {
-            settings = settings ?? new RuleSettings();
-            var snapshot = new EnvironmentSnapshot { ToolVersion = ToolVersion };
-            var query = new PipelineQuery { IncludeDisabled = true, IncludeMicrosoft = true };
-
-            progress?.Report(new LoadProgress { Percent = 2, Message = "Organization" });
-            var whoAmI = (WhoAmIResponse)context.Execute("Organization", new WhoAmIRequest(), ct);
-            snapshot.OrganizationId = whoAmI.OrganizationId;
-            try
-            {
-                var version = (RetrieveVersionResponse)context.Execute("Organization", new RetrieveVersionRequest(), ct);
-                snapshot.OrganizationVersion = version.Version;
-                // On-premises 9.0 / 9.1 have neither cloud flows nor callbackregistration.
-                context.IsOnline = !Version.TryParse(version.Version, out var v) || v.Major > 9 || (v.Major == 9 && v.Minor >= 2);
-            }
-            catch (Exception ex) when (!(ex is OperationCanceledException))
-            {
-                snapshot.Warnings.Add(ex.Message);
-            }
-            try
-            {
-                var org = (RetrieveCurrentOrganizationResponse)context.Execute("Organization", new RetrieveCurrentOrganizationRequest(), ct);
-                snapshot.EnvironmentId = org.Detail?.EnvironmentId;
-                snapshot.EnvironmentName = org.Detail?.FriendlyName;
-            }
-            catch (Exception ex) when (!(ex is OperationCanceledException))
-            {
-                // not available on-premises
-            }
-            snapshot.IsSystemAdministrator = IsSystemAdministrator(context, whoAmI.UserId, ct);
-            if (!snapshot.IsSystemAdministrator)
-                snapshot.Warnings.Add(Localization.L.T("Warning.NotAdmin"));
-
-            progress?.Report(new LoadProgress { Percent = 5, Message = "Metadata" });
-            var metadata = new EntityMetadataCache(context);
-            metadata.LoadEntities(ct);
-            snapshot.Metadata = metadata;
-            snapshot.Entities = metadata.Entities;
-            snapshot.Solutions = LoadSolutions(context, ct);
-
-            var readers = DiscoverReaders();
-            var done = 0;
-            var results = new List<EventNode>[readers.Count];
-            Parallel.For(0, readers.Count, new ParallelOptions { CancellationToken = ct, MaxDegreeOfParallelism = 4 }, i =>
-            {
-                try
-                {
-                    results[i] = readers[i].Read(context, query, ct).ToList();
-                }
-                catch (OperationCanceledException) { throw; }
-                catch (Exception ex)
-                {
-                    results[i] = new List<EventNode>();
-                    context.Warnings.Add($"{readers[i].SourceName}: {ex.Message}");
-                }
-                var n = Interlocked.Increment(ref done);
-                progress?.Report(new LoadProgress { Percent = 10 + 60 * n / readers.Count, Message = readers[i].SourceName });
-            });
-
-            var nodes = Merge(results.SelectMany(r => r));
-
-            var enrichers = DiscoverEnrichers().Where(e => settings.CheckComponentLayers || !(e is ComponentLayerReader)).ToList();
-            Parallel.ForEach(enrichers, new ParallelOptions { CancellationToken = ct, MaxDegreeOfParallelism = 4 }, enricher =>
-            {
-                try
-                {
-                    enricher.Enrich(context, nodes, ct);
-                }
-                catch (OperationCanceledException) { throw; }
-                catch (Exception ex)
-                {
-                    context.Warnings.Add($"{enricher.Name}: {ex.Message}");
-                }
-                progress?.Report(new LoadProgress { Percent = 75, Message = enricher.Name });
-            });
-
-            PluginWritesResolver.ApplyAnnotations(nodes, annotations);
-            if (settings.ScanAssemblies)
-            {
-                progress?.Report(new LoadProgress { Percent = 85, Message = "Assembly scan" });
-                PluginWritesResolver.ScanAssemblies(context, nodes, metadata, ct);
-            }
-
-            ApplyMicrosoftFlag(nodes, settings);
-            snapshot.Nodes = nodes.ToList();
-            snapshot.Warnings.AddRange(context.Warnings.Distinct());
-            snapshot.Log = context.Log.ToList();
-            progress?.Report(new LoadProgress { Percent = 100, Message = "Done" });
-            return snapshot;
-        }
-
-        /// <summary>
         /// Deduplicates: a real-time workflow is registered both as a workflow and as an internal step; a node key appears once.
         /// </summary>
         public static List<EventNode> Merge(IEnumerable<EventNode> nodes)
         {
             return nodes
-                .Where(n => !(n.Kind == EventKind.PluginStep && string.Equals(n.TypeName, PluginStepReader.SyncWorkflowPluginType, StringComparison.OrdinalIgnoreCase)))
+                .Where(n => !(n.Kind == EventKind.PluginStep && string.Equals(n.TypeName, PluginStepNodes.SyncWorkflowPluginType, StringComparison.OrdinalIgnoreCase)))
                 .GroupBy(n => n.Key)
                 .Select(g => g.First())
                 .ToList();
@@ -189,7 +76,7 @@ namespace EventPipelineInspector.Core.Engine
             }
 
             if (filters.IncludeInformational && entity != "*")
-                selected.AddRange(EntityMetadataCache.CalculatedColumnNodes(entity, graph.Columns, message));
+                selected.AddRange(InformationalNodes.CalculatedColumns(entity, graph.Columns, message));
 
             graph.Nodes = PipelineOrderer.Order(selected);
 
@@ -238,46 +125,5 @@ namespace EventPipelineInspector.Core.Engine
             return clone;
         }
 
-        private static bool IsSystemAdministrator(ReadContext context, Guid userId, CancellationToken ct)
-        {
-            try
-            {
-                var direct = new QueryExpression("role") { ColumnSet = new ColumnSet("roleid"), TopCount = 1 };
-                direct.Criteria.AddCondition("roletemplateid", ConditionOperator.Equal, SystemAdministratorRoleTemplate);
-                var link = direct.AddLink("systemuserroles", "roleid", "roleid");
-                link.LinkCriteria.AddCondition("systemuserid", ConditionOperator.Equal, userId);
-                if (context.ThreadService.RetrieveMultiple(direct).Entities.Count > 0) return true;
-
-                var viaTeam = new QueryExpression("role") { ColumnSet = new ColumnSet("roleid"), TopCount = 1 };
-                viaTeam.Criteria.AddCondition("roletemplateid", ConditionOperator.Equal, SystemAdministratorRoleTemplate);
-                var teamRoles = viaTeam.AddLink("teamroles", "roleid", "roleid");
-                var membership = teamRoles.AddLink("teammembership", "teamid", "teamid");
-                membership.LinkCriteria.AddCondition("systemuserid", ConditionOperator.Equal, userId);
-                return context.ThreadService.RetrieveMultiple(viaTeam).Entities.Count > 0;
-            }
-            catch (Exception ex) when (!(ex is OperationCanceledException))
-            {
-                context.Warnings.Add("Role check: " + ex.Message);
-                return false;
-            }
-        }
-
-        private static List<SolutionInfo> LoadSolutions(ReadContext context, CancellationToken ct)
-        {
-            var q = new QueryExpression("solution") { ColumnSet = new ColumnSet("uniquename", "friendlyname", "ismanaged", "version") };
-            q.Criteria.AddCondition("isvisible", ConditionOperator.Equal, true);
-            q.AddOrder("friendlyname", OrderType.Ascending);
-            return context.TryRetrieveAll("Solutions", q, ct)
-                .Select(s => new SolutionInfo
-                {
-                    Id = s.Id,
-                    UniqueName = s.Text("uniquename"),
-                    FriendlyName = s.Text("friendlyname"),
-                    IsManaged = s.Bool("ismanaged"),
-                    Version = s.Text("version")
-                })
-                .Where(s => !SolutionMembershipReader.IsSystemSolution(s.UniqueName))
-                .ToList();
-        }
     }
 }

@@ -1,13 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
-using Microsoft.Xrm.Sdk;
-using Microsoft.Xrm.Sdk.Query;
 using EventPipelineInspector.Core.Model;
 using EventPipelineInspector.Core.Parsing;
 
-namespace EventPipelineInspector.Core.Readers
+namespace EventPipelineInspector.Core.Sources
 {
     /// <summary>
     /// Cloud flows triggered by Dataverse. Two sources are crossed:
@@ -15,14 +12,11 @@ namespace EventPipelineInspector.Core.Readers
     /// Flows outside any solution are always included; a subscription without a matching workflow row
     /// (e.g. a flow not stored in Dataverse) is still shown, because it really runs.
     /// </summary>
-    public class CloudFlowReader : IEventSourceReader
+    public static class CloudFlowNodes
     {
-        public string SourceName => "Cloud flows";
-        public int Order => 30;
-
         private class Callback
         {
-            public Entity Row;
+            public CallbackRegistrationRecord Row;
             public string Entity;
             public int Message;
             public List<string> Filtering;
@@ -31,42 +25,43 @@ namespace EventPipelineInspector.Core.Readers
             public bool Matched;
         }
 
-        public IEnumerable<EventNode> Read(ReadContext context, PipelineQuery query, CancellationToken ct)
+        /// <param name="workflows">Rows of the workflow table (every category; only cloud flows are used).</param>
+        /// <param name="entitySetNames">Entity set name or logical name → logical name (flows name tables by their entity set).</param>
+        public static IEnumerable<EventNode> Build(IEnumerable<WorkflowRecord> workflows, IEnumerable<CallbackRegistrationRecord> callbackRegistrations,
+            IReadOnlyDictionary<string, string> entitySetNames, PipelineQuery query)
         {
-            if (!context.IsOnline)
+            query = query ?? new PipelineQuery();
+            var sets = entitySetNames ?? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            string ToLogicalName(string name)
             {
-                context.Warnings.Add(Localization.L.T("Warning.OnPremNoFlows"));
-                yield break;
+                if (string.IsNullOrEmpty(name)) return name;
+                return sets.TryGetValue(name, out var logical) ? logical : name.ToLowerInvariant();
             }
 
-            var callbackQuery = new QueryExpression("callbackregistration") { ColumnSet = new ColumnSet(true) };
-            if (!string.IsNullOrEmpty(query.Entity))
-                callbackQuery.Criteria.AddCondition("entityname", ConditionOperator.Equal, query.Entity);
-            var callbacks = context.TryRetrieveAll(SourceName, callbackQuery, ct)
+            var callbacks = callbackRegistrations
                 .Select(c => new Callback
                 {
                     Row = c,
-                    Entity = c.Text("entityname")?.ToLowerInvariant(),
-                    Message = c.OptionValue("message", 0),
-                    Filtering = EntityExtensions.SplitColumns(c.Text("filteringattributes")),
-                    FilterExpression = c.Text("filterexpression"),
-                    Haystack = string.Join("|", c.Attributes.Values.Select(v => v is EntityReference r ? r.Id.ToString() : v?.ToString())).ToLowerInvariant()
+                    Entity = c.EntityName?.ToLowerInvariant(),
+                    Message = c.Message ?? 0,
+                    Filtering = Columns.Split(c.FilteringAttributes),
+                    FilterExpression = c.FilterExpression,
+                    Haystack = string.Join("|", c.AttributeValues ?? new List<string>()).ToLowerInvariant()
                 })
                 .ToList();
 
-            foreach (var wf in WorkflowStore.Get(context, query, ct))
+            foreach (var wf in workflows)
             {
-                ct.ThrowIfCancellationRequested();
-                if (wf.OptionValue("category") != WorkflowStore.CategoryCloudFlow) continue;
+                if ((wf.Category ?? -1) != WorkflowNodes.CategoryCloudFlow) continue;
 
-                var definition = FlowClientDataParser.Parse(wf.Text("clientdata"));
+                var definition = FlowClientDataParser.Parse(wf.ClientData);
                 foreach (var trigger in definition.Triggers)
                 {
-                    var entity = WorkflowStore.ToLogicalName(context, trigger.EntityName);
+                    var entity = ToLogicalName(trigger.EntityName);
                     if (string.IsNullOrEmpty(entity)) continue;
                     if (!string.IsNullOrEmpty(query.Entity) && !string.Equals(entity, query.Entity, StringComparison.OrdinalIgnoreCase)) continue;
 
-                    var ids = new[] { wf.Id, wf.Get<Guid?>("workflowidunique"), wf.Get<Guid?>("resourceid") }
+                    var ids = new[] { wf.Id, wf.WorkflowIdUnique, wf.ResourceId }
                         .Where(g => g.HasValue && g.Value != Guid.Empty).Select(g => g.Value.ToString().ToLowerInvariant()).ToList();
                     var callback = callbacks.FirstOrDefault(c => !c.Matched && ids.Any(id => c.Haystack.Contains(id)))
                                    ?? callbacks.FirstOrDefault(c => !c.Matched && c.Entity == entity && c.Message == trigger.MessageCode
@@ -79,8 +74,8 @@ namespace EventPipelineInspector.Core.Readers
                         Id = wf.Id,
                         WorkflowId = wf.Id,
                         Kind = EventKind.CloudFlow,
-                        Name = wf.Text("name"),
-                        Description = wf.Text("description"),
+                        Name = wf.Name,
+                        Description = wf.Description,
                         Entity = entity,
                         Stage = Stages.Async,
                         RegisteredStage = Stages.PostOperation,
@@ -91,22 +86,22 @@ namespace EventPipelineInspector.Core.Readers
                         ScopeCode = trigger.Scope,
                         Scope = ScopeLabel(trigger.Scope),
                         RunAs = FlowRunAsLabel(trigger.RunAs),
-                        State = wf.OptionValue("statecode", 1) == 1 ? NodeState.Active : NodeState.Disabled,
-                        IsManaged = wf.Bool("ismanaged"),
-                        WorkflowCategory = WorkflowStore.CategoryCloudFlow,
+                        State = (wf.StateCode ?? 1) == 1 ? NodeState.Active : NodeState.Disabled,
+                        IsManaged = wf.IsManaged,
+                        WorkflowCategory = WorkflowNodes.CategoryCloudFlow,
                         SubscriptionConfirmed = callbacks.Count == 0 ? (bool?)null : callback != null,
                         WritesSource = WritesSource.Definition,
-                        IsMicrosoft = WorkflowReader.IsMicrosoftName(wf.Text("uniquename")),
+                        IsMicrosoft = Columns.IsMicrosoftName(wf.UniqueName),
                         Detail = trigger.TriggerConditions.Count == 0 ? null
                             : Localization.L.T("Detail.TriggerConditions") + ": " + string.Join(" AND ", trigger.TriggerConditions),
                         TriggerConditions = trigger.TriggerConditions.ToList(),
                         TriggerCondition = trigger.TriggerCondition
                     };
-                    ApplyWrites(context, template, definition);
+                    ApplyWrites(template, definition, ToLogicalName);
                     template.WriteGroups = definition.Writes
                         .Select(w => new WriteGroup
                         {
-                            Entity = WorkflowStore.ToLogicalName(context, w.EntityName),
+                            Entity = ToLogicalName(w.EntityName),
                             Operation = w.Operation,
                             Columns = w.Columns.ToList(),
                             Condition = w.Condition
@@ -123,13 +118,13 @@ namespace EventPipelineInspector.Core.Readers
             // Active subscriptions without a matching flow definition: flows outside Dataverse / not readable.
             foreach (var c in callbacks.Where(c => !c.Matched && !string.IsNullOrEmpty(c.Entity)))
             {
-                var scope = c.Row.OptionValue("scope", 4);
-                var createdBy = c.Row.Ref("createdby")?.Name;
+                var scope = c.Row.Scope ?? 4;
+                var createdBy = c.Row.CreatedByName;
                 var template = new EventNode
                 {
                     Id = c.Row.Id,
                     Kind = EventKind.CloudFlow,
-                    Name = string.Format(Localization.L.T("Flow.UnmatchedSubscription"), c.Row.Text("name") ?? c.Row.Id.ToString(), createdBy ?? "?"),
+                    Name = string.Format(Localization.L.T("Flow.UnmatchedSubscription"), c.Row.Name ?? c.Row.Id.ToString(), createdBy ?? "?"),
                     Entity = c.Entity,
                     Stage = Stages.Async,
                     RegisteredStage = Stages.PostOperation,
@@ -139,7 +134,7 @@ namespace EventPipelineInspector.Core.Readers
                     FilterExpression = c.FilterExpression,
                     ScopeCode = scope,
                     Scope = ScopeLabel(scope),
-                    RunAs = FlowRunAsLabel(c.Row.OptionValue("runas", -1) is var r && r >= 0 ? r : (int?)null),
+                    RunAs = FlowRunAsLabel(c.Row.RunAs is int r && r >= 0 ? r : (int?)null),
                     State = NodeState.Active,
                     SubscriptionConfirmed = true,
                     OutsideSolution = true,
@@ -152,11 +147,11 @@ namespace EventPipelineInspector.Core.Readers
             }
         }
 
-        private static void ApplyWrites(ReadContext context, EventNode node, FlowDefinition definition)
+        private static void ApplyWrites(EventNode node, FlowDefinition definition, Func<string, string> toLogicalName)
         {
             foreach (var write in definition.Writes)
             {
-                var entity = WorkflowStore.ToLogicalName(context, write.EntityName);
+                var entity = toLogicalName(write.EntityName);
                 if (string.IsNullOrEmpty(entity)) continue;
                 switch (write.Operation)
                 {

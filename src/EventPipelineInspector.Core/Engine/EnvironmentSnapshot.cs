@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
 using EventPipelineInspector.Core.Model;
-using EventPipelineInspector.Core.Readers;
 
 namespace EventPipelineInspector.Core.Engine
 {
@@ -43,7 +42,7 @@ namespace EventPipelineInspector.Core.Engine
         public Dictionary<string, List<ColumnInfo>> Columns { get; set; } = new Dictionary<string, List<ColumnInfo>>(StringComparer.OrdinalIgnoreCase);
 
         [JsonIgnore]
-        public EntityMetadataCache Metadata { get; set; }
+        public IMetadataSource Metadata { get; set; }
 
         [JsonIgnore]
         public List<QueryLogEntry> Log { get; set; } = new List<QueryLogEntry>();

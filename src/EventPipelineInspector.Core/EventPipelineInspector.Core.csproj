@@ -1,22 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- Core of Event Pipeline Inspector: EventNode model, conversion of the Dataverse records, A01-A15 rules, simulation by
+       waves, comparison and exports. No dependency on the Dataverse SDK, XrmToolBox or ClosedXML. -->
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <RootNamespace>EventPipelineInspector.Core</RootNamespace>
     <AssemblyName>EventPipelineInspector.Core</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="HamzaBarrak.Xrm.Workflow.Core" Version="1.2026.12.23" />
-    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.56" />
+    <!-- Minimum versions: the host (XrmToolBox, Audit 360...) may provide newer ones. -->
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
-    <PackageReference Include="ClosedXML" Version="0.102.3" />
-    <PackageReference Include="System.Reflection.Metadata" Version="8.0.0" />
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="System.IO.Compression" />
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.Xml.Linq" />
+    <PackageReference Include="HamzaBarrak.Xrm.Workflow.Core" Version="1.2026.12.23" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="EventPipelineInspector.Tests" />
+    <InternalsVisibleTo Include="EventPipelineInspector.Compare" />
   </ItemGroup>
 </Project>

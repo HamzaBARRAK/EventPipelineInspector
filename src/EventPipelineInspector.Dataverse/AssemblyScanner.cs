@@ -7,7 +7,7 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 
-namespace EventPipelineInspector.Core.Parsing
+namespace EventPipelineInspector.Dataverse
 {
     /// <summary>Heuristic result for one plugin type.</summary>
     public class TypeScanResult

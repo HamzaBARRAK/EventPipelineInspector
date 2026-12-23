@@ -13,6 +13,7 @@ using EventPipelineInspector.Core.Model;
 using EventPipelineInspector.Core.Parsing;
 using EventPipelineInspector.Core.Rules;
 using EventPipelineInspector.Core.Settings;
+using EventPipelineInspector.Export.Excel;
 using Newtonsoft.Json;
 using Xunit;
 
