@@ -132,3 +132,68 @@ namespace EventPipelineInspector.Tests
         private static string Json(object value) => JsonConvert.SerializeObject(value, JsonExporter.Settings);
     }
 }
+
+namespace EventPipelineInspector.Tests
+{
+    using System.Collections.Generic;
+    using EventPipelineInspector.Core.Sources;
+
+    /// <summary>The example of the README of the core package compiles and runs.</summary>
+    public class ReadmeExampleTests
+    {
+        [Fact]
+        public void Readme_example_runs()
+        {
+            Core.Localization.L.Language = "en";
+            var steps = new List<PluginStepRecord>
+            {
+                new PluginStepRecord { Id = Guid.NewGuid(), Name = "Recalculate segment", MessageName = "Update", PrimaryEntity = "account", Stage = 40, Mode = 0, FilteringAttributes = "revenue",
+                    PluginType = new RecordRef { LogicalName = "plugintype", Id = new Guid("00000000-0000-0000-0000-000000000001") } }
+            };
+            var pluginTypes = new List<PluginTypeRecord> { new PluginTypeRecord { Id = new Guid("00000000-0000-0000-0000-000000000001"), TypeName = "Contoso.Plugins.Segment" } };
+            var assemblies = new List<PluginAssemblyRecord>();
+            var endpoints = new List<ServiceEndpointRecord>();
+            var packages = new List<PluginPackageRecord>();
+            var images = new List<StepImageRecord>();
+            var workflows = new List<WorkflowRecord>();
+            var processTriggers = new List<ProcessTriggerRecord>();
+            var callbackRegistrations = new List<CallbackRegistrationRecord>();
+            var entitySetNames = new Dictionary<string, string> { ["accounts"] = "account" };
+
+            // ---- README ----
+            var query = new PipelineQuery { IncludeDisabled = true, IncludeMicrosoft = true };
+            var nodes = new List<EventNode>();
+            nodes.AddRange(PluginStepNodes.Build(steps, pluginTypes, assemblies, endpoints, packages, images, query));
+            nodes.AddRange(WorkflowNodes.Build(workflows, query));
+            nodes.AddRange(BusinessRuleNodes.Build(workflows, processTriggers, query));
+            nodes.AddRange(CloudFlowNodes.Build(workflows, callbackRegistrations, entitySetNames, query));
+
+            var settings = new RuleSettings();
+            var snapshot = new EnvironmentSnapshot { Nodes = EventGraphBuilder.Merge(nodes) };
+            EventGraphBuilder.ApplyMicrosoftFlag(snapshot.Nodes, settings);
+
+            var builder = new EventGraphBuilder();
+            var graph = builder.BuildGraph(snapshot, "account", "Update", new PipelineQuery());
+            List<Alert> alerts = new RuleEngine().Evaluate(graph, settings);
+
+            var engine = new SimulationEngine((entity, message) => builder.BuildGraph(snapshot, entity, message, new PipelineQuery()));
+            var request = new SimulationRequest { Entity = "account", Message = "Update", ChangedColumns = { "revenue" } };
+            request.SampleValues["revenue"] = "2500000";
+            SimulationResult result = engine.Simulate(request);
+            List<Alert> loops = new RuleEngine().EvaluateSimulation(result, graph, settings);
+
+            var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".json");
+            using (var file = File.Create(path))
+                JsonExporter.Write(new PipelineDocument { Snapshot = snapshot, Graphs = { graph }, Alerts = alerts }, file);
+            PipelineDocument document = JsonExporter.Read(File.ReadAllText(path));
+            // ---- end of the README ----
+
+            File.Delete(path);
+            Assert.Single(graph.Nodes);
+            Assert.Equal(SimulationOutcome.Triggered, result.Waves[0].Items.Single().Outcome);
+            Assert.Empty(loops);
+            Assert.Equal("EventPipelineInspector/1", document.Format);
+            Assert.Single(document.Snapshot.Nodes);
+        }
+    }
+}

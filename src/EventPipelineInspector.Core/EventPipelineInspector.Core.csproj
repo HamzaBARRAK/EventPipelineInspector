@@ -5,7 +5,29 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <RootNamespace>EventPipelineInspector.Core</RootNamespace>
     <AssemblyName>EventPipelineInspector.Core</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
+  <!-- NuGet package for other tools (Audit 360...). Its public API is a contract: changes are additions only. Built by build/pack.ps1. -->
+  <PropertyGroup>
+    <PackageId>HamzaBarrak.EventPipelineInspector.Core</PackageId>
+    <Title>Event Pipeline Inspector Core</Title>
+    <PackageDescription>Core of Event Pipeline Inspector: the ordered model of everything Dataverse runs when a record of a table receives a message (plugin steps, real-time and background workflows, cloud flows, business rules, webhooks, Custom APIs), built from plain records read from Dataverse; the 15 alert rules A01 to A15 (loops, unfiltered updates, duplicate ranks, slow plugins...); the field change simulation by waves (domino effect); environment comparison and Markdown / HTML / Mermaid / JSON exports in the EventPipelineInspector/1 format. Classic workflows are read with Xrm.Workflow.Core. No dependency on the Dataverse SDK: the caller reads Dataverse.</PackageDescription>
+    <PackageTags>Dataverse Dynamics365 Dynamics CRM PowerPlatform Pipeline Plugin Workflow Flow Audit Simulation</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/HamzaBARRAK/EventPipelineInspector</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/HamzaBARRAK/EventPipelineInspector</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>See https://github.com/HamzaBARRAK/EventPipelineInspector/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\CHANGELOG.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\build\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
   <ItemGroup>
     <!-- Minimum versions: the host (XrmToolBox, Audit 360...) may provide newer ones. -->
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
