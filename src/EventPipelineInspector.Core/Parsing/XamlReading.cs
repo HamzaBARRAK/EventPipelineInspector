@@ -7,7 +7,7 @@ using EventPipelineInspector.Core.Model;
 namespace EventPipelineInspector.Core.Parsing
 {
     /// <summary>Corrections of the reading of classic workflows brought by Xrm.Workflow.Core (CHANGELOG, "Workflow reading corrections").</summary>
-    public static class XamlCorrections
+    internal static class XamlCorrections
     {
         /// <summary>1. A compared value set through a variable (the designer's way) is kept: "credit on hold = true" instead of a comparison without value.</summary>
         public const string ConditionValues = "condition-values";
