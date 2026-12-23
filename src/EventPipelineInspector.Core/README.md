@@ -19,7 +19,7 @@ SDK, the Web API or files, and passes plain records. The package then provides:
   `EventPipelineInspector/1`.
 
 Target: .NET Standard 2.0. Dependencies: `Newtonsoft.Json` (13.0.1 or later) and `HamzaBarrak.Xrm.Workflow.Core`
-(1.2026.12.23 or later), which reads the XAML of classic workflows. No dependency on the Dataverse SDK, XrmToolBox or ClosedXML.
+(1.2026.12.24 or later), which reads the XAML of classic workflows, business rules and calculated columns. No dependency on the Dataverse SDK, XrmToolBox or ClosedXML.
 
 ## Example
 
@@ -109,10 +109,9 @@ The assembly scanner that guesses what a plugin writes is a separate package: `H
 
 ## Reading of the definitions
 
-- Classic workflows are read with `Xrm.Workflow.Core`. Anything the former reader of the tool read and the library does not
-  give is kept from it.
-- Business rules and calculated column definitions are still read by an internal, provisional reader, until
-  `Xrm.Workflow.Core` reads them (see `docs/xrmworkflowcore-gaps.md` in the repository).
+Classic workflows, business rules and calculated column definitions are all read with `Xrm.Workflow.Core`: the package has
+no XAML reader of its own. The tests of the repository check, on every test definition, that nothing the former reader of
+the tool gave is lost and that every difference is one of the reading corrections listed in `CHANGELOG.md`.
 
 ## License
 

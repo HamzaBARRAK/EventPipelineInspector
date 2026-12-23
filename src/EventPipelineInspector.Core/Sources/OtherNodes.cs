@@ -186,10 +186,9 @@ namespace EventPipelineInspector.Core.Sources
         {
             foreach (var c in cols.Where(c => c.SourceType == 1 || c.SourceType == 2 || c.SourceType == 3))
             {
-                // Calculated column definitions are read by the PROVISIONAL former reader (not a workflow: see docs/xrmworkflowcore-gaps.md).
                 var reads = string.IsNullOrEmpty(c.FormulaDefinition) || c.SourceType == 3
                     ? new List<string>()
-                    : ProvisionalXamlReader.Parse(c.FormulaDefinition, entity).Reads.ToList();
+                    : WorkflowXamlAnalyzer.Analyze(c.FormulaDefinition, entity).Reads.ToList();
                 yield return new EventNode
                 {
                     Id = Columns.DeterministicId($"{entity}|{c.LogicalName}"),

@@ -437,8 +437,8 @@ EventPipelineInspector.sln
 │  ├─ Sources/      plain Dataverse records and their conversion into EventNode (pure functions):
 │  │                plugin steps, classic workflows, business rules, cloud flows, Custom APIs,
 │  │                informational elements, form scripts, enrichment (statistics, solutions, users, layers)
-│  ├─ Parsing/      classic workflows through Xrm.Workflow.Core, provisional reader for business rules and
-│  │                calculated columns, flow clientdata, flow expressions, OData filters
+│  ├─ Parsing/      classic workflows, business rules and calculated columns through Xrm.Workflow.Core,
+│  │                flow clientdata, flow expressions, OData filters
 │  ├─ Engine/       EventGraphBuilder, EnvironmentSnapshot, PipelineOrderer, SimulationEngine, AllColumnsSweep,
 │  │                NavigationSummary, PluginWritesResolver (annotations), DemoEnvironment
 │  ├─ Rules/        RuleEngine and rules A01–A15
@@ -459,7 +459,7 @@ EventPipelineInspector.sln
 
 `EnvironmentLoader` (Dataverse project) reads the environment once: each reader runs its queries, turns the rows into plain records and lets the core convert them into `EventNode`. The result is an `EnvironmentSnapshot`. For each table and message, `EventGraphBuilder` selects the elements, including steps registered for all tables and implicit Assign / SetState steps, and `PipelineOrderer` sorts them into lanes. `RuleEngine` then evaluates the alerts on that graph, and `SimulationEngine` replays it wave after wave.
 
-Classic workflows are read with [Xrm.Workflow.Core](https://github.com/HamzaBARRAK/XrmWorkflowCore), the workflow library shared by the author's tools. Business rules and calculated column definitions are still read by an internal, provisional reader until the library reads them ([docs/xrmworkflowcore-gaps.md](docs/xrmworkflowcore-gaps.md)).
+Classic workflows are read with [Xrm.Workflow.Core](https://github.com/HamzaBARRAK/XrmWorkflowCore), the workflow library shared by the author's tools, and so are business rules and calculated column definitions: the tool has no XAML reader of its own ([docs/xrmworkflowcore-gaps.md](docs/xrmworkflowcore-gaps.md)).
 
 The plugin is shipped as one file. ILRepack merges the Core, Dataverse, AssemblyScanner and Export.Excel libraries and Xrm.Workflow.Core into `EventPipelineInspector.dll` and makes them internal (`/internalize`), so they never clash with another version loaded by another tool. Third-party libraries (ClosedXML, OpenXml...) stay in `Plugins\EventPipelineInspector\`.
 

@@ -865,6 +865,19 @@
           "Operation": "Update",
           "Columns": [],
           "Condition": {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "wait"
+          },
+          "Via": "WMRef.Activities.CalculateDiscount",
+          "UnknownColumns": true
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [],
+          "Condition": {
             "Kind": "And",
             "Values": [],
             "Children": [
@@ -887,25 +900,12 @@
           },
           "Via": "Legacy.Tools.ArchiveRecord",
           "UnknownColumns": true
-        },
-        {
-          "Entity": "account",
-          "Operation": "Update",
-          "Columns": [],
-          "Condition": {
-            "Kind": "Unknown",
-            "Values": [],
-            "Children": [],
-            "Text": "wait"
-          },
-          "Via": "WMRef.Activities.CalculateDiscount",
-          "UnknownColumns": true
         }
       ],
       "TriggerConditions": [],
       "CustomActivities": [
-        "Legacy.Tools.ArchiveRecord",
-        "WMRef.Activities.CalculateDiscount"
+        "WMRef.Activities.CalculateDiscount",
+        "Legacy.Tools.ArchiveRecord"
       ],
       "HasDepthGuard": false,
       "ComparesPreImage": false,
@@ -924,7 +924,7 @@
       "ScopeCode": 4,
       "WorkflowId": "00000000-0000-0000-0000-000000008003",
       "OutsideSolution": true,
-      "Detail": "Activités de workflow personnalisées: Legacy.Tools.ArchiveRecord, WMRef.Activities.CalculateDiscount"
+      "Detail": "Activités de workflow personnalisées: WMRef.Activities.CalculateDiscount, Legacy.Tools.ArchiveRecord"
     },
     {
       "Id": "00000000-0000-0000-0000-000000008004",
@@ -4261,8 +4261,7 @@
           "Entity": "account",
           "Operation": "Update",
           "Columns": [
-            "customertypecode",
-            "accountcategorycode"
+            "customertypecode"
           ],
           "Condition": {
             "Kind": "Compare",
@@ -4272,6 +4271,29 @@
               "7"
             ],
             "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "accountcategorycode"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
           },
           "UnknownColumns": false
         }
@@ -4327,8 +4349,7 @@
           "Entity": "account",
           "Operation": "Update",
           "Columns": [
-            "customertypecode",
-            "accountcategorycode"
+            "customertypecode"
           ],
           "Condition": {
             "Kind": "Compare",
@@ -4338,6 +4359,29 @@
               "7"
             ],
             "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "accountcategorycode"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
           },
           "UnknownColumns": false
         }
@@ -4395,8 +4439,7 @@
           "Operation": "Update",
           "Columns": [
             "description",
-            "websiteurl",
-            "fax"
+            "websiteurl"
           ],
           "Condition": {
             "Kind": "Compare",
@@ -4404,6 +4447,27 @@
             "Operator": "NotNull",
             "Values": [],
             "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "fax"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "name",
+                "Operator": "NotNull",
+                "Values": [],
+                "Children": []
+              }
+            ]
           },
           "UnknownColumns": false
         }
@@ -4461,8 +4525,7 @@
           "Operation": "Update",
           "Columns": [
             "description",
-            "websiteurl",
-            "fax"
+            "websiteurl"
           ],
           "Condition": {
             "Kind": "Compare",
@@ -4470,6 +4533,27 @@
             "Operator": "NotNull",
             "Values": [],
             "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "fax"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "name",
+                "Operator": "NotNull",
+                "Values": [],
+                "Children": []
+              }
+            ]
           },
           "UnknownColumns": false
         }

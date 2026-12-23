@@ -31,7 +31,7 @@
   <ItemGroup>
     <!-- Minimum versions: the host (XrmToolBox, Audit 360...) may provide newer ones. -->
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
-    <PackageReference Include="HamzaBarrak.Xrm.Workflow.Core" Version="1.2026.12.23" />
+    <PackageReference Include="HamzaBarrak.Xrm.Workflow.Core" Version="1.2026.12.24" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="EventPipelineInspector.Tests" />

@@ -5,10 +5,29 @@ Versions are dated (`1.YYYY.M.D`). The XrmToolBox tool (`HamzaBarrak.XrmToolBox.
 
 ## Unreleased
 
-No change in what the tool shows. Changes of the packages for other tools:
+### Reading of business rules, calculated columns and waits
 
-### Core package (`HamzaBarrak.EventPipelineInspector.Core`)
+Business rules and calculated column definitions are now read with
+[Xrm.Workflow.Core](https://github.com/HamzaBARRAK/XrmWorkflowCore) 1.2026.12.24, like classic workflows. The tool no longer
+has a XAML reader of its own. The changes in what the tool shows are listed below, and each one is covered by a test.
 
+5. **A column set in the "Otherwise" branch of a business rule carries the condition of that branch.** The former
+   reader gave it the condition of the first branch: for "if name contains data, set description, otherwise set fax", fax
+   was shown as set when the name contains data. The simulation now evaluates it on the right branch.
+6. **Custom workflow activities are listed in the order of the workflow.** A custom activity found by correction 4 (an
+   activity reference) used to be listed after the others.
+
+Xrm.Workflow.Core 1.2026.12.24 also reads the date of nested waits on each wait and the steps of every branch of a wait.
+With 1.2026.12.23 the tool already showed them, because it completed the library with its former reader. Nothing is
+lost: the tests compare every test definition with the former reader, and every difference is one of the corrections 1 to 6.
+
+### Packages for other tools
+
+Changes of the packages for other tools, with no change in what the tool shows:
+
+#### Core package (`HamzaBarrak.EventPipelineInspector.Core`)
+
+- Depends on `HamzaBarrak.Xrm.Workflow.Core` 1.2026.12.24 or later (minimum version).
 - **Smaller public API.** `WorkflowXamlAnalyzer`, `XamlAnalysis` and `WorkflowNodes.WriteGroups` are internal: the reading
   of a XAML alone belongs to Xrm.Workflow.Core, and `WorkflowNodes.Build` does the whole conversion. In `Sources.Columns`,
   only `Split` stays public.
@@ -22,7 +41,7 @@ No change in what the tool shows. Changes of the packages for other tools:
 - `AllColumnsSweep.Run`: simulation of every table and message with "the caller sends every column", limited in waves and
   in duration (`SweepOptions`), with the A01 alerts of each one. About 1.5 s for 71,000 steps on 2,000 tables.
 
-### Assembly scanner package (`HamzaBarrak.EventPipelineInspector.AssemblyScanner`, new)
+#### Assembly scanner package (`HamzaBarrak.EventPipelineInspector.AssemblyScanner`, new)
 
 - The assembly scan of the tool (`AssemblyScanner`, `TypeScanResult`, namespace `EventPipelineInspector.Scanning`) is a
   separate .NET Standard 2.0 package. It depends only on `System.Reflection.Metadata`. It is still merged into the tool.

@@ -27,7 +27,7 @@ namespace EventPipelineInspector.Compare
             var differences = new List<Difference>();
             var counts = new List<string>();
             var check = ReadCheck(Path.Combine(after, XamlCheck.FileName));
-            var corrected = new HashSet<string>(check.Where(c => c.Value.Categories.Count > 0 && !c.Value.Categories.Contains("other")).Select(c => c.Key), StringComparer.OrdinalIgnoreCase);
+            var corrected = new HashSet<string>(check.Where(c => c.Value.Categories.Count > 0 && !c.Value.Categories.Any(IsDefect)).Select(c => c.Key), StringComparer.OrdinalIgnoreCase);
             var explainedGraphs = new HashSet<string>(StringComparer.Ordinal);
             var tablesWithCorrections = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -98,7 +98,7 @@ namespace EventPipelineInspector.Compare
 
             var unexplained = differences.Where(d => !d.Explained).ToList();
             var explained = differences.Where(d => d.Explained).ToList();
-            var checkOther = check.Where(c => c.Value.Categories.Contains("other")).ToList();
+            var checkOther = check.Where(c => c.Value.Categories.Any(IsDefect)).ToList();
 
             var sb = new StringBuilder();
             sb.AppendLine("# Event Pipeline Inspector – before / after comparison");
@@ -122,16 +122,16 @@ namespace EventPipelineInspector.Compare
             if (check.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("## Classic workflows: reading corrections");
+                sb.AppendLine("## Classic workflows and business rules: reading corrections");
                 sb.AppendLine();
-                sb.AppendLine($"{check.Count} classic workflows read by both readers.");
+                sb.AppendLine($"{check.Count} classic workflows and business rules, read by Xrm.Workflow.Core and by the former reader of the tool.");
                 sb.AppendLine();
                 sb.AppendLine("| Category | Workflows |");
                 sb.AppendLine("|---|---|");
                 foreach (var category in check.SelectMany(c => c.Value.Categories).Distinct().OrderBy(c => c, StringComparer.Ordinal))
-                    sb.AppendLine($"| {category}{(category == "other" ? " (defect)" : "")} | {check.Count(c => c.Value.Categories.Contains(category))} |");
+                    sb.AppendLine($"| {category}{(IsDefect(category) ? " (defect)" : "")} | {check.Count(c => c.Value.Categories.Contains(category))} |");
                 foreach (var (id, item) in checkOther.Select(c => (c.Key, c.Value)))
-                    foreach (var detail in item.Other) sb.AppendLine($"- **other** – {item.Name} ({id}): {detail}");
+                    foreach (var detail in item.Other) sb.AppendLine($"- **defect** – {item.Name} ({id}): {detail}");
             }
             if (unexplained.Count > 0)
             {
@@ -159,6 +159,8 @@ namespace EventPipelineInspector.Compare
             return result == 0 ? 0 : 1;
         }
 
+        private static bool IsDefect(string category) => !XamlCorrections.Accepted.Contains(category);
+
         private class CheckItem
         {
             public string Name;
@@ -176,7 +178,7 @@ namespace EventPipelineInspector.Compare
                 foreach (var d in json["Differences"])
                 {
                     item.Categories.Add((string)d["Category"]);
-                    if ((string)d["Category"] == "other") item.Other.Add((string)d["Detail"]);
+                    if (IsDefect((string)d["Category"])) item.Other.Add((string)d["Detail"]);
                 }
                 result[id] = item;
             }
