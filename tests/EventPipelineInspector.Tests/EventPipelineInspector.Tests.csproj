@@ -10,6 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\EventPipelineInspector.Core\EventPipelineInspector.Core.csproj" />
+    <ProjectReference Include="..\..\tools\EventPipelineInspector.Compare\EventPipelineInspector.Compare.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="Data\**\*">
