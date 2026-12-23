@@ -51,7 +51,7 @@ namespace EventPipelineInspector.Core.Engine
                 {
                     result.DepthLimitReached = true;
                     result.Notes.Add(string.Format(L.T("Sim.DepthLimit"), maxWaves));
-                    foreach (var pending in current) AddLoop(result, pending.CausedBy, !pending.Certain);
+                    foreach (var pending in current) AddLoop(result, pending.CausedBy, !pending.Certain, depth, pending);
                     break;
                 }
 
@@ -61,7 +61,7 @@ namespace EventPipelineInspector.Core.Engine
                     if (!seen.Add(pending.Signature))
                     {
                         // Same table, message and columns again: the chain loops.
-                        AddLoop(result, pending.CausedBy, !pending.Certain || pending.CertainColumns.Count == 0);
+                        AddLoop(result, pending.CausedBy, !pending.Certain || pending.CertainColumns.Count == 0, depth, pending);
                         result.Notes.Add(string.Format(L.T("Sim.LoopDetected"), pending.Entity, pending.Message,
                             string.Join(", ", pending.CertainColumns.Concat(pending.ConditionalColumns.Keys).Distinct())));
                         continue;
@@ -88,7 +88,7 @@ namespace EventPipelineInspector.Core.Engine
                         var item = Evaluate(node, pending, samples, request.AssumeUnknownWrites);
                         wave.Items.Add(item);
                         if (item.Outcome == SimulationOutcome.NotTriggered || node.Mode == ExecutionMode.Informational) continue;
-                        ProcessWrites(node, item, pending, next, request, result, samples);
+                        ProcessWrites(node, item, pending, next, request, result, samples, depth);
                     }
 
                     if (request.FollowOtherTables) Cascades(pending, next, result);
@@ -114,7 +114,7 @@ namespace EventPipelineInspector.Core.Engine
 
         /// <summary>What an element writes: same operation (Target), next wave, other tables, unknown columns.</summary>
         private void ProcessWrites(EventNode node, SimulationItem item, PendingWave pending, Dictionary<string, PendingWave> next,
-            SimulationRequest request, SimulationResult result, IDictionary<string, object> samples)
+            SimulationRequest request, SimulationResult result, IDictionary<string, object> samples, int depth)
         {
             var itemCertain = item.Outcome == SimulationOutcome.Triggered && pending.Certain;
             var written = new List<string>();
@@ -173,7 +173,7 @@ namespace EventPipelineInspector.Core.Engine
                             var reactsToUpdate = string.Equals(node.ViaMessage ?? node.Message, "Update", StringComparison.OrdinalIgnoreCase);
                             if (sameTable && reactsToUpdate && columns.Any(c => Triggers(node, c)))
                             {
-                                AddLoop(result, new[] { node.Key }, !certain);
+                                AddLoop(result, new[] { node.Key }, !certain, depth, null, columns.Where(c => Triggers(node, c)));
                                 if (node.HasDepthGuard || node.ComparesPreImage) AddGuard(result, node.Key);
                             }
                         }
@@ -251,11 +251,16 @@ namespace EventPipelineInspector.Core.Engine
             if (wave.Message.StartsWith("SetState", StringComparison.OrdinalIgnoreCase)) { Add("statecode"); Add("statuscode"); }
         }
 
-        private static void AddLoop(SimulationResult result, IEnumerable<string> keys, bool conditional)
+        private static void AddLoop(SimulationResult result, IEnumerable<string> keys, bool conditional, int depth, PendingWave pending, IEnumerable<string> columns = null)
         {
             var nodeKeys = keys.Where(k => !k.StartsWith(CascadePrefix, StringComparison.Ordinal)).ToList();
             if (nodeKeys.Count == 0) return;
             var wasEmpty = result.LoopNodeKeys.Count == 0;
+            if (wasEmpty)
+            {
+                result.LoopDetectedAtWave = depth;
+                result.LoopColumns = (columns ?? pending.CertainColumns.Concat(pending.ConditionalColumns.Keys)).Distinct().ToList();
+            }
             foreach (var k in nodeKeys.Where(k => !result.LoopNodeKeys.Contains(k))) result.LoopNodeKeys.Add(k);
             // The loop is conditional only if every loop found so far is conditional.
             result.LoopIsConditional = (wasEmpty || result.LoopIsConditional) && conditional;

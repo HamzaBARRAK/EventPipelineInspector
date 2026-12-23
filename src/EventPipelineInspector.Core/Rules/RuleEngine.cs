@@ -102,7 +102,9 @@ namespace EventPipelineInspector.Core.Rules
                     Entity = graph.Entity,
                     Message = graph.Message,
                     NodeKeys = simulation.LoopNodeKeys.ToList(),
-                    NodeIds = nodes.Select(n => n.Id).Distinct().ToList()
+                    NodeIds = nodes.Select(n => n.Id).Distinct().ToList(),
+                    Columns = simulation.LoopColumns.ToList(),
+                    Wave = simulation.LoopDetectedAtWave
                 });
             }
             return Finalize(alerts, graph.OrganizationId, settings);

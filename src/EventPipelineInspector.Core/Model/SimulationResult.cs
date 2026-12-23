@@ -106,6 +106,14 @@ namespace EventPipelineInspector.Core.Model
         /// <summary>Loops found only through conditional writes.</summary>
         public bool LoopIsConditional { get; set; }
 
+        /// <summary>Wave where the first loop was found (repeated table, message and columns, or depth limit). Not part of the document format.</summary>
+        [JsonIgnore]
+        public int? LoopDetectedAtWave { get; set; }
+
+        /// <summary>Columns of the wave that loops (certain then conditional). Not part of the document format.</summary>
+        [JsonIgnore]
+        public List<string> LoopColumns { get; set; } = new List<string>();
+
         public List<string> Notes { get; set; } = new List<string>();
 
         [JsonIgnore]

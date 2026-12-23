@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace EventPipelineInspector.Core.Model
 {
@@ -22,7 +23,18 @@ namespace EventPipelineInspector.Core.Model
         public string Entity { get; set; }
         public string Message { get; set; }
 
-        /// <summary>Identifier used to ignore the alert for an environment: code + first node id.</summary>
+        /// <summary>Columns concerned, readable by a program: columns that loop (A01), column written by several elements (A11). Not part of the document format.</summary>
+        [JsonIgnore]
+        public List<string> Columns { get; set; } = new List<string>();
+
+        /// <summary>Simulation wave where the alert was found (alerts of a simulation). Not part of the document format.</summary>
+        [JsonIgnore]
+        public int? Wave { get; set; }
+
+        /// <summary>
+        /// Stable key of the alert for an environment: code + first node id. It is the key of the ignored alerts (settings file):
+        /// it does not depend on the reasons, the conditions or the language, so a change of the analysis keeps ignored alerts ignored.
+        /// </summary>
         public string IgnoreKey => NodeIds.Count == 0 ? Code : $"{Code}:{NodeIds[0]:N}";
 
         public bool IsIgnored { get; set; }

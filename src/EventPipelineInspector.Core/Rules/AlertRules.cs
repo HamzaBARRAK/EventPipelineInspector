@@ -23,7 +23,11 @@ namespace EventPipelineInspector.Core.Rules
             {
                 var self = n.Writes.Where(c => Triggers(n, c)).ToList();
                 if (self.Count > 0)
-                    yield return Adjust(Create(graph, F("A01.ReasonSelf", n.Name, string.Join(", ", self)), n), n);
+                    {
+                    var alert = Create(graph, F("A01.ReasonSelf", n.Name, string.Join(", ", self)), n);
+                    alert.Columns = self.ToList();
+                    yield return Adjust(alert, n);
+                }
             }
 
             for (var i = 0; i < writers.Count; i++)
@@ -34,7 +38,11 @@ namespace EventPipelineInspector.Core.Rules
                 var ab = a.Writes.Where(c => Triggers(b, c)).ToList();
                 var ba = b.Writes.Where(c => Triggers(a, c)).ToList();
                 if (ab.Count > 0 && ba.Count > 0)
-                    yield return Adjust(Create(graph, F("A01.ReasonCycle", a.Name, b.Name, string.Join(", ", ab.Union(ba))), a, b), a, b);
+                    {
+                    var alert = Create(graph, F("A01.ReasonCycle", a.Name, b.Name, string.Join(", ", ab.Union(ba))), a, b);
+                    alert.Columns = ab.Union(ba).ToList();
+                    yield return Adjust(alert, a, b);
+                }
             }
         }
 
@@ -189,8 +197,12 @@ namespace EventPipelineInspector.Core.Rules
                 .SelectMany(n => n.Writes.Select(c => (Column: c.ToLowerInvariant(), Node: n)))
                 .GroupBy(x => x.Column)
                 .Where(g => g.Select(x => x.Node.Key).Distinct().Count() > 1)
-                .Select(g => Create(graph, F("A11.Reason", g.Key, string.Join(", ", g.Select(x => x.Node.Name).Distinct())),
-                    g.Select(x => x.Node).Distinct().ToArray()));
+                .Select(g =>
+                {
+                    var alert = Create(graph, F("A11.Reason", g.Key, string.Join(", ", g.Select(x => x.Node.Name).Distinct())), g.Select(x => x.Node).Distinct().ToArray());
+                    alert.Columns = new List<string> { g.Key };
+                    return alert;
+                });
         }
     }
 
