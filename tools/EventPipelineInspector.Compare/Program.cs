@@ -69,6 +69,7 @@ namespace EventPipelineInspector.Compare
             if (failures.Count > 0) throw new ReadOnlyViolationException(string.Join("; ", failures));
 
             Capture.Write(snapshot, folder, Log, maxSimulatedTables);
+            XamlCheck.Write(service, folder, Log);
             return 0;
         }
 
