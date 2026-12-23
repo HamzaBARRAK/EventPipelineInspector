@@ -136,7 +136,7 @@ namespace EventPipelineInspector.Core.Readers
             {
                 var reads = string.IsNullOrEmpty(c.FormulaDefinition) || c.SourceType == 3
                     ? new List<string>()
-                    : WorkflowXamlParser.Parse(c.FormulaDefinition, entity).Reads.ToList();
+                    : ProvisionalXamlReader.Parse(c.FormulaDefinition, entity).Reads.ToList();
                 yield return new EventNode
                 {
                     Id = NodeIds.Deterministic($"{entity}|{c.LogicalName}"),

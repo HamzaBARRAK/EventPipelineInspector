@@ -4,46 +4,17 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using EventPipelineInspector.Core.Model;
+using EventPipelineInspector.Core.Parsing;
 
-namespace EventPipelineInspector.Core.Parsing
+namespace EventPipelineInspector.Tests
 {
-    /// <summary>Columns read and written by a classic workflow, a business rule or a calculated column definition.</summary>
-    public class XamlAnalysis
-    {
-        /// <summary>Columns read on the primary table (conditions, GetEntityProperty).</summary>
-        public HashSet<string> Reads { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        /// <summary>Every write with the condition of its branch (null = always).</summary>
-        public List<WriteGroup> WriteGroups { get; } = new List<WriteGroup>();
-
-        /// <summary>Columns written per table by "Update record" steps (whatever the branch).</summary>
-        public Dictionary<string, HashSet<string>> Updates { get; } = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
-
-        /// <summary>Tables where a record is created, with the columns set.</summary>
-        public Dictionary<string, HashSet<string>> Creates { get; } = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
-
-        /// <summary>Child workflows started, with the condition of their branch.</summary>
-        public List<(Guid Id, string Entity, ConditionNode Condition)> ChildWorkflowCalls { get; } = new List<(Guid, string, ConditionNode)>();
-
-        public HashSet<Guid> ChildWorkflows => new HashSet<Guid>(ChildWorkflowCalls.Select(c => c.Id));
-
-        /// <summary>Custom workflow activities used (type names), with the condition of their branch.</summary>
-        public List<(string TypeName, ConditionNode Condition)> CustomActivityCalls { get; } = new List<(string, ConditionNode)>();
-
-        public HashSet<string> CustomActivities => new HashSet<string>(CustomActivityCalls.Select(c => c.TypeName), StringComparer.OrdinalIgnoreCase);
-
-        /// <summary>Business rules: SetAttributeValue / SetDefaultValue targets (written on the primary table).</summary>
-        public HashSet<string> BusinessRuleSets { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        public bool ParseFailed { get; set; }
-    }
-
     /// <summary>
     /// Static reading of workflow XAML. Workflows and business rules use the same activities:
     /// GetEntityProperty (read), SetEntityProperty (assign a column of an entity variable), UpdateEntity / CreateEntity (persist),
     /// EvaluateCondition / EvaluateLogicalCondition (conditions) and ConditionBranch (Then / Else).
     /// </summary>
-    public static class WorkflowXamlParser
+    /// <remarks>Frozen copy of the XAML reader of version 1.2026.12.18: reference of the equivalence tests, not shipped.</remarks>
+    public static class LegacyWorkflowXamlParser
     {
         private static readonly Regex GuidRegex = new Regex(@"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", RegexOptions.Compiled);
         private static readonly Regex InputEntityRegex = new Regex(@"InputEntities\(\s*""([^""]+)""\s*\)", RegexOptions.Compiled);

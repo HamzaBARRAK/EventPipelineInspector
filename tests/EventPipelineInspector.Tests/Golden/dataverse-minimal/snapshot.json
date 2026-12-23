@@ -695,12 +695,6 @@
             "Values": [],
             "Children": [
               {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "True"
-              },
-              {
                 "Kind": "Not",
                 "Values": [],
                 "Children": [
@@ -881,11 +875,25 @@
           },
           "Via": "Legacy.Tools.ArchiveRecord",
           "UnknownColumns": true
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [],
+          "Condition": {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "wait"
+          },
+          "Via": "WMRef.Activities.CalculateDiscount",
+          "UnknownColumns": true
         }
       ],
       "TriggerConditions": [],
       "CustomActivities": [
-        "Legacy.Tools.ArchiveRecord"
+        "Legacy.Tools.ArchiveRecord",
+        "WMRef.Activities.CalculateDiscount"
       ],
       "HasDepthGuard": false,
       "ComparesPreImage": false,
@@ -904,7 +912,7 @@
       "ScopeCode": 4,
       "WorkflowId": "00000000-0000-0000-0000-000000008003",
       "OutsideSolution": true,
-      "Detail": "Custom workflow activities: Legacy.Tools.ArchiveRecord"
+      "Detail": "Custom workflow activities: Legacy.Tools.ArchiveRecord, WMRef.Activities.CalculateDiscount"
     },
     {
       "Id": "00000000-0000-0000-0000-000000008004",
@@ -1105,22 +1113,10 @@
           "Operation": "Update",
           "Columns": [],
           "Condition": {
-            "Kind": "And",
+            "Kind": "Unknown",
             "Values": [],
-            "Children": [
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "WaitTimeoutStep2_condition"
-              },
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "wait"
-              }
-            ]
+            "Children": [],
+            "Text": "wait"
           },
           "Via": "66666666-6666-4666-8666-666666666666",
           "UnknownColumns": true
@@ -1533,7 +1529,9 @@
             "Kind": "Compare",
             "Column": "creditonhold",
             "Operator": "Equal",
-            "Values": [],
+            "Values": [
+              "true"
+            ],
             "Children": []
           },
           "UnknownColumns": false
@@ -1549,7 +1547,9 @@
             "Kind": "Compare",
             "Column": "creditonhold",
             "Operator": "Equal",
-            "Values": [],
+            "Values": [
+              "true"
+            ],
             "Children": []
           },
           "UnknownColumns": false
@@ -1712,22 +1712,10 @@
             "description"
           ],
           "Condition": {
-            "Kind": "And",
+            "Kind": "Unknown",
             "Values": [],
-            "Children": [
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "WaitTimeoutStep2_condition"
-              },
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "wait"
-              }
-            ]
+            "Children": [],
+            "Text": "wait"
           },
           "UnknownColumns": false
         },
@@ -1742,18 +1730,6 @@
             "Kind": "And",
             "Values": [],
             "Children": [
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "WaitTimeoutStep5_condition"
-              },
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "WaitTimeoutStep2_condition"
-              },
               {
                 "Kind": "Unknown",
                 "Values": [],
@@ -1829,22 +1805,10 @@
             "description"
           ],
           "Condition": {
-            "Kind": "And",
+            "Kind": "Unknown",
             "Values": [],
-            "Children": [
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "WaitTimeoutStep2_condition"
-              },
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "wait"
-              }
-            ]
+            "Children": [],
+            "Text": "wait"
           },
           "UnknownColumns": false
         },
@@ -1859,18 +1823,6 @@
             "Kind": "And",
             "Values": [],
             "Children": [
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "WaitTimeoutStep5_condition"
-              },
-              {
-                "Kind": "Unknown",
-                "Values": [],
-                "Children": [],
-                "Text": "WaitTimeoutStep2_condition"
-              },
               {
                 "Kind": "Unknown",
                 "Values": [],
@@ -1952,7 +1904,9 @@
                 "Kind": "Compare",
                 "Column": "creditonhold",
                 "Operator": "Equal",
-                "Values": [],
+                "Values": [
+                  "true"
+                ],
                 "Children": []
               },
               {

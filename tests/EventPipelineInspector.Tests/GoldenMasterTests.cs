@@ -122,7 +122,7 @@ namespace EventPipelineInspector.Tests
                 var name = Path.GetFileNameWithoutExtension(path);
                 var xaml = File.ReadAllText(path);
                 foreach (var primary in new[] { "account", "contact" })
-                    files[$"{name}.{primary}.json"] = Json(WorkflowXamlParser.Parse(xaml, primary));
+                    files[$"{name}.{primary}.json"] = Json(LegacyWorkflowXamlParser.Parse(xaml, primary));
             }
             Check("xaml", files);
         }

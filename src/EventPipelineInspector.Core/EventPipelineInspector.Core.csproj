@@ -5,6 +5,7 @@
     <AssemblyName>EventPipelineInspector.Core</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="HamzaBarrak.Xrm.Workflow.Core" Version="1.2026.12.23" />
     <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.56" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
     <PackageReference Include="ClosedXML" Version="0.102.3" />

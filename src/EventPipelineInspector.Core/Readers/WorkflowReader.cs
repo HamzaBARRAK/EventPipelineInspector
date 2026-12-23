@@ -35,7 +35,7 @@ namespace EventPipelineInspector.Core.Readers
                 if (wf.Bool("triggerondelete")) triggers.Add(("Delete", wf.OptionValue("deletestage", Stages.PreOperation)));
                 if (triggers.Count == 0) continue; // on-demand or child-only workflow
 
-                var analysis = WorkflowXamlParser.Parse(wf.Text("xaml"), entity);
+                var analysis = WorkflowXamlAnalyzer.Analyze(wf.Text("xaml"), entity);
                 var runas = wf.OptionValue("runas", 0);
                 var owner = wf.Ref("ownerid");
 
@@ -117,7 +117,7 @@ namespace EventPipelineInspector.Core.Readers
                     continue;
                 }
                 var childPrimary = child.Text("primaryentity")?.ToLowerInvariant() ?? childEntity ?? entity;
-                var childAnalysis = WorkflowXamlParser.Parse(child.Text("xaml"), childPrimary);
+                var childAnalysis = WorkflowXamlAnalyzer.Analyze(child.Text("xaml"), childPrimary);
                 // Conditions of the child are expressed on its own record: only meaningful when it is the same table.
                 var childGroups = WriteGroups(childAnalysis, childPrimary, workflows, branchVisited, child.Text("name"), ConditionNode.And(new[] { outer, condition }));
                 if (!string.Equals(childPrimary, entity, StringComparison.OrdinalIgnoreCase))

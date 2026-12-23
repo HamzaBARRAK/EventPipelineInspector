@@ -47,7 +47,7 @@ namespace EventPipelineInspector.Core.Readers
                 var isEntityScope = ruleTriggers.Any(t => t.OptionValue("scope") == ProcessTriggerScopeEntity)
                                     || (ruleTriggers.Count > 0 && ruleTriggers.All(t => t.Ref("formid") == null) && ruleTriggers.Any(t => t.OptionValue("scope") != ProcessTriggerScopeForm));
 
-                var analysis = WorkflowXamlParser.Parse(rule.Text("xaml"), entity);
+                var analysis = ProvisionalXamlReader.Parse(rule.Text("xaml"), entity);
                 var template = new EventNode
                 {
                     Id = rule.Id,

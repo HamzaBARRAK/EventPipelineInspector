@@ -16,7 +16,7 @@ namespace EventPipelineInspector.Tests
         [Fact]
         public void Workflow_xaml_reads_conditions_and_writes()
         {
-            var result = WorkflowXamlParser.Parse(Data("workflow-update.xaml"), "account");
+            var result = WorkflowXamlAnalyzer.Analyze(Data("workflow-update.xaml"), "account");
 
             Assert.False(result.ParseFailed);
             Assert.Equal(new[] { "revenue" }, result.Reads.ToArray());
@@ -31,8 +31,8 @@ namespace EventPipelineInspector.Tests
         [Fact]
         public void Workflow_xaml_invalid_is_reported()
         {
-            Assert.True(WorkflowXamlParser.Parse("<not xml", "account").ParseFailed);
-            Assert.False(WorkflowXamlParser.Parse(null, "account").ParseFailed);
+            Assert.True(WorkflowXamlAnalyzer.Analyze("<not xml", "account").ParseFailed);
+            Assert.False(WorkflowXamlAnalyzer.Analyze(null, "account").ParseFailed);
         }
 
         [Fact]
@@ -97,7 +97,7 @@ namespace EventPipelineInspector.Tests
         [Fact]
         public void Workflow_xaml_writes_carry_the_condition_of_their_branch()
         {
-            var result = WorkflowXamlParser.Parse(Data("workflow-conditional.xaml"), "account");
+            var result = WorkflowXamlAnalyzer.Analyze(Data("workflow-conditional.xaml"), "account");
 
             var then = result.WriteGroups.Single(g => g.Columns.Contains("customertypecode"));
             var otherwise = result.WriteGroups.Single(g => g.Columns.Contains("creditonhold"));
@@ -129,7 +129,7 @@ namespace EventPipelineInspector.Tests
                 ["primaryentity"] = "account",
                 ["xaml"] = Data("workflow-update.xaml")
             };
-            var analysis = WorkflowXamlParser.Parse(Data("workflow-conditional.xaml"), "account");
+            var analysis = WorkflowXamlAnalyzer.Analyze(Data("workflow-conditional.xaml"), "account");
             var groups = Core.Readers.WorkflowReader.WriteGroups(analysis, "account", new Dictionary<Guid, Entity> { [childId] = child }, new HashSet<Guid>());
 
             var fromChild = groups.Where(g => g.Via == "Child: notify").ToList();
