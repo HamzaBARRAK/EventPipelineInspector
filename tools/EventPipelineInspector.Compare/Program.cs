@@ -22,6 +22,8 @@ namespace EventPipelineInspector.Compare
             {
                 if (args.Length >= 3 && args[0] == "diff")
                     return Diff.Run(args[1], args[2], Option(args, "--report") ?? "report.md");
+                if (args.Length >= 1 && args[0] == "xaml-check")
+                    return CheckXaml(Option(args, "--connection"), Option(args, "--out") ?? "capture");
                 if (args.Length >= 1 && args[0] == "capture")
                     return CaptureEnvironment(Option(args, "--connection"), Option(args, "--out") ?? "capture", int.TryParse(Option(args, "--tables"), out var t) ? t : 300);
                 Console.WriteLine("Usage:");
@@ -70,6 +72,18 @@ namespace EventPipelineInspector.Compare
 
             Capture.Write(snapshot, folder, Log, maxSimulatedTables);
             XamlCheck.Write(service, folder, Log);
+            return 0;
+        }
+
+        /// <summary>Writes only the XAML check (classification of the workflow reading corrections) into an existing capture.</summary>
+        private static int CheckXaml(string connection, string folder)
+        {
+            if (string.IsNullOrEmpty(connection)) throw new ArgumentException("--connection is required");
+            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+            var client = new CrmServiceClient(connection);
+            if (!client.IsReady) throw new InvalidOperationException("Connection failed: " + client.LastCrmError);
+            Directory.CreateDirectory(folder);
+            XamlCheck.Write(new ReadOnlyOrganizationService(client), folder, Console.WriteLine);
             return 0;
         }
 

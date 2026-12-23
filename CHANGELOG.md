@@ -14,7 +14,9 @@ one is covered by a test.
 1. **Compared values set through a variable are kept.** The workflow designer puts the value of a condition in a variable:
    the former reader lost it ("credit on hold equals" without a value). The condition now has its value ("credit on hold
    equals true"), and the simulation evaluates it on the sample values.
-2. **The "Otherwise" branch is the negation of the previous branches.** It was an unknown condition "True".
+2. **The "Otherwise" and "Otherwise, if" branches carry the negation of the previous branches**, as Dataverse runs them:
+   an "Otherwise, if" branch only runs when the previous branches are false. The "Otherwise" branch was an unknown
+   condition "True", and an "Otherwise, if" branch only had its own condition.
 3. **A wait with a timeout is an unknown "wait" condition.** It no longer shows the name of an internal variable
    (`WaitTimeoutStep2_condition`).
 4. **Custom workflow activities called through an activity reference are detected.** Their writes are unknown, like those of

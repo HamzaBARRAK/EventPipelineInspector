@@ -12,7 +12,7 @@ namespace EventPipelineInspector.Core.Parsing
         /// <summary>1. A compared value set through a variable (the designer's way) is kept: "credit on hold = true" instead of a comparison without value.</summary>
         public const string ConditionValues = "condition-values";
 
-        /// <summary>2. The "Otherwise" branch is the negation of the previous branches, no longer an unknown condition "True".</summary>
+        /// <summary>2. The "Otherwise" and "Otherwise, if" branches carry the negation of the previous branches ("Otherwise" is no longer an unknown condition "True").</summary>
         public const string OtherwiseBranch = "otherwise-branch";
 
         /// <summary>3. A wait with a timeout is an unknown "wait" condition, without the name of an internal variable.</summary>
@@ -173,12 +173,11 @@ namespace EventPipelineInspector.Core.Parsing
             var l = Flatten(legacy);
             var m = Flatten(merged);
 
-            if (l.RemoveAll(c => c.Kind == ConditionKind.Unknown && c.Text == "True") > 0)
-            {
+            // "Otherwise" and "Otherwise, if" branches: the negations of the previous branches are added (and replace the
+            // unknown "True" of an "Otherwise" branch).
+            l.RemoveAll(c => c.Kind == ConditionKind.Unknown && c.Text == "True");
+            if (m.RemoveAll(c => c.Kind == ConditionKind.Not && !l.Any(x => Same(x, c, new HashSet<string>()))) > 0 || l.Count < Flatten(legacy).Count)
                 categories.Add(XamlCorrections.OtherwiseBranch);
-                // The negations of the previous branches replace the unknown "True".
-                m.RemoveAll(c => c.Kind == ConditionKind.Not && !l.Any(x => Same(x, c, categories)));
-            }
             if (l.RemoveAll(c => c.Kind == ConditionKind.Unknown && c.Text != null && TimeoutVariable.IsMatch(c.Text)) > 0)
                 categories.Add(XamlCorrections.TimeoutWait);
 

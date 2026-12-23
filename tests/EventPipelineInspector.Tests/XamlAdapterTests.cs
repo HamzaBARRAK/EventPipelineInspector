@@ -79,6 +79,24 @@ namespace EventPipelineInspector.Tests
             Assert.Contains(reading.Legacy.WriteGroups, g => Unknowns(g.Condition).Contains("True"));
         }
 
+        /// <summary>Case found on a real environment (PopulateDeactivatedOnForCase): an "Otherwise, if" branch.</summary>
+        [Fact]
+        public void Correction_2_an_otherwise_if_branch_carries_the_negation_of_the_previous_branches()
+        {
+            var legacy = ConditionNode.Compare("statecode", "NotEqual");
+            var merged = ConditionNode.And(new[] { ConditionNode.Compare("statecode", "NotEqual", "1"), ConditionNode.Not(ConditionNode.Compare("statecode", "Equal", "1")) });
+            var categories = XamlReading.Explain(legacy, merged);
+            Assert.NotNull(categories);
+            Assert.Contains(XamlCorrections.OtherwiseBranch, categories);
+            Assert.Contains(XamlCorrections.ConditionValues, categories);
+            Assert.False(merged.Evaluate(new Dictionary<string, object> { ["statecode"] = "1" }));
+            Assert.True(merged.Evaluate(new Dictionary<string, object> { ["statecode"] = "2" }));
+
+            // Anything else stays a defect: another column, or a negation added where the former reader had another condition.
+            Assert.Null(XamlReading.Explain(legacy, ConditionNode.Compare("statuscode", "NotEqual", "1")));
+            Assert.Null(XamlReading.Explain(ConditionNode.Compare("statecode", "Equal", "1"), ConditionNode.Compare("statecode", "Equal", "2")));
+        }
+
         [Fact]
         public void Correction_3_a_timeout_wait_is_an_unknown_wait_condition()
         {

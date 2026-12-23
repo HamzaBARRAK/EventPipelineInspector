@@ -16,7 +16,7 @@ The library already handles the following four points, which the former reader g
 
 1. **Values compared through a variable.** For example, `EvaluateExpression CreateCrmType` followed by `EvaluateCondition`
    gives the condition `creditonhold Equal true`.
-2. **"Otherwise" branches.** They are read as branches without a condition, after the previous branches.
+2. **"Otherwise" and "Otherwise, if" branches.** They are read in order, after the previous branches, which lets the tool give each one the negation of the previous ones.
 3. **Waits with a timeout.** These are `WaitStep` with `Until`, and no condition named after an internal variable.
 4. **Custom activities called through an `ActivityReference`.** These are `CustomActivityStep`.
 
