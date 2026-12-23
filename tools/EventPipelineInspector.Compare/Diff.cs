@@ -187,6 +187,10 @@ namespace EventPipelineInspector.Compare
             var a = JObject.Parse(after);
             b.Remove("Nodes");
             a.Remove("Nodes");
+            // Dataverse metadata returns the relationships of a table in any order from one call to the next.
+            foreach (var snapshot in new[] { b, a })
+                foreach (var table in (snapshot["Relationships"] as JObject)?.Properties().ToList() ?? new List<JProperty>())
+                    table.Value = new JArray(table.Value.OrderBy(r => r.ToString(Newtonsoft.Json.Formatting.None), StringComparer.Ordinal));
             return JToken.DeepEquals(b, a);
         }
 
