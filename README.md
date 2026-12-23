@@ -432,36 +432,57 @@ Yes. Ask someone with access to save it with **⋯ > Save environment (JSON)**, 
 
 ```text
 EventPipelineInspector.sln
-├─ src/EventPipelineInspector.Core/     testable core, no WinForms dependency
+├─ src/EventPipelineInspector.Core/          netstandard2.0, NuGet package HamzaBarrak.EventPipelineInspector.Core
 │  ├─ Model/        EventNode, EventGraph, Alert, SimulationResult, ConditionNode, ObservedExecution
-│  ├─ Readers/      one reader per source (plugins, workflows, flows, business rules, Custom APIs,
-│  │                duplicate rules, SLAs, routing, form scripts), enrichers (statistics, solutions,
-│  │                users, layers), metadata, Plugin Trace Log
-│  ├─ Parsing/      workflow XAML, flow clientdata, flow expressions, OData filters, assembly scan
+│  ├─ Sources/      plain Dataverse records and their conversion into EventNode (pure functions):
+│  │                plugin steps, classic workflows, business rules, cloud flows, Custom APIs,
+│  │                informational elements, form scripts, enrichment (statistics, solutions, users, layers)
+│  ├─ Parsing/      classic workflows through Xrm.Workflow.Core, provisional reader for business rules and
+│  │                calculated columns, flow clientdata, flow expressions, OData filters
 │  ├─ Engine/       EventGraphBuilder, EnvironmentSnapshot, PipelineOrderer, SimulationEngine,
-│  │                NavigationSummary, PluginWritesResolver, DemoEnvironment
+│  │                NavigationSummary, PluginWritesResolver (annotations), DemoEnvironment
 │  ├─ Rules/        RuleEngine and rules A01–A15
-│  ├─ Export/       Markdown, Excel, HTML, Mermaid, JSON, text, multi-table
+│  ├─ Export/       Markdown, HTML, Mermaid, JSON, text, multi-table
 │  ├─ Comparison/   environment comparison
 │  ├─ Settings/     settings and plugin annotations
 │  └─ Localization/ English and French texts
-├─ src/EventPipelineInspector.XTB/      XrmToolBox plugin: timeline, details, tabs, dialogs
-├─ tests/EventPipelineInspector.Tests/  xUnit: parsing, engine, simulation, rules, export, performance
-└─ build/                               NuGet specification, icon and packaging script
+├─ src/EventPipelineInspector.Dataverse/     net48: Dataverse queries (SDK), EnvironmentLoader, assembly scan,
+│                                            Plugin Trace Log
+├─ src/EventPipelineInspector.Export.Excel/  netstandard2.0: Excel export (ClosedXML)
+├─ src/EventPipelineInspector.XTB/           XrmToolBox plugin: timeline, details, tabs, dialogs
+├─ tests/EventPipelineInspector.Tests/       xUnit: golden master, readers, parsing, engine, rules, export, contract
+├─ tools/EventPipelineInspector.Compare/     read-only before / after comparison on a real environment
+└─ build/                                    NuGet specification, icon and packaging script
 ```
 
-The core loads the environment into an `EnvironmentSnapshot` once. For each table and message, `EventGraphBuilder` selects the elements, including steps registered for all tables and implicit Assign / SetState steps, and `PipelineOrderer` sorts them into lanes. `RuleEngine` then evaluates the alerts on that graph, and `SimulationEngine` replays it wave after wave.
+`EnvironmentLoader` (Dataverse project) reads the environment once: each reader runs its queries, turns the rows into plain records and lets the core convert them into `EventNode`. The result is an `EnvironmentSnapshot`. For each table and message, `EventGraphBuilder` selects the elements, including steps registered for all tables and implicit Assign / SetState steps, and `PipelineOrderer` sorts them into lanes. `RuleEngine` then evaluates the alerts on that graph, and `SimulationEngine` replays it wave after wave.
+
+Classic workflows are read with [Xrm.Workflow.Core](https://github.com/HamzaBARRAK/XrmWorkflowCore), the workflow library shared by the author's tools. Business rules and calculated column definitions are still read by an internal, provisional reader until the library reads them ([docs/xrmworkflowcore-gaps.md](docs/xrmworkflowcore-gaps.md)).
+
+The plugin is shipped as one file. ILRepack merges the Core, Dataverse and Export.Excel libraries and Xrm.Workflow.Core into `EventPipelineInspector.dll` and makes them internal (`/internalize`), so they never clash with another version loaded by another tool. Third-party libraries (ClosedXML, OpenXml...) stay in `Plugins\EventPipelineInspector\`.
+
+### Core package for other tools
+
+`HamzaBarrak.EventPipelineInspector.Core` (.NET Standard 2.0, MIT) contains:
+
+- the model;
+- the conversion of Dataverse records;
+- the rules A01–A15;
+- the simulation by waves;
+- the comparison and the exports.
+
+The caller reads Dataverse and passes plain records (`PluginStepRecord`, `WorkflowRecord`...): the package has no dependency on the Dataverse SDK, XrmToolBox or ClosedXML. Its public API is a contract: it only changes by additions. See [its README](src/EventPipelineInspector.Core/README.md) for an example and the guarantees: no global state, facts readable by a program on each alert, and the stable document format `EventPipelineInspector/1`. The changes are listed in the [CHANGELOG](CHANGELOG.md).
 
 ## Extending the tool
 
 Readers, enrichers, alert rules and exporters are discovered by reflection. Adding one means adding a class:
 
-| Extension point | Interface |
-| --- | --- |
-| New source of elements | `IEventSourceReader` |
-| Extra information on elements | `INodeEnricher` |
-| New alert rule | `IAlertRule`, or derive from `AlertRuleBase` |
-| New export format | `IExporter` |
+| Extension point | Interface | Project |
+| --- | --- | --- |
+| New source of elements | `IEventSourceReader` (queries), with its conversion in `Core/Sources` | Dataverse |
+| Extra information on elements | `INodeEnricher` | Dataverse |
+| New alert rule | `IAlertRule`, or derive from `AlertRuleBase` | Core |
+| New export format | `IExporter` | Core (or its own library, like Excel) |
 
 Example of an alert rule:
 
@@ -494,13 +515,18 @@ dotnet test tests/EventPipelineInspector.Tests/EventPipelineInspector.Tests.cspr
 Package and deploy locally:
 
 ```powershell
-# Builds, runs the tests and creates the NuGet package in artifacts\ (downloads nuget.exe once)
+# Builds, runs the tests and creates both NuGet packages in artifacts\ (downloads nuget.exe once):
+# HamzaBarrak.XrmToolBox.EventPipelineInspector (the tool) and HamzaBarrak.EventPipelineInspector.Core (the core)
 ./build/pack.ps1 -ReleaseNotes "What changed"
 # Same, and copies the plugin into the local XrmToolBox Plugins folder (XrmToolBox must be closed)
 ./build/pack.ps1 -Deploy
 ```
 
-The version follows the XrmToolBox convention `1.YYYY.M.D` and can be forced with `-Version 1.2026.12.19`.
+The version follows the XrmToolBox convention `1.YYYY.M.D` and can be forced with `-Version 1.2026.12.19`. Both packages share it.
+
+The tests include a **golden master**: every visible result is compared with the files of `tests/EventPipelineInspector.Tests/Golden`, which were generated by version 1.2026.12.18. This covers graphs, alerts, simulations, exports, the navigation tree, the comparison and the environment load on a fixed in-memory Dataverse. Any difference fails the tests. The references are regenerated only on purpose, with `EPI_GOLDEN=update`.
+
+`tools/EventPipelineInspector.Compare` compares two versions on a real environment, strictly read only: writes and every request outside a short list of reads are refused. See its `README.txt`.
 
 The complete functional specification is in [Event Pipeline Inspector – XrmToolBox Plugin Specification.md](Event%20Pipeline%20Inspector%20–%20XrmToolBox%20Plugin%20Specification.md).
 
