@@ -3,6 +3,30 @@
 Versions are dated (`1.YYYY.M.D`). The XrmToolBox tool (`HamzaBarrak.XrmToolBox.EventPipelineInspector`) and the core package
 (`HamzaBarrak.EventPipelineInspector.Core`) share the same version.
 
+## Unreleased
+
+No change in what the tool shows. Changes of the packages for other tools:
+
+### Core package (`HamzaBarrak.EventPipelineInspector.Core`)
+
+- **Smaller public API.** `WorkflowXamlAnalyzer`, `XamlAnalysis` and `WorkflowNodes.WriteGroups` are internal: the reading
+  of a XAML alone belongs to Xrm.Workflow.Core, and `WorkflowNodes.Build` does the whole conversion. In `Sources.Columns`,
+  only `Split` stays public.
+- `EventGraphBuilder.CoreVersion`: the version of the core package, which stays the same when the core is merged into
+  another tool (`ToolVersion` is then the version of that tool).
+- `RuleEngine.Fingerprint(settings)`: fingerprint of the analysis (core version, rules, settings that change the alerts),
+  to store with an audit.
+- `EventGraphBuilder.ApplyOrigins` and `EventNode.Origin` (`NodeOrigin`: customer, Microsoft, third party): the caller marks
+  who ships each element, and the filters, rules and exports follow it. `Origin` is not serialized.
+- `PipelineDocument.FromSubgraph`: document `EventPipelineInspector/1` of some nodes of a graph, with their alerts.
+- `AllColumnsSweep.Run`: simulation of every table and message with "the caller sends every column", limited in waves and
+  in duration (`SweepOptions`), with the A01 alerts of each one. About 1.5 s for 71,000 steps on 2,000 tables.
+
+### Assembly scanner package (`HamzaBarrak.EventPipelineInspector.AssemblyScanner`, new)
+
+- The assembly scan of the tool (`AssemblyScanner`, `TypeScanResult`, namespace `EventPipelineInspector.Scanning`) is a
+  separate .NET Standard 2.0 package. It depends only on `System.Reflection.Metadata`. It is still merged into the tool.
+
 ## 1.2026.12.23
 
 ### Workflow reading corrections

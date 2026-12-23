@@ -125,6 +125,40 @@ namespace EventPipelineInspector.Core.Rules
                 .ToList();
         }
 
+        /// <summary>
+        /// Fingerprint of the analysis: "&lt;core version&gt;-&lt;16 hex digits&gt;". Two analyses with the same fingerprint ran the same rules
+        /// (codes, classes, default severities) of the same core version with the same settings, so their alerts can be compared.
+        /// The settings that do not change the alerts are left out: <see cref="RuleSettings.Language"/>,
+        /// <see cref="RuleSettings.LastSelection"/> and <see cref="RuleSettings.AnnotationsPath"/>. The order of the lists does not count.
+        /// </summary>
+        public string Fingerprint(RuleSettings settings) => Fingerprint(settings, EventGraphBuilder.CoreVersion);
+
+        internal string Fingerprint(RuleSettings settings, string coreVersion)
+        {
+            settings = settings ?? new RuleSettings();
+            var invariant = System.Globalization.CultureInfo.InvariantCulture;
+            IEnumerable<string> Sorted(IEnumerable<string> values) => (values ?? Enumerable.Empty<string>()).Select(v => (v ?? "").ToUpperInvariant()).Distinct().OrderBy(v => v, StringComparer.Ordinal);
+            var lines = new List<string> { "core=" + coreVersion };
+            lines.AddRange(Rules.Select(r => $"rule={r.Code}|{r.GetType().FullName}|{r.DefaultSeverity}"));
+            lines.Add("slow=" + settings.SlowPluginThresholdMs.ToString(invariant));
+            lines.Add("failures=" + settings.FailureRateThreshold.ToString("R", invariant) + "|" + settings.MinimumExecutionsForFailureRate.ToString(invariant));
+            lines.Add("prefixes=" + string.Join(",", Sorted(settings.IgnoredPrefixes)));
+            lines.Add("disabled=" + string.Join(",", Sorted(settings.DisabledRules)));
+            lines.Add("severities=" + string.Join(",", (settings.SeverityOverrides ?? new Dictionary<string, Severity>())
+                .Select(kv => kv.Key.ToUpperInvariant() + ":" + kv.Value).Distinct().OrderBy(v => v, StringComparer.Ordinal)));
+            lines.Add("ignored=" + string.Join(";", (settings.IgnoredAlerts ?? new Dictionary<Guid, List<string>>())
+                .Where(kv => kv.Value != null && kv.Value.Count > 0)
+                .OrderBy(kv => kv.Key)
+                .Select(kv => kv.Key.ToString("N") + ":" + string.Join(",", kv.Value.Distinct().OrderBy(k => k, StringComparer.Ordinal)))));
+            lines.Add("simulation=" + settings.MaxSimulationWaves.ToString(invariant) + "|" + settings.AssumeUnknownWrites);
+            lines.Add("load=" + settings.ScanAssemblies + "|" + settings.CheckComponentLayers);
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                var hash = sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(string.Join("\n", lines)));
+                return coreVersion + "-" + string.Concat(hash.Take(8).Select(b => b.ToString("x2")));
+            }
+        }
+
         /// <summary>Highest severity per node key (border color of the cards).</summary>
         public static Dictionary<string, Severity> MaxSeverityByNode(IEnumerable<Alert> alerts)
             => alerts.Where(a => !a.IsIgnored)

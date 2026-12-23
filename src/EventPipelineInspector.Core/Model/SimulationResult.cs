@@ -116,6 +116,10 @@ namespace EventPipelineInspector.Core.Model
 
         public List<string> Notes { get; set; } = new List<string>();
 
+        /// <summary>The simulation was stopped by the time limit of a sweep (<see cref="Engine.SweepEntry.TimeLimitReached"/>).</summary>
+        [JsonIgnore]
+        internal bool TimeLimitReached { get; set; }
+
         [JsonIgnore]
         public IEnumerable<SimulationItem> AllTriggered
             => Waves.SelectMany(w => w.Triggered).Where(i => i.Mode == ExecutionMode.Sync || i.Mode == ExecutionMode.Async);

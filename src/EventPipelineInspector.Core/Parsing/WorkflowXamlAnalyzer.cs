@@ -13,7 +13,7 @@ namespace EventPipelineInspector.Core.Parsing
     /// workflows, custom activities). The conditions keep the shape of the XAML: the steps of a branch carry its condition
     /// and the negation of every branch before it; steps inside a wait condition also carry an unknown "wait" condition.
     /// </summary>
-    public static class WorkflowXamlAnalyzer
+    internal static class WorkflowXamlAnalyzer
     {
         public static XamlAnalysis Analyze(string xaml, string primaryEntity) => Read(xaml, primaryEntity).Analysis;
 

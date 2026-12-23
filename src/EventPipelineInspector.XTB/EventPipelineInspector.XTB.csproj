@@ -39,7 +39,7 @@
   </ItemGroup>
 
   <!--
-    The plugin is shipped as one file: the libraries of this solution (Core, Dataverse, Export.Excel) and the
+    The plugin is shipped as one file: the libraries of this solution (Core, Dataverse, AssemblyScanner, Export.Excel) and the
     Xrm.Workflow.Core package are merged into EventPipelineInspector.dll, written to bin\<configuration>\net48\Merged\
     (the file packed and deployed). /internalize makes the merged types internal: Xrm.Workflow.Core and the core can never
     clash with another version loaded by another tool in the same XrmToolBox process. Third-party libraries (ClosedXML,
@@ -48,7 +48,7 @@
   -->
   <Target Name="ResolveMergedLibraries">
     <ItemGroup>
-      <MergedLibrary Include="$(TargetDir)EventPipelineInspector.Core.dll;$(TargetDir)EventPipelineInspector.Dataverse.dll;$(TargetDir)EventPipelineInspector.Export.Excel.dll;$(TargetDir)Xrm.Workflow.Core.dll" />
+      <MergedLibrary Include="$(TargetDir)EventPipelineInspector.Core.dll;$(TargetDir)EventPipelineInspector.Dataverse.dll;$(TargetDir)EventPipelineInspector.AssemblyScanner.dll;$(TargetDir)EventPipelineInspector.Export.Excel.dll;$(TargetDir)Xrm.Workflow.Core.dll" />
     </ItemGroup>
     <Error Condition="!Exists('%(MergedLibrary.FullPath)')" Text="Library to merge not found: %(MergedLibrary.FullPath)" />
   </Target>

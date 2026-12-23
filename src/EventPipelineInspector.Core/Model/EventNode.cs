@@ -56,6 +56,13 @@ namespace EventPipelineInspector.Core.Model
         /// <summary>True for elements shipped by Microsoft (msdyn_, adx_, internal platform steps...).</summary>
         public bool IsMicrosoft { get; set; }
 
+        /// <summary>
+        /// Who ships the element, set by the caller with <see cref="Engine.EventGraphBuilder.ApplyOrigins"/>; null when not marked.
+        /// Not part of the document format.
+        /// </summary>
+        [JsonIgnore]
+        public NodeOrigin? Origin { get; set; }
+
         /// <summary>Solutions that contain the element (friendly names).</summary>
         public List<string> Solutions { get; set; } = new List<string>();
 

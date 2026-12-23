@@ -92,7 +92,7 @@ namespace EventPipelineInspector.Core.Sources
         }
 
         /// <summary>Write groups of a workflow: its own steps, child workflows (recursively) and custom activities (unknown columns).</summary>
-        public static List<WriteGroup> WriteGroups(XamlAnalysis analysis, string entity, IDictionary<Guid, WorkflowRecord> workflows, HashSet<Guid> visited, string via = null, ConditionNode outer = null)
+        internal static List<WriteGroup> WriteGroups(XamlAnalysis analysis, string entity, IDictionary<Guid, WorkflowRecord> workflows, HashSet<Guid> visited, string via = null, ConditionNode outer = null)
         {
             var groups = analysis.WriteGroups
                 .Select(g => new WriteGroup

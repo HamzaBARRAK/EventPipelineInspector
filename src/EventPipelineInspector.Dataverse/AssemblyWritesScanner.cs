@@ -6,6 +6,7 @@ using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Query;
 using EventPipelineInspector.Core.Model;
 using EventPipelineInspector.Core.Sources;
+using EventPipelineInspector.Scanning;
 
 namespace EventPipelineInspector.Dataverse
 {

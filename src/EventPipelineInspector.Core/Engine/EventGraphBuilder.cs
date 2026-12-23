@@ -14,9 +14,13 @@ namespace EventPipelineInspector.Core.Engine
     /// Builds the ordered graph of a table and a message from an environment snapshot (in memory, no network call).
     /// The environment is loaded by EventPipelineInspector.Dataverse (EnvironmentLoader).
     /// </summary>
-    public class EventGraphBuilder
+    public partial class EventGraphBuilder
     {
+        /// <summary>Version of the assembly that contains the core: the host's version once the core is merged into it.</summary>
         public static string ToolVersion => typeof(EventGraphBuilder).Assembly.GetName().Version.ToString();
+
+        /// <summary>Version of the core package ("1.2026.12.23"), fixed at build time: it does not depend on the host assembly.</summary>
+        public static string CoreVersion => PackageVersion;
 
         internal static IEnumerable<T> Discover<T>(Assembly[] extraAssemblies)
         {
@@ -39,11 +43,30 @@ namespace EventPipelineInspector.Core.Engine
                 .ToList();
         }
 
+        /// <summary>Flags as Microsoft the nodes whose name, type or assembly has an ignored prefix; nodes marked by the caller (<see cref="EventNode.Origin"/>) are left as they are.</summary>
         public static void ApplyMicrosoftFlag(IEnumerable<EventNode> nodes, RuleSettings settings)
         {
             foreach (var n in nodes)
-                if (!n.IsMicrosoft && (settings.HasIgnoredPrefix(n.Name) || settings.HasIgnoredPrefix(n.TypeName) || settings.HasIgnoredPrefix(n.AssemblyName)))
+                if (!n.IsMicrosoft && n.Origin == null && (settings.HasIgnoredPrefix(n.Name) || settings.HasIgnoredPrefix(n.TypeName) || settings.HasIgnoredPrefix(n.AssemblyName)))
                     n.IsMicrosoft = true;
+        }
+
+        /// <summary>
+        /// Marks the nodes with the origin given by the caller (its own publisher rules, for example). A marked node gets
+        /// <see cref="EventNode.IsMicrosoft"/> = true for <see cref="NodeOrigin.Microsoft"/> and false otherwise, so the filters,
+        /// rules and exports follow the caller's decision. Nodes for which <paramref name="origin"/> returns null keep their flags.
+        /// Call it on the snapshot nodes before building the graphs.
+        /// </summary>
+        public static void ApplyOrigins(IEnumerable<EventNode> nodes, Func<EventNode, NodeOrigin?> origin)
+        {
+            if (origin == null) throw new ArgumentNullException(nameof(origin));
+            foreach (var n in nodes)
+            {
+                var value = origin(n);
+                if (value == null) continue;
+                n.Origin = value;
+                n.IsMicrosoft = value == NodeOrigin.Microsoft;
+            }
         }
 
         /// <summary>Ordered graph of one table and one message, computed in memory from the snapshot.</summary>

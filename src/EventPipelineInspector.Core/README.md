@@ -61,9 +61,41 @@ using (var file = File.Create("environment.json"))
 PipelineDocument document = JsonExporter.Read(File.ReadAllText("environment.json"));
 ```
 
+## For audits
+
+```csharp
+// Who ships each element, by the caller's own rules (publishers, solutions...): filters, rules and exports follow it.
+EventGraphBuilder.ApplyOrigins(snapshot.Nodes, node => IsOurs(node) ? NodeOrigin.Customer : (NodeOrigin?)null);
+
+// Fingerprint of the analysis, to store with the audit: same fingerprint = same core version, rules and settings.
+string fingerprint = new RuleEngine().Fingerprint(settings);    // "1.2026.12.23-3f9a0c1b2d4e5f60"
+string core = EventGraphBuilder.CoreVersion;                     // version of the core, even when merged into another tool
+
+// Every table and message, "the caller sends every column": the loops (A01) of the whole environment, limited in duration.
+SweepResult sweep = AllColumnsSweep.Run(snapshot, new RuleEngine(), settings,
+    new SweepOptions { MaxWaves = 8, MaxDurationPerSimulation = TimeSpan.FromSeconds(5), MaxDuration = TimeSpan.FromMinutes(2) });
+foreach (var entry in sweep.Entries.Where(e => e.Alerts.Count > 0))
+    Console.WriteLine($"{entry.Entity} / {entry.Message}: {string.Join(", ", entry.LoopNodeKeys)}");
+
+// Document EventPipelineInspector/1 of some nodes of a graph (an alert is kept when all its nodes are kept).
+PipelineDocument part = PipelineDocument.FromSubgraph(graph, alerts[0].NodeKeys, alerts);
+```
+
+The sweep simulates in memory, with the graphs built once per table and message: about 1.5 s for 71,000 steps on 2,000
+tables (performance test of the repository). `SweepResult.Skipped` counts the tables and messages not reached within
+`MaxDuration`, and `SweepEntry.TimeLimitReached` marks a simulation stopped by `MaxDurationPerSimulation`.
+
 ## Guarantees
 
 - **Stable API.** The public API is a contract: later versions only add to it.
+- **Plain classes.** The model and the records are plain classes with `get; set;` properties and `List<T>`, as the tool uses
+  them. The contract covers the names and the types, not immutability. The core never changes what it is given, except the
+  functions whose purpose is to change nodes: `Enrichment.Apply*`, `EventGraphBuilder.ApplyMicrosoftFlag` and
+  `ApplyOrigins`, `PluginWritesResolver.ApplyAnnotations`, `WorkflowNodes.ApplyFlatWrites`.
+- **The caller reads Dataverse.** The queries (SDK, Web API, files) are not part of the package: the caller converts its
+  rows into the records of `EventPipelineInspector.Core.Sources`. `Columns.Split` splits the column lists of Dataverse.
+- **Versions.** `EventGraphBuilder.CoreVersion` is the version of the package. `ToolVersion` is the version of the assembly
+  that contains the core, which is the host's version when the core is merged into it.
 - **No global state.** Rules and simulation change no static field and leave their inputs unchanged. The display language
   (`L.Language`, English by default, `"fr"` for French) is the only global setting, and the analysis never changes it.
 - **Facts for programs.** Each alert gives its code, severity, nodes (`NodeKeys`, `NodeIds`), columns (`Columns`), simulation
@@ -71,7 +103,9 @@ PipelineDocument document = JsonExporter.Read(File.ReadAllText("environment.json
   or the language. `SimulationResult` also exposes `LoopNodeKeys`, `GuardedLoopNodeKeys`, `DepthLimitReached` and
   `LoopDetectedAtWave`.
 - **Stable format.** The document format `EventPipelineInspector/1` does not change. The facts added for programs (`Columns`,
-  `Wave`, `LoopDetectedAtWave`, `LoopColumns`) are not serialized.
+  `Wave`, `LoopDetectedAtWave`, `LoopColumns`, `EventNode.Origin`) are not serialized.
+
+The assembly scanner that guesses what a plugin writes is a separate package: `HamzaBarrak.EventPipelineInspector.AssemblyScanner`.
 
 ## Reading of the definitions
 

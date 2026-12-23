@@ -37,4 +37,17 @@
     <InternalsVisibleTo Include="EventPipelineInspector.Tests" />
     <InternalsVisibleTo Include="EventPipelineInspector.Compare" />
   </ItemGroup>
+  <!-- EventGraphBuilder.CoreVersion: the package version written into the code, so it stays the version of the core once the
+       core is merged into another assembly (the assembly version is then the host's). -->
+  <Target Name="GenerateCoreVersion" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <CoreVersionFile>$(IntermediateOutputPath)CoreVersion.g.cs</CoreVersionFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(CoreVersionFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="namespace EventPipelineInspector.Core.Engine { public partial class EventGraphBuilder { internal const string PackageVersion = &quot;$(Version)&quot;%3B } }" />
+    <ItemGroup>
+      <Compile Include="$(CoreVersionFile)" />
+      <FileWrites Include="$(CoreVersionFile)" />
+    </ItemGroup>
+  </Target>
 </Project>

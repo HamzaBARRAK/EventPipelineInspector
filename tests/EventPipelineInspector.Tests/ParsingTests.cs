@@ -7,6 +7,7 @@ using EventPipelineInspector.Core.Model;
 using EventPipelineInspector.Core.Parsing;
 using EventPipelineInspector.Core.Sources;
 using EventPipelineInspector.Dataverse;
+using EventPipelineInspector.Scanning;
 using Xunit;
 
 namespace EventPipelineInspector.Tests

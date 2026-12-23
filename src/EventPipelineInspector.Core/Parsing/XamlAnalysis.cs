@@ -6,7 +6,7 @@ using EventPipelineInspector.Core.Model;
 namespace EventPipelineInspector.Core.Parsing
 {
     /// <summary>Columns read and written by a classic workflow, a business rule or a calculated column definition.</summary>
-    public class XamlAnalysis
+    internal class XamlAnalysis
     {
         /// <summary>Columns read on the primary table (conditions, GetEntityProperty).</summary>
         public HashSet<string> Reads { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

@@ -267,15 +267,16 @@ A single main screen with three columns and a tabbed bottom panel. Goal: answer 
 
 ## C# technical architecture
 
-Four projects: a business core that can be tested without Dataverse nor XrmToolBox, a Dataverse layer that reads the environment, an Excel export, and a UI layer that hosts them. The core receives plain records and depends on neither the SDK nor IOrganizationService.
+Five projects: a business core that can be tested without Dataverse nor XrmToolBox, a Dataverse layer that reads the environment, an assembly scanner, an Excel export, and a UI layer that hosts them. The core receives plain records and depends on neither the SDK nor IOrganizationService.
 
 **Target and dependencies.**
 
 - Core: .NET Standard 2.0, published as the NuGet package HamzaBarrak.EventPipelineInspector.Core. Dependencies: Newtonsoft.Json and HamzaBarrak.Xrm.Workflow.Core (reading of classic workflows), both as minimum versions.
+- Assembly scanner: .NET Standard 2.0, published as the NuGet package HamzaBarrak.EventPipelineInspector.AssemblyScanner. Dependency: System.Reflection.Metadata (minimum version).
 - Dataverse layer and plugin: .NET Framework 4.8, XrmToolBox NuGet package (PluginControlBase, WorkAsync, IGitHubPlugin and IHelpPlugin interfaces).
 - Microsoft.CrmSdk.CoreAssemblies and Newtonsoft.Json: already provided by XrmToolBox, do not ship them.
 - Excel: ClosedXML (MIT license), in its own library. Watch out for: DocumentFormat.OpenXml version conflicts with other tools; isolate the DLLs in a subfolder of the plugin and test alongside the most widely installed tools.
-- The libraries of the solution and Xrm.Workflow.Core are merged into the plugin DLL with ILRepack (/internalize), so that they never clash with another version loaded by another tool.
+- The libraries of the solution (Core, Dataverse, AssemblyScanner, Export.Excel) and Xrm.Workflow.Core are merged into the plugin DLL with ILRepack (/internalize), so that they never clash with another version loaded by another tool.
 
 **Solution structure.**
 
@@ -285,11 +286,12 @@ EventPipelineInspector.sln
 │  ├─ Model/          EventNode, EventGraph, Alert, SimulationResult
 │  ├─ Sources/        plain Dataverse records and their conversion into EventNode
 │  │                  (PluginStepNodes, WorkflowNodes, CloudFlowNodes, BusinessRuleNodes, Enrichment)
-│  ├─ Parsing/        WorkflowXamlAnalyzer (Xrm.Workflow.Core), FlowClientDataParser
-│  ├─ Engine/         EventGraphBuilder, PipelineOrderer, SimulationEngine
+│  ├─ Parsing/        workflow XAML (Xrm.Workflow.Core, internal), FlowClientDataParser
+│  ├─ Engine/         EventGraphBuilder, PipelineOrderer, SimulationEngine, AllColumnsSweep
 │  ├─ Rules/          IAlertRule, RuleEngine, A01LoopRule … A15InactiveRule
 │  └─ Export/         IExporter, MarkdownExporter, JsonExporter
 ├─ EventPipelineInspector.Dataverse/       (queries: IEventSourceReader, EnvironmentLoader, assembly scan)
+├─ EventPipelineInspector.AssemblyScanner/ (netstandard2.0: AssemblyScanner, System.Reflection.Metadata)
 ├─ EventPipelineInspector.Export.Excel/    (ExcelExporter)
 ├─ EventPipelineInspector.XTB/             (the XrmToolBox plugin)
 │  ├─ EventPipelineInspectorPlugin.cs      (MEF metadata: name, icons, colors)

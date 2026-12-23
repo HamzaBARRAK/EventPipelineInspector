@@ -91,4 +91,15 @@ namespace EventPipelineInspector.Core.Model
         public static bool IsTransactional(int stage, ExecutionMode mode)
             => mode == ExecutionMode.Sync && (stage == PreOperation || stage == MainOperation || stage == PostOperation);
     }
+
+    /// <summary>Who ships an element, as decided by the caller (<see cref="EventNode.Origin"/>).</summary>
+    public enum NodeOrigin
+    {
+        /// <summary>Built by the customer (or its integrator).</summary>
+        Customer,
+        /// <summary>Shipped by Microsoft (first-party apps, platform).</summary>
+        Microsoft,
+        /// <summary>Shipped by a third-party vendor (ISV solution).</summary>
+        ThirdParty
+    }
 }

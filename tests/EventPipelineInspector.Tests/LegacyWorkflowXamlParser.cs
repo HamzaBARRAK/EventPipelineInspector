@@ -14,7 +14,7 @@ namespace EventPipelineInspector.Tests
     /// EvaluateCondition / EvaluateLogicalCondition (conditions) and ConditionBranch (Then / Else).
     /// </summary>
     /// <remarks>Frozen copy of the XAML reader of version 1.2026.12.18: reference of the equivalence tests, not shipped.</remarks>
-    public static class LegacyWorkflowXamlParser
+    internal static class LegacyWorkflowXamlParser
     {
         private static readonly Regex GuidRegex = new Regex(@"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", RegexOptions.Compiled);
         private static readonly Regex InputEntityRegex = new Regex(@"InputEntities\(\s*""([^""]+)""\s*\)", RegexOptions.Compiled);

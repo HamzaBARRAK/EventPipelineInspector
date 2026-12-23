@@ -118,7 +118,7 @@ namespace EventPipelineInspector.Core.Sources
         }
     }
 
-    /// <summary>Helpers shared by the conversions.</summary>
+    /// <summary>Helpers shared by the conversions. Only <see cref="Split"/> is public: the caller reads Dataverse and splits its column lists.</summary>
     public static class Columns
     {
         /// <summary>"name, telephone1;Name" → [name, telephone1]: lower case, trimmed, without duplicates.</summary>
@@ -132,18 +132,18 @@ namespace EventPipelineInspector.Core.Sources
                        .ToList();
 
         /// <summary>Stable id for elements that have no record of their own (form handlers, calculated columns).</summary>
-        public static Guid DeterministicId(string value)
+        internal static Guid DeterministicId(string value)
         {
             using (var md5 = System.Security.Cryptography.MD5.Create())
                 return new Guid(md5.ComputeHash(System.Text.Encoding.UTF8.GetBytes(value)));
         }
 
         /// <summary>The messages among <paramref name="messages"/> kept by <see cref="PipelineQuery.Message"/>.</summary>
-        public static IEnumerable<string> MessagesOf(PipelineQuery query, params string[] messages)
+        internal static IEnumerable<string> MessagesOf(PipelineQuery query, params string[] messages)
             => messages.Where(m => string.IsNullOrEmpty(query.Message) || string.Equals(query.Message, m, StringComparison.OrdinalIgnoreCase));
 
         /// <summary>Names of Microsoft solutions (Dynamics 365 apps, portals).</summary>
-        public static bool IsMicrosoftName(string name)
+        internal static bool IsMicrosoftName(string name)
             => !string.IsNullOrEmpty(name) && (name.StartsWith("msdyn_", StringComparison.OrdinalIgnoreCase)
                                                || name.StartsWith("adx_", StringComparison.OrdinalIgnoreCase)
                                                || name.StartsWith("mspp_", StringComparison.OrdinalIgnoreCase));

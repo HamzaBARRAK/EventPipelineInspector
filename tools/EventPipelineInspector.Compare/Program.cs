@@ -72,6 +72,7 @@ namespace EventPipelineInspector.Compare
 
             Capture.Write(snapshot, folder, Log, maxSimulatedTables);
             XamlCheck.Write(service, folder, Log);
+            Sweep.Write(snapshot, folder, Log);
             return 0;
         }
 

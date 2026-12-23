@@ -64,11 +64,13 @@ namespace EventPipelineInspector.Tests
             Assert.Contains(types, t => t.FullName == "Xrm.Workflow.Core.Parsing.WorkflowXamlParser");
             Assert.Contains(types, t => t.FullName == "EventPipelineInspector.Core.Engine.EventGraphBuilder");
             Assert.Contains(types, t => t.FullName == "EventPipelineInspector.Export.Excel.ExcelExporter");
+            Assert.Contains(types, t => t.FullName == "EventPipelineInspector.Scanning.AssemblyScanner");
             // Core types used by the public classes of the plugin (controls) stay public: they belong to the EventPipelineInspector
             // assembly, so they cannot clash with the core merged into another tool. Xrm.Workflow.Core is shared: always internal.
             var visible = types.Where(t => t.IsVisible && t.Namespace != null
                                            && (t.Namespace.StartsWith("Xrm.Workflow.Core", StringComparison.Ordinal)
                                                || t.Namespace.StartsWith("EventPipelineInspector.Dataverse", StringComparison.Ordinal)
+                                               || t.Namespace.StartsWith("EventPipelineInspector.Scanning", StringComparison.Ordinal)
                                                || t.Namespace.StartsWith("EventPipelineInspector.Export", StringComparison.Ordinal)))
                 .Select(t => t.FullName).ToList();
             Assert.True(visible.Count == 0, "Public merged types: " + string.Join(", ", visible));

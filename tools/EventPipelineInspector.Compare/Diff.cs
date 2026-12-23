@@ -33,7 +33,7 @@ namespace EventPipelineInspector.Compare
 
             var files = Directory.GetFiles(before).Select(Path.GetFileName)
                 .Union(Directory.GetFiles(after).Select(Path.GetFileName), StringComparer.OrdinalIgnoreCase)
-                .Where(f => f != "capture.log" && f != XamlCheck.FileName)
+                .Where(f => f != "capture.log" && f != XamlCheck.FileName && f != Sweep.FileName)
                 // graphs first: the explanation of the exports and simulations depends on them
                 .OrderBy(f => f == "graphs.jsonl" ? 0 : 1).ThenBy(f => f, StringComparer.Ordinal).ToList();
 
@@ -149,6 +149,8 @@ namespace EventPipelineInspector.Compare
                 foreach (var d in explained.Take(300)) sb.AppendLine($"- `{d.File}` {d.Key}: {d.Text}");
                 if (explained.Count > 300) sb.AppendLine($"- … and {explained.Count - 300} more");
             }
+            var sweep = Sweep.Report(after);
+            if (sweep != null) { sb.AppendLine(); sb.Append(sweep); }
             File.WriteAllText(report, sb.ToString(), new UTF8Encoding(false));
             var result = unexplained.Count + checkOther.Count;
             Console.WriteLine(result == 0
