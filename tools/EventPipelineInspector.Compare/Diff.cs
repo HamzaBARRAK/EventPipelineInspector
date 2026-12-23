@@ -45,13 +45,15 @@ namespace EventPipelineInspector.Compare
                 if (!File.Exists(a)) { differences.Add(new Difference { File = file, Text = "only in the first capture" }); continue; }
                 if (file.EndsWith(".jsonl", StringComparison.OrdinalIgnoreCase))
                 {
-                    var bl = Keyed(b);
-                    var al = Keyed(a);
                     var changed = 0;
-                    foreach (var key in bl.Keys.Union(al.Keys).OrderBy(k => k, StringComparer.Ordinal))
+                    var (beforeCount, afterCount) = (0, 0);
+                    // Captures of large environments weigh several gigabytes: the lines are streamed, never loaded together.
+                    foreach (var (key, bv, av) in Pairs(b, a))
                     {
-                        if (!al.TryGetValue(key, out var av)) { differences.Add(new Difference { File = file, Key = key, Text = "missing in the second capture" }); changed++; continue; }
-                        if (!bl.TryGetValue(key, out var bv)) { differences.Add(new Difference { File = file, Key = key, Text = "new in the second capture" }); changed++; continue; }
+                        if (bv != null) beforeCount++;
+                        if (av != null) afterCount++;
+                        if (av == null) { differences.Add(new Difference { File = file, Key = key, Text = "missing in the second capture" }); changed++; continue; }
+                        if (bv == null) { differences.Add(new Difference { File = file, Key = key, Text = "new in the second capture" }); changed++; continue; }
                         if (av == bv) continue;
                         changed++;
                         var d = new Difference { File = file, Key = key, Text = Where(bv, av) };
@@ -74,7 +76,7 @@ namespace EventPipelineInspector.Compare
                         }
                         differences.Add(d);
                     }
-                    counts.Add($"| `{file}` | {bl.Count} | {al.Count} | {changed} |");
+                    counts.Add($"| `{file}` | {beforeCount} | {afterCount} | {changed} |");
                 }
                 else
                 {
@@ -232,6 +234,54 @@ namespace EventPipelineInspector.Compare
                 map[key] = n;
             }
             return map;
+        }
+
+        /// <summary>
+        /// Lines of both files with the same key (null when the key is only in one file). Both captures write the keys in the
+        /// same order, so the files are read side by side; only keys out of step are kept in memory until their pair comes.
+        /// </summary>
+        private static IEnumerable<(string Key, string Before, string After)> Pairs(string before, string after)
+        {
+            var waitingBefore = new Dictionary<string, string>(StringComparer.Ordinal);
+            var waitingAfter = new Dictionary<string, string>(StringComparer.Ordinal);
+            using (var b = Lines(before).GetEnumerator())
+            using (var a = Lines(after).GetEnumerator())
+            {
+                bool hasB = b.MoveNext(), hasA = a.MoveNext();
+                while (hasB || hasA)
+                {
+                    if (hasB && hasA && b.Current.Key == a.Current.Key)
+                    {
+                        yield return (b.Current.Key, b.Current.Value, a.Current.Value);
+                    }
+                    else
+                    {
+                        if (hasB)
+                        {
+                            if (waitingAfter.TryGetValue(b.Current.Key, out var match)) { waitingAfter.Remove(b.Current.Key); yield return (b.Current.Key, b.Current.Value, match); }
+                            else waitingBefore[b.Current.Key] = b.Current.Value;
+                        }
+                        if (hasA)
+                        {
+                            if (waitingBefore.TryGetValue(a.Current.Key, out var match)) { waitingBefore.Remove(a.Current.Key); yield return (a.Current.Key, match, a.Current.Value); }
+                            else waitingAfter[a.Current.Key] = a.Current.Value;
+                        }
+                    }
+                    if (hasB) hasB = b.MoveNext();
+                    if (hasA) hasA = a.MoveNext();
+                }
+            }
+            foreach (var kv in waitingBefore) yield return (kv.Key, kv.Value, null);
+            foreach (var kv in waitingAfter) yield return (kv.Key, null, kv.Value);
+        }
+
+        private static IEnumerable<KeyValuePair<string, string>> Lines(string path)
+        {
+            foreach (var line in File.ReadLines(path))
+            {
+                var tab = line.IndexOf('\t');
+                if (tab >= 0) yield return new KeyValuePair<string, string>(line.Substring(0, tab), line.Substring(tab + 1));
+            }
         }
 
         private static Dictionary<string, string> Keyed(string path)

@@ -6,6 +6,9 @@
     <RootNamespace>EventPipelineInspector.Compare</RootNamespace>
     <AssemblyName>EventPipelineInspector.Compare</AssemblyName>
     <IsPackable>false</IsPackable>
+    <!-- 64-bit process: captures of large environments are big. -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.CrmSdk.XrmTooling.CoreAssembly" Version="9.1.1.65" />
