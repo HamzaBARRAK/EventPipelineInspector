@@ -29,4 +29,39 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Build tool (tools\ILRepack.exe, Apache 2.0), see the MergeLibraries target. -->
+    <PackageReference Include="ILRepack" Version="2.0.48">
+      <ExcludeAssets>all</ExcludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+      <GeneratePathProperty>true</GeneratePathProperty>
+    </PackageReference>
+  </ItemGroup>
+
+  <!--
+    The plugin is shipped as one file: the libraries of this solution (Core, Dataverse, Export.Excel) and the
+    Xrm.Workflow.Core package are merged into EventPipelineInspector.dll, written to bin\<configuration>\net48\Merged\
+    (the file packed and deployed). /internalize makes the merged types internal: Xrm.Workflow.Core and the core can never
+    clash with another version loaded by another tool in the same XrmToolBox process. Third-party libraries (ClosedXML,
+    OpenXml, System.Reflection.Metadata...) are not merged: they stay in Plugins\EventPipelineInspector\, as before.
+    The input is the compiled assembly in obj, so an incremental build merges the same input again.
+  -->
+  <Target Name="ResolveMergedLibraries">
+    <ItemGroup>
+      <MergedLibrary Include="$(TargetDir)EventPipelineInspector.Core.dll;$(TargetDir)EventPipelineInspector.Dataverse.dll;$(TargetDir)EventPipelineInspector.Export.Excel.dll;$(TargetDir)Xrm.Workflow.Core.dll" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(MergedLibrary.FullPath)')" Text="Library to merge not found: %(MergedLibrary.FullPath)" />
+  </Target>
+  <Target Name="MergeLibraries" AfterTargets="CopyFilesToOutputDirectory" DependsOnTargets="ResolveMergedLibraries"
+          Inputs="@(IntermediateAssembly);@(MergedLibrary)" Outputs="$(TargetDir)Merged\$(TargetFileName)">
+    <PropertyGroup>
+      <MergedDirectory>$(TargetDir)Merged\</MergedDirectory>
+    </PropertyGroup>
+    <ItemGroup>
+      <!-- Ends with "\." rather than "\": a backslash before a closing quote would escape it on the command line. -->
+      <MergeSearchDirectory Include="@(ReferencePath->'%(RootDir)%(Directory).'->Distinct())" />
+    </ItemGroup>
+    <MakeDir Directories="$(MergedDirectory)" />
+    <Exec Command="&quot;$(PkgILRepack)\tools\ILRepack.exe&quot; /internalize /parallel @(MergeSearchDirectory->'&quot;/lib:%(Identity)&quot;', ' ') &quot;/out:$(MergedDirectory)$(TargetFileName)&quot; &quot;@(IntermediateAssembly->'%(FullPath)')&quot; @(MergedLibrary->'&quot;%(FullPath)&quot;', ' ')" StandardOutputImportance="low" />
+  </Target>
 </Project>

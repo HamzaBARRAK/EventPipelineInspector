@@ -15,6 +15,9 @@
     <ProjectReference Include="..\..\src\EventPipelineInspector.Export.Excel\EventPipelineInspector.Export.Excel.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="System.ComponentModel.Composition" />
+  </ItemGroup>
+  <ItemGroup>
     <None Update="Data\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
