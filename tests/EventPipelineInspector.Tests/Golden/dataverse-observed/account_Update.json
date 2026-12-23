@@ -1,0 +1,46 @@
+[
+  {
+    "CorrelationId": "00000000-0000-0000-0000-00000000f900",
+    "StartTime": "<date>Z",
+    "Roots": [
+      {
+        "Id": "00000000-0000-0000-0000-00000000f101",
+        "CorrelationId": "00000000-0000-0000-0000-00000000f900",
+        "RequestId": "00000000-0000-0000-0000-00000000f910",
+        "StepId": "00000000-0000-0000-0000-000000006001",
+        "TypeName": "Contoso.Plugins.SetSegment",
+        "MessageName": "Update",
+        "PrimaryEntity": "account",
+        "Depth": 1,
+        "Mode": 0,
+        "OperationType": 1,
+        "StartTime": "<date>Z",
+        "DurationMs": 120,
+        "MessageBlock": "Segment = key",
+        "Children": [
+          {
+            "Id": "00000000-0000-0000-0000-00000000f102",
+            "CorrelationId": "00000000-0000-0000-0000-00000000f900",
+            "StepId": "00000000-0000-0000-0000-000000006003",
+            "TypeName": "Contoso.Package.Plugins.SyncToErp",
+            "MessageName": "Update",
+            "PrimaryEntity": "contact",
+            "Depth": 2,
+            "Mode": 1,
+            "OperationType": 1,
+            "StartTime": "<date>Z",
+            "DurationMs": 900,
+            "ExceptionDetails": "Timeout calling the ERP",
+            "Children": [],
+            "Failed": true
+          }
+        ],
+        "Failed": false
+      }
+    ],
+    "ExecutionCount": 2,
+    "MaxDepth": 2,
+    "TotalDurationMs": 120,
+    "HasFailure": true
+  }
+]

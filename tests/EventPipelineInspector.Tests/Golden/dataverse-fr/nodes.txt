@@ -1,0 +1,75 @@
+PluginStep:00000000000000000000000000006001:Update | PluginStep | account | Update | 20 | 1 | Sync | Contoso.Plugins.SetSegment: Update of account
+PluginStep:00000000000000000000000000006002:Create | PluginStep | account | Create | 10 | 2 | Sync | Contoso.Plugins.ValidateVat: Create of account
+PluginStep:00000000000000000000000000006003:Update | PluginStep | account | Update | 99 | 1 | Async | Contoso.Package.Plugins.SyncToErp: Update of account
+Webhook:00000000000000000000000000006004:Update | Webhook | account | Update | 99 | 1 | Async | ERP webhook: Update of account
+ServiceEndpoint:00000000000000000000000000006005:Create | ServiceEndpoint | contact | Create | 99 | 1 | Async | Queue: Create of contact
+PluginStep:00000000000000000000000000006007:Associate | PluginStep | * | Associate | 40 | 1 | Sync | Generic association step
+PluginStep:00000000000000000000000000006008:Update | PluginStep | opportunity | Update | 40 | 1 | Sync | Opportunity rollup
+PluginStep:00000000000000000000000000006009:new_Recalculate | PluginStep | account | new_Recalculate | 40 | 1 | Sync | Recalculate custom API step
+PluginStep:0000000000000000000000000000600a:Delete | PluginStep | * | Delete | 40 | 1 | Sync | Step without rank
+BackgroundWorkflow:00000000000000000000000000008001:Create | BackgroundWorkflow | account | Create | 99 | 1 | Async | SYN-01-UPDATE-CREATE
+BackgroundWorkflow:00000000000000000000000000008002:Update | BackgroundWorkflow | account | Update | 99 | 2 | Async | SYN-02-CONDITIONS
+RealtimeWorkflow:00000000000000000000000000008003:Create | RealtimeWorkflow | account | Create | 40 | 3 | Sync | SYN-03-WAITS-CUSTOM-V5
+BackgroundWorkflow:00000000000000000000000000008004:Update | BackgroundWorkflow | account | Update | 99 | 1 | Async | SYN-04-INVALID
+BackgroundWorkflow:00000000000000000000000000008005:Create | BackgroundWorkflow | account | Create | 99 | 5 | Async | SYN-05-ACTION-TEXT-ADD
+BackgroundWorkflow:00000000000000000000000000008005:Delete | BackgroundWorkflow | account | Delete | 99 | 5 | Async | SYN-05-ACTION-TEXT-ADD
+RealtimeWorkflow:00000000000000000000000000008006:Update | RealtimeWorkflow | account | Update | 40 | 6 | Sync | SYN-06-WAITS-EMAIL-CHILD
+BackgroundWorkflow:00000000000000000000000000008007:Create | BackgroundWorkflow | account | Create | 99 | 7 | Async | SYN-07-ASSIGN-TEMPLATE
+BackgroundWorkflow:00000000000000000000000000008008:Update | BackgroundWorkflow | account | Update | 99 | 1 | Async | WMREF-01-ACCOUNT-CREATE-FOLLOW-UP-TASK
+RealtimeWorkflow:00000000000000000000000000008009:Create | RealtimeWorkflow | account | Create | 40 | 9 | Sync | WMREF-02-ACCOUNT-PHONE-CHANGE-UPDATE-SELF
+BackgroundWorkflow:0000000000000000000000000000800a:Update | BackgroundWorkflow | account | Update | 99 | 10 | Async | WMREF-05-ACCOUNT-INDUSTRY-ASSIGN
+BackgroundWorkflow:0000000000000000000000000000800a:Delete | BackgroundWorkflow | account | Delete | 99 | 10 | Async | WMREF-05-ACCOUNT-INDUSTRY-ASSIGN
+BackgroundWorkflow:0000000000000000000000000000800b:Create | BackgroundWorkflow | account | Create | 99 | 11 | Async | WMREF-06-ACCOUNT-FAX-DEACTIVATE
+RealtimeWorkflow:0000000000000000000000000000800c:Update | RealtimeWorkflow | account | Update | 40 | 1 | Sync | WMREF-07-ACCOUNT-CREDIT-HOLD-CATEGORIZE
+BackgroundWorkflow:0000000000000000000000000000800d:Create | BackgroundWorkflow | account | Create | 99 | 13 | Async | WMREF-09-ACCOUNT-CONTACT-WELCOME-EMAIL
+BackgroundWorkflow:0000000000000000000000000000800e:Update | BackgroundWorkflow | account | Update | 99 | 14 | Async | WMREF-10-ACCOUNT-E-MAIL-TEMPLATE-EMAIL
+RealtimeWorkflow:0000000000000000000000000000800f:Create | RealtimeWorkflow | account | Create | 40 | 15 | Sync | WMREF-11-ACCOUNT-CREATE-TIMED-WAITS
+RealtimeWorkflow:0000000000000000000000000000800f:Delete | RealtimeWorkflow | account | Delete | 20 | 15 | Sync | WMREF-11-ACCOUNT-CREATE-TIMED-WAITS
+BackgroundWorkflow:00000000000000000000000000008010:Update | BackgroundWorkflow | account | Update | 99 | 1 | Async | WMREF-12-ACCOUNT-CREATE-WAIT-FOR-CREDIT-HOLD
+RealtimeWorkflow:00000000000000000000000000008012:Update | RealtimeWorkflow | account | Update | 40 | 18 | Sync | WMREF-13B-ACCOUNT-WEBSITE-START-CHILD
+BackgroundWorkflow:00000000000000000000000000008013:Create | BackgroundWorkflow | account | Create | 99 | 19 | Async | WMREF-14-ACCOUNT-NAME-STOP-WORKFLOW
+BackgroundWorkflow:00000000000000000000000000008014:Update | BackgroundWorkflow | account | Update | 99 | 1 | Async | WMREF-15-ACCOUNT-REAL-TIME-RENAMED
+BackgroundWorkflow:00000000000000000000000000008014:Delete | BackgroundWorkflow | account | Delete | 99 | 1 | Async | WMREF-15-ACCOUNT-REAL-TIME-RENAMED
+RealtimeWorkflow:00000000000000000000000000008015:Create | RealtimeWorkflow | account | Create | 40 | 21 | Sync | WMREF-18-ACCOUNT-ON-DEMAND-VERIFY
+BackgroundWorkflow:00000000000000000000000000008101:Create | BackgroundWorkflow | account | Create | 99 | 1 | Async | Key account update
+BackgroundWorkflow:00000000000000000000000000008101:Update | BackgroundWorkflow | account | Update | 99 | 1 | Async | Key account update
+RealtimeWorkflow:00000000000000000000000000008102:Update | RealtimeWorkflow | account | Update | 20 | 3 | Sync | Synthetic: state, assign, child, create
+RealtimeWorkflow:00000000000000000000000000008102:Delete | RealtimeWorkflow | account | Delete | 20 | 3 | Sync | Synthetic: state, assign, child, create
+BackgroundWorkflow:00000000000000000000000000008103:Create | BackgroundWorkflow | contact | Create | 99 | 1 | Async | Synthetic: related update in a wait
+BackgroundWorkflow:00000000000000000000000000008103:Update | BackgroundWorkflow | contact | Update | 99 | 1 | Async | Synthetic: related update in a wait
+RealtimeWorkflow:00000000000000000000000000008104:Update | RealtimeWorkflow | account | Update | 20 | 1 | Sync | Field Service sync
+RealtimeWorkflow:00000000000000000000000000008106:Create | RealtimeWorkflow | contact | Create | 10 | 1 | Sync | Broken XAML
+RealtimeWorkflow:00000000000000000000000000008106:Delete | RealtimeWorkflow | contact | Delete | 10 | 1 | Sync | Broken XAML
+CloudFlow:00000000000000000000000000009001:Create | CloudFlow | account | Create | 99 | 1 | Async | Key account alert
+CloudFlow:00000000000000000000000000009001:Update | CloudFlow | account | Update | 99 | 1 | Async | Key account alert
+CloudFlow:00000000000000000000000000009002:Create | CloudFlow | account | Create | 99 | 1 | Async | Teams synchronization
+CloudFlow:00000000000000000000000000009203:Update | CloudFlow | contact | Update | 99 | 1 | Async | Abonnement Dataverse Dataverse subscription 7f3c (créé par Julie Martin)
+BusinessRule:00000000000000000000000000008201:Create | BusinessRule | account | Create | 20 | 0 | Sync | Business rule br-01-set-value-and-default
+BusinessRule:00000000000000000000000000008201:Update | BusinessRule | account | Update | 20 | 0 | Sync | Business rule br-01-set-value-and-default
+BusinessRule:00000000000000000000000000008202:Create | BusinessRule | account | Create | 20 | 0 | Sync | Business rule br-02-set-entity-property-then-set-attribute-value
+BusinessRule:00000000000000000000000000008202:Update | BusinessRule | account | Update | 20 | 0 | Sync | Business rule br-02-set-entity-property-then-set-attribute-value
+BusinessRule:00000000000000000000000000008203:Create | BusinessRule | account | Create | 20 | 0 | Sync | Business rule br-03-set-entity-property-without-update
+BusinessRule:00000000000000000000000000008203:Update | BusinessRule | account | Update | 20 | 0 | Sync | Business rule br-03-set-entity-property-without-update
+BusinessRule:00000000000000000000000000008204:Create | BusinessRule | contact | Create | 0 | 0 | Client | Business rule br-04-attribute-name-and-other-table
+BusinessRule:00000000000000000000000000008204:Update | BusinessRule | contact | Update | 0 | 0 | Client | Business rule br-04-attribute-name-and-other-table
+CustomApiMain:0000000000000000000000000000a001:new_Recalculate | CustomApiMain | account | new_Recalculate | 30 | 1 | Sync | Recalculate
+CustomApiMain:0000000000000000000000000000a002:msdyn_GetScore | CustomApiMain | none | msdyn_GetScore | 30 | 1 | Sync | msdyn_GetScore
+DuplicateDetectionRule:0000000000000000000000000000a101:Create | DuplicateDetectionRule | account | Create | 20 | 0 | Informational | Accounts with the same name
+DuplicateDetectionRule:0000000000000000000000000000a101:Update | DuplicateDetectionRule | account | Update | 20 | 0 | Informational | Accounts with the same name
+DuplicateDetectionRule:0000000000000000000000000000a102:Create | DuplicateDetectionRule | contact | Create | 20 | 0 | Informational | Contacts with the same e-mail
+DuplicateDetectionRule:0000000000000000000000000000a102:Update | DuplicateDetectionRule | contact | Update | 20 | 0 | Informational | Contacts with the same e-mail
+Sla:0000000000000000000000000000a201:Create | Sla | incident | Create | 40 | 0 | Informational | Standard case SLA
+Sla:0000000000000000000000000000a201:Update | Sla | incident | Update | 40 | 0 | Informational | Standard case SLA
+Sla:0000000000000000000000000000a203:Create | Sla | account | Create | 40 | 0 | Informational | Draft account SLA
+Sla:0000000000000000000000000000a203:Update | Sla | account | Update | 40 | 0 | Informational | Draft account SLA
+RoutingRule:0000000000000000000000000000a301:Create | RoutingRule | incident | Create | 40 | 0 | Informational | Route cases
+FormScript:b5897d435eb634d65c67926f07307cab:Create | FormScript | account | Create | 0 | 0 | Client | Contoso.Account.onLoad
+FormScript:b5897d435eb634d65c67926f07307cab:Update | FormScript | account | Update | 0 | 0 | Client | Contoso.Account.onLoad
+FormScript:5a42331f3b1a07b4adc823b7e28baed2:Create | FormScript | account | Create | 0 | 0 | Client | Contoso.Account.revenueChanged
+FormScript:5a42331f3b1a07b4adc823b7e28baed2:Update | FormScript | account | Update | 0 | 0 | Client | Contoso.Account.revenueChanged
+FormScript:326faaf9151fd4381ee9d434e3af6d57:Create | FormScript | account | Create | 0 | 0 | Client | Contoso.Account.legacy
+FormScript:326faaf9151fd4381ee9d434e3af6d57:Update | FormScript | account | Update | 0 | 0 | Client | Contoso.Account.legacy
+FormScript:e5c3b4af176992d778c6b9f6bcf9c1d0:Create | FormScript | account | Create | 0 | 0 | Client | Contoso.Account.onSave
+FormScript:e5c3b4af176992d778c6b9f6bcf9c1d0:Update | FormScript | account | Update | 0 | 0 | Client | Contoso.Account.onSave
+FormScript:fd6f1aff58c7569aeb7cffe90429198b:Create | FormScript | contact | Create | 0 | 0 | Client | onLoad
+FormScript:fd6f1aff58c7569aeb7cffe90429198b:Update | FormScript | contact | Update | 0 | 0 | Client | onLoad

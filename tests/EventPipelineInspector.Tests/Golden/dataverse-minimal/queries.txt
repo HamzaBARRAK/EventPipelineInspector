@@ -1,0 +1,25 @@
+Business rules | processtrigger | 4 | 
+Cloud flows | callbackregistration | 4 | 
+Custom APIs | customapi | 2 | 
+Custom APIs | plugintype | 7 | 
+Duplicate detection rules | duplicaterule | 2 | 
+Duplicate detection rules | duplicaterulecondition | 3 | 
+Form scripts | systemform (type In 2|7) | 4 | 
+Metadata | RetrieveAllEntities | 1 | 
+Organization | RetrieveCurrentOrganization | 0 | The request RetrieveCurrentOrganization is not supported by the test service.
+Organization | RetrieveVersion | 1 | 
+Organization | WhoAmI | 1 | 
+Plugin steps | pluginassembly | 4 | 
+Plugin steps | pluginpackage | 1 | 
+Plugin steps | plugintype | 7 | 
+Plugin steps | sdkmessageprocessingstep (⋈ sdkmessage, ⋈ sdkmessagefilter) | 10 | 
+Plugin steps | sdkmessageprocessingstepimage | 3 | 
+Plugin steps | serviceendpoint | 2 | 
+Routing rules | routingrule | 1 | 
+SLA | sla | 3 | 
+Solutions | solution (isvisible Equal True) | 3 | 
+Solutions | solutioncomponent (componenttype In 29|92, ⋈ solution) | 7 | 
+Statistics | plugintypestatistic | 4 | 
+Users | systemuser (systemuserid In 00000000-0000-0000-0000-000000001001|00000000-0000-0000-0000-000000001002|00000000-0000-0000-0000-000000001003) | 2 | 
+Users | team (teamid In 00000000-0000-0000-0000-000000001003) | 1 | 
+Workflows | workflow (type Equal 1, category In 0|2|5) | 36 | 

@@ -329,7 +329,7 @@ namespace EventPipelineInspector.Tests
 
         // ---- Comparison with the references ----
 
-        private static void Check(string name, SortedDictionary<string, string> actual)
+        internal static void Check(string name, SortedDictionary<string, string> actual)
         {
             var folder = Path.Combine(GoldenDirectory(), name);
             if (Update)

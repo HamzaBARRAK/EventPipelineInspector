@@ -1,0 +1,5726 @@
+{
+  "OrganizationId": "20000000-0000-0000-0000-000000000001",
+  "OrganizationVersion": "9.2.25013.180",
+  "LoadedOn": "<date>",
+  "ToolVersion": "0.0.0.0",
+  "IsSystemAdministrator": true,
+  "Nodes": [
+    {
+      "Id": "00000000-0000-0000-0000-000000006001",
+      "Kind": "PluginStep",
+      "Name": "Contoso.Plugins.SetSegment: Update of account",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "revenue",
+        "industrycode"
+      ],
+      "Images": [
+        {
+          "Type": "PreImage",
+          "Alias": "PreImage",
+          "Attributes": [
+            "revenue",
+            "industrycode"
+          ],
+          "MessagePropertyName": "Target"
+        },
+        {
+          "Type": "PostImage",
+          "Alias": "PostImage",
+          "Attributes": [],
+          "MessagePropertyName": "Target"
+        }
+      ],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [
+        "Contoso Core"
+      ],
+      "SolutionIds": [
+        "00000000-0000-0000-0000-000000002001"
+      ],
+      "ManagedSolutions": [
+        "ContosoCore"
+      ],
+      "HasUnmanagedLayer": true,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "Contoso.Plugins.SetSegment",
+      "PluginTypeId": "00000000-0000-0000-0000-000000004001",
+      "AssemblyName": "Contoso.Plugins",
+      "AssemblyId": "00000000-0000-0000-0000-000000003001",
+      "AssemblyVersion": "1.0.0.0",
+      "IsolationMode": "Sandbox",
+      "AssemblySource": "Database",
+      "Configuration": "{\"segment\":\"key\"}",
+      "AsyncAutoDelete": false,
+      "SupportedDeployment": "Server Only",
+      "Statistics": {
+        "AverageExecuteTimeMs": 1750.0,
+        "ExecuteCount": 400,
+        "FailureCount": 4,
+        "CrashCount": 1
+      },
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": false
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000006002",
+      "Kind": "PluginStep",
+      "Name": "Contoso.Plugins.ValidateVat: Create of account",
+      "Description": "Checks the VAT number",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 10,
+      "RegisteredStage": 10,
+      "Mode": "Sync",
+      "Rank": 2,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Former Employee",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001001",
+      "RunAsUserIsValid": false,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "Contoso.Plugins.ValidateVat",
+      "PluginTypeId": "00000000-0000-0000-0000-000000004002",
+      "AssemblyName": "Contoso.Plugins",
+      "AssemblyId": "00000000-0000-0000-0000-000000003001",
+      "AssemblyVersion": "1.0.0.0",
+      "IsolationMode": "Sandbox",
+      "AssemblySource": "Database",
+      "AsyncAutoDelete": false,
+      "SupportedDeployment": "Server Only",
+      "Statistics": {
+        "AverageExecuteTimeMs": 80.0,
+        "ExecuteCount": 0,
+        "FailureCount": 0,
+        "CrashCount": 0
+      },
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000006003",
+      "Kind": "PluginStep",
+      "Name": "Contoso.Package.Plugins.SyncToErp: Update of account",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Images": [
+        {
+          "Type": "Both",
+          "Alias": "Both",
+          "Attributes": [
+            "name"
+          ],
+          "MessagePropertyName": "Target"
+        }
+      ],
+      "RunAs": "Appelant",
+      "State": "Disabled",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [
+        "Contoso Extensions"
+      ],
+      "SolutionIds": [
+        "00000000-0000-0000-0000-000000002003"
+      ],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description",
+        "new_erpid"
+      ],
+      "WritesOtherTables": {
+        "contact": [
+          "description"
+        ]
+      },
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": true,
+      "ComparesPreImage": false,
+      "WritesSource": "Annotation",
+      "Reads": [],
+      "TypeName": "Contoso.Package.Plugins.SyncToErp",
+      "PluginTypeId": "00000000-0000-0000-0000-000000004003",
+      "AssemblyName": "Contoso.Package.Plugins",
+      "AssemblyId": "00000000-0000-0000-0000-000000003002",
+      "AssemblyVersion": "1.2.0.0",
+      "IsolationMode": "Sandbox",
+      "AssemblySource": "Database",
+      "PackageName": "contoso_Plugins 1.2.0",
+      "AsyncAutoDelete": true,
+      "SupportedDeployment": "Server Only",
+      "Statistics": {
+        "AverageExecuteTimeMs": 250.0,
+        "ExecuteCount": 50,
+        "FailureCount": 10,
+        "CrashCount": 0
+      },
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": false,
+      "Detail": "Writes the ERP id back"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000006004",
+      "Kind": "Webhook",
+      "Name": "ERP webhook: Update of account",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "name"
+      ],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "new_erpstatus"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": true,
+      "WritesSource": "Annotation",
+      "Reads": [],
+      "TypeName": "Contoso ERP webhook",
+      "AsyncAutoDelete": false,
+      "SupportedDeployment": "Server Only",
+      "ServiceEndpoint": {
+        "Id": "00000000-0000-0000-0000-000000005001",
+        "Name": "Contoso ERP webhook",
+        "Contract": "Webhook",
+        "Url": "https://erp.contoso.example/hooks/account",
+        "MessageFormat": "JSON"
+      },
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000006005",
+      "Kind": "ServiceEndpoint",
+      "Name": "Queue: Create of contact",
+      "Entity": "contact",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "Contoso queue",
+      "AsyncAutoDelete": false,
+      "SupportedDeployment": "Server Only",
+      "ServiceEndpoint": {
+        "Id": "00000000-0000-0000-0000-000000005002",
+        "Name": "Contoso queue",
+        "Contract": "Queue",
+        "Url": "sb://contoso.servicebus.windows.net/contacts",
+        "MessageFormat": ".NETBinary"
+      },
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000006007",
+      "Kind": "PluginStep",
+      "Name": "Generic association step",
+      "Entity": "*",
+      "Message": "Associate",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": true,
+      "IsMicrosoft": true,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "Contoso.Plugins.ValidateVat",
+      "PluginTypeId": "00000000-0000-0000-0000-000000004002",
+      "AssemblyName": "Contoso.Plugins",
+      "AssemblyId": "00000000-0000-0000-0000-000000003001",
+      "AssemblyVersion": "1.0.0.0",
+      "IsolationMode": "Sandbox",
+      "AssemblySource": "Database",
+      "AsyncAutoDelete": false,
+      "SupportedDeployment": "Server Only",
+      "Statistics": {
+        "AverageExecuteTimeMs": 80.0,
+        "ExecuteCount": 0,
+        "FailureCount": 0,
+        "CrashCount": 0
+      },
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000006008",
+      "Kind": "PluginStep",
+      "Name": "Opportunity rollup",
+      "Entity": "opportunity",
+      "Message": "Update",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "estimatedvalue"
+      ],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": true,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "Microsoft.Dynamics.Sales.Plugins.OpportunityRollup",
+      "PluginTypeId": "00000000-0000-0000-0000-000000004006",
+      "AssemblyName": "Microsoft.Dynamics.Sales.Plugins",
+      "AssemblyId": "00000000-0000-0000-0000-000000003004",
+      "AssemblyVersion": "9.1.0.0",
+      "IsolationMode": "Sandbox",
+      "AssemblySource": "Database",
+      "PackageName": "msdyn_Missing",
+      "AsyncAutoDelete": false,
+      "SupportedDeployment": "Server Only",
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000006009",
+      "Kind": "PluginStep",
+      "Name": "Recalculate custom API step",
+      "Entity": "account",
+      "Message": "new_Recalculate",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "Contoso.Plugins.Recalculate",
+      "PluginTypeId": "00000000-0000-0000-0000-000000004007",
+      "AssemblyName": "Contoso.Plugins",
+      "AssemblyId": "00000000-0000-0000-0000-000000003001",
+      "AssemblyVersion": "1.0.0.0",
+      "IsolationMode": "Sandbox",
+      "AssemblySource": "Database",
+      "AsyncAutoDelete": false,
+      "SupportedDeployment": "Server Only",
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000600a",
+      "Kind": "PluginStep",
+      "Name": "Step without rank",
+      "Entity": "*",
+      "Message": "Delete",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "SupportedDeployment": "Server Only",
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008001",
+      "Kind": "BackgroundWorkflow",
+      "Name": "SYN-01-UPDATE-CREATE",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description",
+        "creditonhold",
+        "industrycode"
+      ],
+      "WritesOtherTables": {
+        "contact": [
+          "jobtitle"
+        ]
+      },
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description",
+            "creditonhold",
+            "industrycode"
+          ],
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid",
+            "scheduledend",
+            "description"
+          ],
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "jobtitle"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "name",
+        "accountid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008001",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008002",
+      "Kind": "BackgroundWorkflow",
+      "Name": "SYN-02-CONDITIONS",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 2,
+      "FilteringAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "customertypecode"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "customertypecode"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Assign",
+          "Columns": [
+            "ownerid"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "Null",
+                "Values": [],
+                "Children": []
+              },
+              {
+                "Kind": "Not",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "And",
+                    "Values": [],
+                    "Children": [
+                      {
+                        "Kind": "Compare",
+                        "Column": "revenue",
+                        "Operator": "GreaterThan",
+                        "Values": [
+                          "1000000"
+                        ],
+                        "Children": []
+                      },
+                      {
+                        "Kind": "Compare",
+                        "Column": "industrycode",
+                        "Operator": "Equal",
+                        "Values": [
+                          "7"
+                        ],
+                        "Children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "SetState",
+          "Columns": [
+            "statecode",
+            "statuscode"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "True"
+              },
+              {
+                "Kind": "Not",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Compare",
+                    "Column": "revenue",
+                    "Operator": "Null",
+                    "Values": [],
+                    "Children": []
+                  }
+                ]
+              },
+              {
+                "Kind": "Not",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "And",
+                    "Values": [],
+                    "Children": [
+                      {
+                        "Kind": "Compare",
+                        "Column": "revenue",
+                        "Operator": "GreaterThan",
+                        "Values": [
+                          "1000000"
+                        ],
+                        "Children": []
+                      },
+                      {
+                        "Kind": "Compare",
+                        "Column": "industrycode",
+                        "Operator": "Equal",
+                        "Values": [
+                          "7"
+                        ],
+                        "Children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "primarycontactid",
+                "Operator": "NotNull",
+                "Values": [],
+                "Children": []
+              },
+              {
+                "Kind": "And",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Compare",
+                    "Column": "revenue",
+                    "Operator": "GreaterThan",
+                    "Values": [
+                      "1000000"
+                    ],
+                    "Children": []
+                  },
+                  {
+                    "Kind": "Compare",
+                    "Column": "industrycode",
+                    "Operator": "Equal",
+                    "Values": [
+                      "7"
+                    ],
+                    "Children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "Via": "11111111-2222-4333-8444-555555555555",
+          "UnknownColumns": true
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [
+        "11111111-2222-4333-8444-555555555555"
+      ],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "revenue",
+        "industrycode",
+        "primarycontactid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008002",
+      "OutsideSolution": true,
+      "Detail": "Workflows enfants démarrés: 1"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008003",
+      "Kind": "RealtimeWorkflow",
+      "Name": "SYN-03-WAITS-CUSTOM-V5",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 3,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "statecode",
+                "Operator": "Equal",
+                "Values": [
+                  "1"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "Via": "Legacy.Tools.ArchiveRecord",
+          "UnknownColumns": true
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [
+        "Legacy.Tools.ArchiveRecord"
+      ],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "createdon",
+        "revenue",
+        "numberofemployees",
+        "statecode"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008003",
+      "OutsideSolution": true,
+      "Detail": "Activités de workflow personnalisées: Legacy.Tools.ArchiveRecord"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008004",
+      "Kind": "BackgroundWorkflow",
+      "Name": "SYN-04-INVALID",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Disabled",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008004",
+      "OutsideSolution": true,
+      "Detail": "XAML illisible : colonnes écrites inconnues."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008005",
+      "Kind": "BackgroundWorkflow",
+      "Name": "SYN-05-ACTION-TEXT-ADD",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 5,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "name",
+        "accountid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008005",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008005",
+      "Kind": "BackgroundWorkflow",
+      "Name": "SYN-05-ACTION-TEXT-ADD",
+      "Entity": "account",
+      "Message": "Delete",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 5,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "name",
+        "accountid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008005",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008006",
+      "Kind": "RealtimeWorkflow",
+      "Name": "SYN-06-WAITS-EMAIL-CHILD",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 6,
+      "FilteringAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Images": [],
+      "RunAs": "Propriétaire (Former Employee)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001001",
+      "RunAsUserIsValid": false,
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "WaitTimeoutStep2_condition"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "Via": "66666666-6666-4666-8666-666666666666",
+          "UnknownColumns": true
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [
+        "66666666-6666-4666-8666-666666666666"
+      ],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "createdon",
+        "primarycontactid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008006",
+      "OutsideSolution": true,
+      "Detail": "Workflows enfants démarrés: 1"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008007",
+      "Kind": "BackgroundWorkflow",
+      "Name": "SYN-07-ASSIGN-TEMPLATE",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 7,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Contoso team)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001003",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Assign",
+          "Columns": [
+            "ownerid"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "primarycontactid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008007",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008008",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-01-ACCOUNT-CREATE-FOLLOW-UP-TASK",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid",
+            "prioritycode"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "name",
+        "accountid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008008",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008009",
+      "Kind": "RealtimeWorkflow",
+      "Name": "WMREF-02-ACCOUNT-PHONE-CHANGE-UPDATE-SELF",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 9,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "telephone1"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008009",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000800a",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-05-ACCOUNT-INDUSTRY-ASSIGN",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 10,
+      "FilteringAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Assign",
+          "Columns": [
+            "ownerid"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-00000000800a",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000800a",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-05-ACCOUNT-INDUSTRY-ASSIGN",
+      "Entity": "account",
+      "Message": "Delete",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 10,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Assign",
+          "Columns": [
+            "ownerid"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-00000000800a",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000800b",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-06-ACCOUNT-FAX-DEACTIVATE",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 11,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "SetState",
+          "Columns": [
+            "statecode",
+            "statuscode"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-00000000800b",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000800c",
+      "Kind": "RealtimeWorkflow",
+      "Name": "WMREF-07-ACCOUNT-CREDIT-HOLD-CATEGORIZE",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Former Employee)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001001",
+      "RunAsUserIsValid": false,
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "creditonhold",
+            "Operator": "Equal",
+            "Values": [],
+            "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "creditonhold",
+            "Operator": "Equal",
+            "Values": [],
+            "Children": []
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "creditonhold",
+        "name",
+        "accountid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-00000000800c",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000800d",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-09-ACCOUNT-CONTACT-WELCOME-EMAIL",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 13,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "primarycontactid",
+        "name"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-00000000800d",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000800e",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-10-ACCOUNT-E-MAIL-TEMPLATE-EMAIL",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 14,
+      "FilteringAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Images": [],
+      "RunAs": "Propriétaire (Contoso team)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001003",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "primarycontactid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-00000000800e",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000800f",
+      "Kind": "RealtimeWorkflow",
+      "Name": "WMREF-11-ACCOUNT-CREATE-TIMED-WAITS",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 15,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "WaitTimeoutStep2_condition"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "WaitTimeoutStep5_condition"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "WaitTimeoutStep2_condition"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "createdon",
+        "name",
+        "accountid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-00000000800f",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000800f",
+      "Kind": "RealtimeWorkflow",
+      "Name": "WMREF-11-ACCOUNT-CREATE-TIMED-WAITS",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Delete",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 15,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "WaitTimeoutStep2_condition"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "WaitTimeoutStep5_condition"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "WaitTimeoutStep2_condition"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "createdon",
+        "name",
+        "accountid"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-00000000800f",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008010",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-12-ACCOUNT-CREATE-WAIT-FOR-CREDIT-HOLD",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "creditonhold",
+                "Operator": "Equal",
+                "Values": [],
+                "Children": []
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "creditonhold"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008010",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008012",
+      "Kind": "RealtimeWorkflow",
+      "Name": "WMREF-13B-ACCOUNT-WEBSITE-START-CHILD",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 18,
+      "FilteringAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Images": [],
+      "RunAs": "Propriétaire (Former Employee)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001001",
+      "RunAsUserIsValid": false,
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid"
+          ],
+          "Via": "WMREF-13A-ACCOUNT-CHILD-OWNER-REVIEW-TASK",
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "name",
+        "telephone1"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008012",
+      "OutsideSolution": true,
+      "Detail": "Workflows enfants démarrés: 1"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008013",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-14-ACCOUNT-NAME-STOP-WORKFLOW",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 19,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "name"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008013",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008014",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-15-ACCOUNT-REAL-TIME-RENAMED",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "name"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008014",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008014",
+      "Kind": "BackgroundWorkflow",
+      "Name": "WMREF-15-ACCOUNT-REAL-TIME-RENAMED",
+      "Entity": "account",
+      "Message": "Delete",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "name"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008014",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008015",
+      "Kind": "RealtimeWorkflow",
+      "Name": "WMREF-18-ACCOUNT-ON-DEMAND-VERIFY",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 40,
+      "RegisteredStage": 40,
+      "Mode": "Sync",
+      "Rank": 21,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008015",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008101",
+      "Kind": "BackgroundWorkflow",
+      "Name": "Key account update",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [
+        "Contoso Core",
+        "Contoso Extensions"
+      ],
+      "SolutionIds": [
+        "00000000-0000-0000-0000-000000002001",
+        "00000000-0000-0000-0000-000000002003"
+      ],
+      "ManagedSolutions": [
+        "ContosoCore"
+      ],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "customertypecode",
+        "creditonhold",
+        "new_score"
+      ],
+      "WritesOtherTables": {
+        "contact": [
+          "description"
+        ]
+      },
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "customertypecode"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "creditonhold"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "And",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Compare",
+                    "Column": "revenue",
+                    "Operator": "GreaterThan",
+                    "Values": [
+                      "1000000"
+                    ],
+                    "Children": []
+                  },
+                  {
+                    "Kind": "Compare",
+                    "Column": "industrycode",
+                    "Operator": "Equal",
+                    "Values": [
+                      "7"
+                    ],
+                    "Children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "new_score"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "And",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Compare",
+                    "Column": "revenue",
+                    "Operator": "GreaterThan",
+                    "Values": [
+                      "1000000"
+                    ],
+                    "Children": []
+                  },
+                  {
+                    "Kind": "Compare",
+                    "Column": "industrycode",
+                    "Operator": "Equal",
+                    "Values": [
+                      "7"
+                    ],
+                    "Children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "Via": "Contoso.Workflows.ComputeScore",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "customertypecode",
+            "creditonhold"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "Child: key account",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "Child: key account",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "Child: key account",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "new_score"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "Contoso.Workflows.ComputeScore",
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [
+        "Contoso.Workflows.ComputeScore"
+      ],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "revenue",
+        "industrycode"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "revenue",
+        "industrycode"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008101",
+      "OutsideSolution": false,
+      "Detail": "Activités de workflow personnalisées: Contoso.Workflows.ComputeScore\r\nWorkflows enfants démarrés: 1"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008101",
+      "Kind": "BackgroundWorkflow",
+      "Name": "Key account update",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "revenue",
+        "industrycode"
+      ],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [
+        "Contoso Core",
+        "Contoso Extensions"
+      ],
+      "SolutionIds": [
+        "00000000-0000-0000-0000-000000002001",
+        "00000000-0000-0000-0000-000000002003"
+      ],
+      "ManagedSolutions": [
+        "ContosoCore"
+      ],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "customertypecode",
+        "creditonhold",
+        "new_score"
+      ],
+      "WritesOtherTables": {
+        "contact": [
+          "description"
+        ]
+      },
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "customertypecode"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "creditonhold"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "And",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Compare",
+                    "Column": "revenue",
+                    "Operator": "GreaterThan",
+                    "Values": [
+                      "1000000"
+                    ],
+                    "Children": []
+                  },
+                  {
+                    "Kind": "Compare",
+                    "Column": "industrycode",
+                    "Operator": "Equal",
+                    "Values": [
+                      "7"
+                    ],
+                    "Children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "new_score"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "And",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Compare",
+                    "Column": "revenue",
+                    "Operator": "GreaterThan",
+                    "Values": [
+                      "1000000"
+                    ],
+                    "Children": []
+                  },
+                  {
+                    "Kind": "Compare",
+                    "Column": "industrycode",
+                    "Operator": "Equal",
+                    "Values": [
+                      "7"
+                    ],
+                    "Children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "Via": "Contoso.Workflows.ComputeScore",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "customertypecode",
+            "creditonhold"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "Child: key account",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "Child: key account",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "Child: key account",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "new_score"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "Contoso.Workflows.ComputeScore",
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [
+        "Contoso.Workflows.ComputeScore"
+      ],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "revenue",
+        "industrycode"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "revenue",
+        "industrycode"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008101",
+      "OutsideSolution": false,
+      "Detail": "Activités de workflow personnalisées: Contoso.Workflows.ComputeScore\r\nWorkflows enfants démarrés: 1"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008102",
+      "Kind": "RealtimeWorkflow",
+      "Name": "Synthetic: state, assign, child, create",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 3,
+      "FilteringAttributes": [
+        "revenue"
+      ],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "new_score"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "SetState",
+          "Columns": [
+            "statecode",
+            "statuscode"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterEqual",
+            "Values": [
+              "1000000"
+            ],
+            "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Assign",
+          "Columns": [
+            "ownerid"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterEqual",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterEqual",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "new_score"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterEqual",
+            "Values": [
+              "1000000"
+            ],
+            "Children": []
+          },
+          "Via": "Contoso.Workflows.ComputeScore",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterEqual",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "c0a1c2d3-0000-4000-8000-123456789abc",
+          "UnknownColumns": true
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [
+        "Contoso.Workflows.ComputeScore",
+        "c0a1c2d3-0000-4000-8000-123456789abc"
+      ],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "revenue"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "revenue"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008102",
+      "OutsideSolution": true,
+      "Detail": "Activités de workflow personnalisées: Contoso.Workflows.ComputeScore\r\nWorkflows enfants démarrés: 1"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008102",
+      "Kind": "RealtimeWorkflow",
+      "Name": "Synthetic: state, assign, child, create",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Delete",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 3,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "new_score"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "SetState",
+          "Columns": [
+            "statecode",
+            "statuscode"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterEqual",
+            "Values": [
+              "1000000"
+            ],
+            "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Assign",
+          "Columns": [
+            "ownerid"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterEqual",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject",
+            "regardingobjectid"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterEqual",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "new_score"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterEqual",
+            "Values": [
+              "1000000"
+            ],
+            "Children": []
+          },
+          "Via": "Contoso.Workflows.ComputeScore",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterEqual",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "Via": "c0a1c2d3-0000-4000-8000-123456789abc",
+          "UnknownColumns": true
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [
+        "Contoso.Workflows.ComputeScore",
+        "c0a1c2d3-0000-4000-8000-123456789abc"
+      ],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "revenue"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "revenue"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008102",
+      "OutsideSolution": true,
+      "Detail": "Activités de workflow personnalisées: Contoso.Workflows.ComputeScore\r\nWorkflows enfants démarrés: 1"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008103",
+      "Kind": "BackgroundWorkflow",
+      "Name": "Synthetic: related update in a wait",
+      "Entity": "contact",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {
+        "account": [
+          "name"
+        ]
+      },
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "In"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "name"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Not",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Unknown",
+                    "Values": [],
+                    "Children": [],
+                    "Text": "In"
+                  }
+                ]
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "statuscode"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008103",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008103",
+      "Kind": "BackgroundWorkflow",
+      "Name": "Synthetic: related update in a wait",
+      "Entity": "contact",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "statuscode"
+      ],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description"
+      ],
+      "WritesOtherTables": {
+        "account": [
+          "name"
+        ]
+      },
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "In"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "name"
+          ],
+          "Condition": {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Not",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Unknown",
+                    "Values": [],
+                    "Children": [],
+                    "Text": "In"
+                  }
+                ]
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "wait"
+              }
+            ]
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "statuscode"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008103",
+      "OutsideSolution": true,
+      "Detail": ""
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008104",
+      "Kind": "RealtimeWorkflow",
+      "Name": "Field Service sync",
+      "Description": "Real-time",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "name"
+      ],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": true,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "customertypecode",
+        "creditonhold",
+        "new_score"
+      ],
+      "WritesOtherTables": {
+        "contact": [
+          "description"
+        ]
+      },
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "customertypecode",
+            "creditonhold"
+          ],
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject"
+          ],
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "new_score"
+          ],
+          "Via": "Contoso.Workflows.ComputeScore",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "customertypecode",
+            "creditonhold"
+          ],
+          "Via": "Child: key account",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "description"
+          ],
+          "Via": "Child: key account",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject"
+          ],
+          "Via": "Child: key account",
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "new_score"
+          ],
+          "Via": "Contoso.Workflows.ComputeScore",
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [
+        "Contoso.Workflows.ComputeScore"
+      ],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "revenue"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [
+        "name"
+      ],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008104",
+      "OutsideSolution": true,
+      "Detail": "Activités de workflow personnalisées: Contoso.Workflows.ComputeScore\r\nWorkflows enfants démarrés: 1"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008106",
+      "Kind": "RealtimeWorkflow",
+      "Name": "Broken XAML",
+      "Description": "Real-time",
+      "Entity": "contact",
+      "Message": "Create",
+      "Stage": 10,
+      "RegisteredStage": 10,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008106",
+      "OutsideSolution": true,
+      "Detail": "XAML illisible : colonnes écrites inconnues."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008106",
+      "Kind": "RealtimeWorkflow",
+      "Name": "Broken XAML",
+      "Description": "Real-time",
+      "Entity": "contact",
+      "Message": "Delete",
+      "Stage": 10,
+      "RegisteredStage": 10,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Propriétaire (Sample User)",
+      "ImpersonatingUserId": "00000000-0000-0000-0000-000000001002",
+      "RunAsUserIsValid": true,
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 0,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Organization",
+      "ScopeCode": 4,
+      "WorkflowId": "00000000-0000-0000-0000-000000008106",
+      "OutsideSolution": true,
+      "Detail": "XAML illisible : colonnes écrites inconnues."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000009001",
+      "Kind": "CloudFlow",
+      "Name": "Key account alert",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "revenue",
+        "creditlimit"
+      ],
+      "Images": [],
+      "RunAs": "Utilisateur modificateur",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description",
+        "primarycontactid"
+      ],
+      "WritesOtherTables": {
+        "contact": [
+          "jobtitle"
+        ]
+      },
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description",
+            "primarycontactid"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterThan",
+            "Values": [
+              "5000000"
+            ],
+            "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "5000000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "jobtitle"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [
+        "@not(equals(triggerOutputs()?['body/name'], 'Test'))"
+      ],
+      "TriggerCondition": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "name",
+            "Operator": "Equal",
+            "Values": [
+              "Test"
+            ],
+            "Children": []
+          }
+        ]
+      },
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 5,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "FilterExpression": "revenue gt 1000000",
+      "Scope": "Organisation",
+      "ScopeCode": 4,
+      "SubscriptionConfirmed": true,
+      "WorkflowId": "00000000-0000-0000-0000-000000009001",
+      "OutsideSolution": true,
+      "Detail": "Conditions de déclenchement: @not(equals(triggerOutputs()?['body/name'], 'Test'))"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000009001",
+      "Kind": "CloudFlow",
+      "Name": "Key account alert",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "revenue",
+        "creditlimit"
+      ],
+      "Images": [],
+      "RunAs": "Utilisateur modificateur",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description",
+        "primarycontactid"
+      ],
+      "WritesOtherTables": {
+        "contact": [
+          "jobtitle"
+        ]
+      },
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description",
+            "primarycontactid"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterThan",
+            "Values": [
+              "5000000"
+            ],
+            "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "5000000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "jobtitle"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [
+        "@not(equals(triggerOutputs()?['body/name'], 'Test'))"
+      ],
+      "TriggerCondition": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "name",
+            "Operator": "Equal",
+            "Values": [
+              "Test"
+            ],
+            "Children": []
+          }
+        ]
+      },
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 5,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "FilterExpression": "revenue gt 1000000",
+      "Scope": "Organisation",
+      "ScopeCode": 4,
+      "SubscriptionConfirmed": true,
+      "WorkflowId": "00000000-0000-0000-0000-000000009001",
+      "OutsideSolution": true,
+      "Detail": "Conditions de déclenchement: @not(equals(triggerOutputs()?['body/name'], 'Test'))"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000009002",
+      "Kind": "CloudFlow",
+      "Name": "Teams synchronization",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "revenue",
+        "creditlimit"
+      ],
+      "Images": [],
+      "RunAs": "Utilisateur modificateur",
+      "State": "Disabled",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": true,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description",
+        "primarycontactid"
+      ],
+      "WritesOtherTables": {
+        "contact": [
+          "jobtitle"
+        ]
+      },
+      "CreatesRecords": [
+        "task"
+      ],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description",
+            "primarycontactid"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterThan",
+            "Values": [
+              "5000000"
+            ],
+            "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "task",
+          "Operation": "Create",
+          "Columns": [
+            "subject"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "5000000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "jobtitle"
+          ],
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [
+        "@not(equals(triggerOutputs()?['body/name'], 'Test'))"
+      ],
+      "TriggerCondition": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "name",
+            "Operator": "Equal",
+            "Values": [
+              "Test"
+            ],
+            "Children": []
+          }
+        ]
+      },
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 5,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "FilterExpression": "revenue gt 1000000",
+      "Scope": "Organisation",
+      "ScopeCode": 4,
+      "SubscriptionConfirmed": true,
+      "WorkflowId": "00000000-0000-0000-0000-000000009002",
+      "OutsideSolution": true,
+      "Detail": "Conditions de déclenchement: @not(equals(triggerOutputs()?['body/name'], 'Test'))"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000009203",
+      "Kind": "CloudFlow",
+      "Name": "Abonnement Dataverse Dataverse subscription 7f3c (créé par Julie Martin)",
+      "Entity": "contact",
+      "Message": "Update",
+      "Stage": 99,
+      "RegisteredStage": 40,
+      "Mode": "Async",
+      "Rank": 1,
+      "FilteringAttributes": [
+        "emailaddress1"
+      ],
+      "Images": [],
+      "RunAs": "Propriétaire de la ligne",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Utilisateur",
+      "ScopeCode": 1,
+      "SubscriptionConfirmed": true,
+      "OutsideSolution": true,
+      "Detail": "Abonnement actif (callbackregistration) dont la définition de flow n'est pas dans la table workflow : flow créé hors solution ou non partagé. Il s'exécute : il reste dans la frise."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008201",
+      "Kind": "BusinessRule",
+      "Name": "Business rule br-01-set-value-and-default",
+      "Description": "Credit hold rule",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [
+        "Contoso Core"
+      ],
+      "SolutionIds": [
+        "00000000-0000-0000-0000-000000002001"
+      ],
+      "ManagedSolutions": [
+        "ContosoCore"
+      ],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "creditonhold",
+        "paymenttermscode"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "creditonhold"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "creditlimit",
+            "Operator": "GreaterThan",
+            "Values": [
+              "50000"
+            ],
+            "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "paymenttermscode"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "creditlimit",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "50000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "creditlimit"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 2,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Entité",
+      "ScopeCode": 2,
+      "WorkflowId": "00000000-0000-0000-0000-000000008201",
+      "OutsideSolution": false,
+      "Detail": "Position exacte dans le pipeline serveur à confirmer (hypothèse : avant les plugins PreOperation)."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008201",
+      "Kind": "BusinessRule",
+      "Name": "Business rule br-01-set-value-and-default",
+      "Description": "Credit hold rule",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [
+        "Contoso Core"
+      ],
+      "SolutionIds": [
+        "00000000-0000-0000-0000-000000002001"
+      ],
+      "ManagedSolutions": [
+        "ContosoCore"
+      ],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "creditonhold",
+        "paymenttermscode"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "creditonhold"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "creditlimit",
+            "Operator": "GreaterThan",
+            "Values": [
+              "50000"
+            ],
+            "Children": []
+          },
+          "UnknownColumns": false
+        },
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "paymenttermscode"
+          ],
+          "Condition": {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "creditlimit",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "50000"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "creditlimit"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 2,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Entité",
+      "ScopeCode": 2,
+      "WorkflowId": "00000000-0000-0000-0000-000000008201",
+      "OutsideSolution": false,
+      "Detail": "Position exacte dans le pipeline serveur à confirmer (hypothèse : avant les plugins PreOperation)."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008202",
+      "Kind": "BusinessRule",
+      "Name": "Business rule br-02-set-entity-property-then-set-attribute-value",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Disabled",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "customertypecode",
+        "accountcategorycode"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "customertypecode",
+            "accountcategorycode"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "industrycode",
+            "Operator": "Equal",
+            "Values": [
+              "7"
+            ],
+            "Children": []
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "industrycode"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 2,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Entité",
+      "ScopeCode": 2,
+      "WorkflowId": "00000000-0000-0000-0000-000000008202",
+      "OutsideSolution": true,
+      "Detail": "Position exacte dans le pipeline serveur à confirmer (hypothèse : avant les plugins PreOperation)."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008202",
+      "Kind": "BusinessRule",
+      "Name": "Business rule br-02-set-entity-property-then-set-attribute-value",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Disabled",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "customertypecode",
+        "accountcategorycode"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "customertypecode",
+            "accountcategorycode"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "industrycode",
+            "Operator": "Equal",
+            "Values": [
+              "7"
+            ],
+            "Children": []
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "industrycode"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 2,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Entité",
+      "ScopeCode": 2,
+      "WorkflowId": "00000000-0000-0000-0000-000000008202",
+      "OutsideSolution": true,
+      "Detail": "Position exacte dans le pipeline serveur à confirmer (hypothèse : avant les plugins PreOperation)."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008203",
+      "Kind": "BusinessRule",
+      "Name": "Business rule br-03-set-entity-property-without-update",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": true,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description",
+        "websiteurl",
+        "fax"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description",
+            "websiteurl",
+            "fax"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "name",
+            "Operator": "NotNull",
+            "Values": [],
+            "Children": []
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "name"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 2,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Entité",
+      "ScopeCode": 2,
+      "WorkflowId": "00000000-0000-0000-0000-000000008203",
+      "OutsideSolution": true,
+      "Detail": "Position exacte dans le pipeline serveur à confirmer (hypothèse : avant les plugins PreOperation)."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008203",
+      "Kind": "BusinessRule",
+      "Name": "Business rule br-03-set-entity-property-without-update",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 20,
+      "RegisteredStage": 20,
+      "Mode": "Sync",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": true,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "description",
+        "websiteurl",
+        "fax"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "account",
+          "Operation": "Update",
+          "Columns": [
+            "description",
+            "websiteurl",
+            "fax"
+          ],
+          "Condition": {
+            "Kind": "Compare",
+            "Column": "name",
+            "Operator": "NotNull",
+            "Values": [],
+            "Children": []
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [
+        "name"
+      ],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 2,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Entité",
+      "ScopeCode": 2,
+      "WorkflowId": "00000000-0000-0000-0000-000000008203",
+      "OutsideSolution": true,
+      "Detail": "Position exacte dans le pipeline serveur à confirmer (hypothèse : avant les plugins PreOperation)."
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008204",
+      "Kind": "BusinessRule",
+      "Name": "Business rule br-04-attribute-name-and-other-table",
+      "Entity": "contact",
+      "Message": "Create",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "jobtitle"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "jobtitle"
+          ],
+          "Condition": {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "Like"
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 2,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Formulaire",
+      "ScopeCode": 1,
+      "WorkflowId": "00000000-0000-0000-0000-000000008204",
+      "OutsideSolution": true,
+      "ClientEvent": "onload/onchange"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000008204",
+      "Kind": "BusinessRule",
+      "Name": "Business rule br-04-attribute-name-and-other-table",
+      "Entity": "contact",
+      "Message": "Update",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [
+        "jobtitle"
+      ],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [
+        {
+          "Entity": "contact",
+          "Operation": "Update",
+          "Columns": [
+            "jobtitle"
+          ],
+          "Condition": {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "Like"
+          },
+          "UnknownColumns": false
+        }
+      ],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Definition",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "WorkflowCategory": 2,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "Scope": "Formulaire",
+      "ScopeCode": 1,
+      "WorkflowId": "00000000-0000-0000-0000-000000008204",
+      "OutsideSolution": true,
+      "ClientEvent": "onload/onchange"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a001",
+      "Kind": "CustomApiMain",
+      "Name": "Recalculate",
+      "Description": "Recalculates the segment",
+      "Entity": "account",
+      "Message": "new_Recalculate",
+      "Stage": 30,
+      "RegisteredStage": 30,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "Contoso.Plugins.Recalculate",
+      "PluginTypeId": "00000000-0000-0000-0000-000000004007",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Binding: Entity\r\nFunction: False\r\nCustom steps: Async Only\r\nPrivilege: prvReadAccount"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a002",
+      "Kind": "CustomApiMain",
+      "Name": "msdyn_GetScore",
+      "Entity": "none",
+      "Message": "msdyn_GetScore",
+      "Stage": 30,
+      "RegisteredStage": 30,
+      "Mode": "Sync",
+      "Rank": 1,
+      "FilteringAttributes": [],
+      "Images": [],
+      "RunAs": "Appelant",
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": true,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "Missing type",
+      "PluginTypeId": "00000000-0000-0000-0000-000000004998",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Binding: Global\r\nFunction: True\r\nCustom steps: None"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a101",
+      "Kind": "DuplicateDetectionRule",
+      "Name": "Accounts with the same name",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 20,
+      "RegisteredStage": 0,
+      "Mode": "Informational",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [
+        "name",
+        "telephone1"
+      ],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Table comparée: account"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a101",
+      "Kind": "DuplicateDetectionRule",
+      "Name": "Accounts with the same name",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 20,
+      "RegisteredStage": 0,
+      "Mode": "Informational",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [
+        "name",
+        "telephone1"
+      ],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Table comparée: account"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a102",
+      "Kind": "DuplicateDetectionRule",
+      "Name": "Contacts with the same e-mail",
+      "Description": "Unpublished",
+      "Entity": "contact",
+      "Message": "Create",
+      "Stage": 20,
+      "RegisteredStage": 0,
+      "Mode": "Informational",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Disabled",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Table comparée: lead"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a102",
+      "Kind": "DuplicateDetectionRule",
+      "Name": "Contacts with the same e-mail",
+      "Description": "Unpublished",
+      "Entity": "contact",
+      "Message": "Update",
+      "Stage": 20,
+      "RegisteredStage": 0,
+      "Mode": "Informational",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Disabled",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Table comparée: lead"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a201",
+      "Kind": "Sla",
+      "Name": "Standard case SLA",
+      "Entity": "incident",
+      "Message": "Create",
+      "Stage": 40,
+      "RegisteredStage": 0,
+      "Mode": "Informational",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Enhanced SLA · Par défaut: True · Applicable à partir de: createdon"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a201",
+      "Kind": "Sla",
+      "Name": "Standard case SLA",
+      "Entity": "incident",
+      "Message": "Update",
+      "Stage": 40,
+      "RegisteredStage": 0,
+      "Mode": "Informational",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Enhanced SLA · Par défaut: True · Applicable à partir de: createdon"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a203",
+      "Kind": "Sla",
+      "Name": "Draft account SLA",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 40,
+      "RegisteredStage": 0,
+      "Mode": "Informational",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Disabled",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": " · Par défaut: False · Applicable à partir de: "
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a203",
+      "Kind": "Sla",
+      "Name": "Draft account SLA",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 40,
+      "RegisteredStage": 0,
+      "Mode": "Informational",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Disabled",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": " · Par défaut: False · Applicable à partir de: "
+    },
+    {
+      "Id": "00000000-0000-0000-0000-00000000a301",
+      "Kind": "RoutingRule",
+      "Name": "Route cases",
+      "Entity": "incident",
+      "Message": "Create",
+      "Stage": 40,
+      "RegisteredStage": 0,
+      "Mode": "Informational",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Appliquée lors de l'acheminement d'une requête (ApplyRoutingRule)."
+    },
+    {
+      "Id": "b5897d43-5eb6-34d6-5c67-926f07307cab",
+      "Kind": "FormScript",
+      "Name": "Contoso.Account.onLoad",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "new_account.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Account (Main) · Bibliothèque: new_account.js",
+      "ClientEvent": "onload"
+    },
+    {
+      "Id": "b5897d43-5eb6-34d6-5c67-926f07307cab",
+      "Kind": "FormScript",
+      "Name": "Contoso.Account.onLoad",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "new_account.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Account (Main) · Bibliothèque: new_account.js",
+      "ClientEvent": "onload"
+    },
+    {
+      "Id": "5a42331f-3b1a-07b4-adc8-23b7e28baed2",
+      "Kind": "FormScript",
+      "Name": "Contoso.Account.revenueChanged",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [
+        "revenue"
+      ],
+      "TypeName": "new_account.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Account (Main) · Bibliothèque: new_account.js",
+      "ClientEvent": "onchange (Revenue)"
+    },
+    {
+      "Id": "5a42331f-3b1a-07b4-adc8-23b7e28baed2",
+      "Kind": "FormScript",
+      "Name": "Contoso.Account.revenueChanged",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [
+        "revenue"
+      ],
+      "TypeName": "new_account.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Account (Main) · Bibliothèque: new_account.js",
+      "ClientEvent": "onchange (Revenue)"
+    },
+    {
+      "Id": "326faaf9-151f-d438-1ee9-d434e3af6d57",
+      "Kind": "FormScript",
+      "Name": "Contoso.Account.legacy",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Disabled",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [
+        "revenue"
+      ],
+      "TypeName": "new_legacy.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Account (Main) · Bibliothèque: new_legacy.js",
+      "ClientEvent": "onchange (Revenue)"
+    },
+    {
+      "Id": "326faaf9-151f-d438-1ee9-d434e3af6d57",
+      "Kind": "FormScript",
+      "Name": "Contoso.Account.legacy",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Disabled",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [
+        "revenue"
+      ],
+      "TypeName": "new_legacy.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Account (Main) · Bibliothèque: new_legacy.js",
+      "ClientEvent": "onchange (Revenue)"
+    },
+    {
+      "Id": "e5c3b4af-1769-92d7-78c6-b9f6bcf9c1d0",
+      "Kind": "FormScript",
+      "Name": "Contoso.Account.onSave",
+      "Entity": "account",
+      "Message": "Create",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "new_account.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Account (Main) · Bibliothèque: new_account.js",
+      "ClientEvent": "onsave"
+    },
+    {
+      "Id": "e5c3b4af-1769-92d7-78c6-b9f6bcf9c1d0",
+      "Kind": "FormScript",
+      "Name": "Contoso.Account.onSave",
+      "Entity": "account",
+      "Message": "Update",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Active",
+      "IsManaged": true,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "new_account.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Account (Main) · Bibliothèque: new_account.js",
+      "ClientEvent": "onsave"
+    },
+    {
+      "Id": "fd6f1aff-58c7-569a-eb7c-ffe90429198b",
+      "Kind": "FormScript",
+      "Name": "onLoad",
+      "Entity": "contact",
+      "Message": "Create",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Disabled",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "new_contact.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Contact quick create (Quick Create) · Bibliothèque: new_contact.js",
+      "ClientEvent": "onload"
+    },
+    {
+      "Id": "fd6f1aff-58c7-569a-eb7c-ffe90429198b",
+      "Kind": "FormScript",
+      "Name": "onLoad",
+      "Entity": "contact",
+      "Message": "Update",
+      "Stage": 0,
+      "RegisteredStage": 0,
+      "Mode": "Client",
+      "Rank": 0,
+      "FilteringAttributes": [],
+      "Images": [],
+      "State": "Disabled",
+      "IsManaged": false,
+      "IsHidden": false,
+      "IsMicrosoft": false,
+      "Solutions": [],
+      "SolutionIds": [],
+      "ManagedSolutions": [],
+      "HasUnmanagedLayer": false,
+      "Writes": [],
+      "WritesOtherTables": {},
+      "CreatesRecords": [],
+      "DeletesRecords": [],
+      "WriteGroups": [],
+      "TriggerConditions": [],
+      "CustomActivities": [],
+      "HasDepthGuard": false,
+      "ComparesPreImage": false,
+      "WritesSource": "Unknown",
+      "Reads": [],
+      "TypeName": "new_contact.js",
+      "AsyncAutoDelete": false,
+      "ImplicitTriggerColumns": [],
+      "TriggerAttributes": [],
+      "OutsideSolution": true,
+      "Detail": "Formulaire: Contact quick create (Quick Create) · Bibliothèque: new_contact.js",
+      "ClientEvent": "onload"
+    }
+  ],
+  "Entities": [
+    {
+      "LogicalName": "account",
+      "DisplayName": "Account",
+      "ObjectTypeCode": 1,
+      "IsCustom": false,
+      "EntitySetName": "accounts"
+    },
+    {
+      "LogicalName": "contact",
+      "DisplayName": "Contact",
+      "ObjectTypeCode": 2,
+      "IsCustom": false,
+      "EntitySetName": "contacts"
+    },
+    {
+      "LogicalName": "incident",
+      "DisplayName": "Case",
+      "ObjectTypeCode": 112,
+      "IsCustom": false,
+      "EntitySetName": "incidents"
+    },
+    {
+      "LogicalName": "new_project",
+      "DisplayName": "Project",
+      "ObjectTypeCode": 10001,
+      "IsCustom": true,
+      "EntitySetName": "new_projects"
+    },
+    {
+      "LogicalName": "opportunity",
+      "DisplayName": "Opportunity",
+      "ObjectTypeCode": 3,
+      "IsCustom": false
+    },
+    {
+      "LogicalName": "task",
+      "ObjectTypeCode": 4212,
+      "IsCustom": false,
+      "EntitySetName": "tasks"
+    }
+  ],
+  "Solutions": [
+    {
+      "Id": "00000000-0000-0000-0000-000000002001",
+      "UniqueName": "ContosoCore",
+      "FriendlyName": "Contoso Core",
+      "IsManaged": true,
+      "Version": "1.4.0.0"
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000002003",
+      "UniqueName": "ContosoExtensions",
+      "FriendlyName": "Contoso Extensions",
+      "IsManaged": false,
+      "Version": "0.9.0.0"
+    }
+  ],
+  "Warnings": [],
+  "Columns": {
+    "account": [
+      {
+        "LogicalName": "creditlimit",
+        "DisplayName": "Credit Limit",
+        "AttributeType": "MoneyType",
+        "SourceType": 0,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      },
+      {
+        "LogicalName": "creditonhold",
+        "DisplayName": "Credit Hold",
+        "AttributeType": "BooleanType",
+        "SourceType": 0,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      },
+      {
+        "LogicalName": "description",
+        "DisplayName": "Description",
+        "AttributeType": "MemoType",
+        "SourceType": 0,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      },
+      {
+        "LogicalName": "industrycode",
+        "DisplayName": "Industry",
+        "AttributeType": "PicklistType",
+        "SourceType": 0,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      },
+      {
+        "LogicalName": "name",
+        "DisplayName": "Account Name",
+        "AttributeType": "StringType",
+        "SourceType": 0,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      },
+      {
+        "LogicalName": "new_calculatedempty",
+        "DisplayName": "Calculated without definition",
+        "AttributeType": "StringType",
+        "SourceType": 1,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": true
+      },
+      {
+        "LogicalName": "new_formula",
+        "DisplayName": "Formula column",
+        "AttributeType": "StringType",
+        "SourceType": 3,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": true,
+        "FormulaDefinition": "<Activity x:Class=\"XrmWorkflowFormula01\" xmlns=\"http://schemas.microsoft.com/netfx/2009/xaml/activities\" xmlns:mxswa=\"clr-namespace:Microsoft.Xrm.Sdk.Workflow.Activities;assembly=Microsoft.Xrm.Sdk.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\">\n  <!-- Calculated column definition (FormulaDefinition): reads revenue and numberofemployees, and the name of the parent account. -->\n  <mxswa:Workflow>\n    <mxswa:GetEntityProperty Attribute=\"revenue\" Entity=\"[InputEntities(&quot;primaryEntity&quot;)]\" EntityName=\"account\" Value=\"[f1]\" />\n    <mxswa:GetEntityProperty Attribute=\"numberofemployees\" Entity=\"[InputEntities(&quot;primaryEntity&quot;)]\" EntityName=\"account\" Value=\"[f2]\" />\n    <mxswa:GetEntityProperty Attribute=\"name\" Entity=\"[InputEntities(&quot;related_parentaccountid#account&quot;)]\" EntityName=\"account\" Value=\"[f3]\" />\n    <mxswa:SetEntityProperty Attribute=\"new_revenueperemployee\" Entity=\"[InputEntities(&quot;primaryEntity&quot;)]\" EntityName=\"account\" Value=\"[f1]\" />\n  </mxswa:Workflow>\n</Activity>"
+      },
+      {
+        "LogicalName": "new_revenueperemployee",
+        "DisplayName": "Revenue per employee",
+        "AttributeType": "MoneyType",
+        "SourceType": 1,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": true,
+        "FormulaDefinition": "<Activity x:Class=\"XrmWorkflowFormula01\" xmlns=\"http://schemas.microsoft.com/netfx/2009/xaml/activities\" xmlns:mxswa=\"clr-namespace:Microsoft.Xrm.Sdk.Workflow.Activities;assembly=Microsoft.Xrm.Sdk.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\">\n  <!-- Calculated column definition (FormulaDefinition): reads revenue and numberofemployees, and the name of the parent account. -->\n  <mxswa:Workflow>\n    <mxswa:GetEntityProperty Attribute=\"revenue\" Entity=\"[InputEntities(&quot;primaryEntity&quot;)]\" EntityName=\"account\" Value=\"[f1]\" />\n    <mxswa:GetEntityProperty Attribute=\"numberofemployees\" Entity=\"[InputEntities(&quot;primaryEntity&quot;)]\" EntityName=\"account\" Value=\"[f2]\" />\n    <mxswa:GetEntityProperty Attribute=\"name\" Entity=\"[InputEntities(&quot;related_parentaccountid#account&quot;)]\" EntityName=\"account\" Value=\"[f3]\" />\n    <mxswa:SetEntityProperty Attribute=\"new_revenueperemployee\" Entity=\"[InputEntities(&quot;primaryEntity&quot;)]\" EntityName=\"account\" Value=\"[f1]\" />\n  </mxswa:Workflow>\n</Activity>"
+      },
+      {
+        "LogicalName": "new_totalrevenue",
+        "DisplayName": "Total revenue",
+        "AttributeType": "MoneyType",
+        "SourceType": 2,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": true,
+        "FormulaDefinition": "<Activity x:Class=\"XrmWorkflowFormula01\" xmlns=\"http://schemas.microsoft.com/netfx/2009/xaml/activities\" xmlns:mxswa=\"clr-namespace:Microsoft.Xrm.Sdk.Workflow.Activities;assembly=Microsoft.Xrm.Sdk.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\">\n  <!-- Calculated column definition (FormulaDefinition): reads revenue and numberofemployees, and the name of the parent account. -->\n  <mxswa:Workflow>\n    <mxswa:GetEntityProperty Attribute=\"revenue\" Entity=\"[InputEntities(&quot;primaryEntity&quot;)]\" EntityName=\"account\" Value=\"[f1]\" />\n    <mxswa:GetEntityProperty Attribute=\"numberofemployees\" Entity=\"[InputEntities(&quot;primaryEntity&quot;)]\" EntityName=\"account\" Value=\"[f2]\" />\n    <mxswa:GetEntityProperty Attribute=\"name\" Entity=\"[InputEntities(&quot;related_parentaccountid#account&quot;)]\" EntityName=\"account\" Value=\"[f3]\" />\n    <mxswa:SetEntityProperty Attribute=\"new_revenueperemployee\" Entity=\"[InputEntities(&quot;primaryEntity&quot;)]\" EntityName=\"account\" Value=\"[f1]\" />\n  </mxswa:Workflow>\n</Activity>"
+      },
+      {
+        "LogicalName": "ownerid",
+        "DisplayName": "Owner",
+        "AttributeType": "OwnerType",
+        "SourceType": 0,
+        "IsValidForUpdate": false,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      },
+      {
+        "LogicalName": "revenue",
+        "DisplayName": "Annual Revenue",
+        "AttributeType": "MoneyType",
+        "SourceType": 0,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      },
+      {
+        "LogicalName": "telephone1",
+        "DisplayName": "Main Phone",
+        "AttributeType": "StringType",
+        "SourceType": 0,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      }
+    ],
+    "contact": [
+      {
+        "LogicalName": "description",
+        "DisplayName": "Description",
+        "AttributeType": "StringType",
+        "SourceType": 0,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      },
+      {
+        "LogicalName": "emailaddress1",
+        "DisplayName": "Email",
+        "AttributeType": "StringType",
+        "SourceType": 0,
+        "IsValidForUpdate": true,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      },
+      {
+        "LogicalName": "fullname",
+        "DisplayName": "Full Name",
+        "AttributeType": "StringType",
+        "SourceType": 0,
+        "IsValidForUpdate": false,
+        "IsValidForCreate": true,
+        "IsCustom": false
+      }
+    ],
+    "missingtable": []
+  },
+  "Relationships": {
+    "account": [
+      {
+        "SchemaName": "contact_customer_accounts",
+        "ReferencedEntity": "account",
+        "ReferencingEntity": "contact",
+        "ReferencingAttribute": "parentcustomerid",
+        "Assign": "Cascade",
+        "Delete": "RemoveLink",
+        "CascadesAssign": true,
+        "CascadesDelete": false,
+        "RemovesLinkOnDelete": true,
+        "RestrictsDelete": false
+      },
+      {
+        "SchemaName": "Account_Tasks",
+        "ReferencedEntity": "account",
+        "ReferencingEntity": "task",
+        "ReferencingAttribute": "regardingobjectid",
+        "Assign": "Cascade",
+        "Delete": "Cascade",
+        "CascadesAssign": true,
+        "CascadesDelete": true,
+        "RemovesLinkOnDelete": false,
+        "RestrictsDelete": false
+      },
+      {
+        "SchemaName": "account_restrict",
+        "ReferencedEntity": "account",
+        "ReferencingEntity": "new_invoice",
+        "ReferencingAttribute": "new_accountid",
+        "Assign": "NoCascade",
+        "Delete": "Restrict",
+        "CascadesAssign": false,
+        "CascadesDelete": false,
+        "RemovesLinkOnDelete": false,
+        "RestrictsDelete": true
+      }
+    ],
+    "contact": [],
+    "missingtable": []
+  }
+}

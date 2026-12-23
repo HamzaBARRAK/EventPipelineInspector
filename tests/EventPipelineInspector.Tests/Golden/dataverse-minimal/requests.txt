@@ -1,0 +1,28 @@
+Execute RetrieveAllEntities
+Execute RetrieveCurrentOrganization
+Execute RetrieveEntity account
+Execute RetrieveEntity contact
+Execute RetrieveEntity missingtable
+Execute RetrieveVersion
+Execute WhoAmI
+RetrieveMultiple callbackregistration
+RetrieveMultiple customapi
+RetrieveMultiple duplicaterule
+RetrieveMultiple duplicaterulecondition
+RetrieveMultiple pluginassembly
+RetrieveMultiple pluginpackage
+RetrieveMultiple plugintype
+RetrieveMultiple plugintypestatistic
+RetrieveMultiple processtrigger
+RetrieveMultiple role
+RetrieveMultiple routingrule
+RetrieveMultiple sdkmessageprocessingstep
+RetrieveMultiple sdkmessageprocessingstepimage
+RetrieveMultiple serviceendpoint
+RetrieveMultiple sla
+RetrieveMultiple solution
+RetrieveMultiple solutioncomponent
+RetrieveMultiple systemform
+RetrieveMultiple systemuser
+RetrieveMultiple team
+RetrieveMultiple workflow
