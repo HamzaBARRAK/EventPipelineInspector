@@ -38,6 +38,9 @@ Changes of the packages for other tools, with no change in what the tool shows:
 - `EventGraphBuilder.ApplyOrigins` and `EventNode.Origin` (`NodeOrigin`: customer, Microsoft, third party): the caller marks
   who ships each element, and the filters, rules and exports follow it. `Origin` is not serialized.
 - `PipelineDocument.FromSubgraph`: document `EventPipelineInspector/1` of some nodes of a graph, with their alerts.
+- `Alert.Facts` and `AlertFacts`: facts of an alert independent of the language, with stable keys. A01 gives `guarded`,
+  `conditional`, and for a simulation `wave` and `depthLimitReached`. Not serialized.
+- The public API is frozen (`PublicAPI.Shipped.txt`, checked at build time by PublicApiAnalyzers): later versions only add to it.
 - `AllColumnsSweep.Run`: simulation of every table and message with "the caller sends every column", limited in waves and
   in duration (`SweepOptions`), with the A01 alerts of each one. About 1.5 s for 71,000 steps on 2,000 tables.
 

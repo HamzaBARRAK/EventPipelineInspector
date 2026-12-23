@@ -96,6 +96,77 @@ namespace EventPipelineInspector.Tests
             public override IEnumerable<Alert> Evaluate(EventGraph graph, RuleSettings settings) => Enumerable.Empty<Alert>();
         }
 
+        // ---------- Facts of the alerts ----------
+
+        private static EventNode Looping(string name, bool guarded, ConditionNode condition)
+        {
+            var node = new EventNode
+            {
+                Id = Guid.NewGuid(), Kind = EventKind.PluginStep, Name = name, Entity = "account", Message = "Update", Stage = 40, RegisteredStage = 40,
+                Mode = ExecutionMode.Sync, State = NodeState.Active, FilteringAttributes = { "new_x" }, Writes = { "new_x" }, HasDepthGuard = guarded,
+                WritesSource = WritesSource.Annotation
+            };
+            if (condition != null) node.WriteGroups.Add(new WriteGroup { Entity = "account", Columns = { "new_x" }, Condition = condition });
+            return node;
+        }
+
+        [Fact]
+        public void A01_of_a_graph_gives_its_facts_whatever_the_language()
+        {
+            var graph = new EventGraph
+            {
+                Entity = "account", Message = "Update",
+                Nodes = { Looping("plain", false, null), Looping("guarded", true, null), Looping("conditional", false, ConditionNode.Compare("revenue", "GreaterThan", "10")) }
+            };
+            Dictionary<string, string> Facts(string name) => new RuleEngine().Evaluate(graph, null)
+                .Single(a => a.Code == "A01" && a.NodeKeys.Count == 1 && a.NodeKeys[0] == graph.Nodes.Single(n => n.Name == name).Key).Facts;
+
+            Assert.Equal("false", Facts("plain")[AlertFacts.Guarded]);
+            Assert.Equal("false", Facts("plain")[AlertFacts.Conditional]);
+            Assert.Equal("true", Facts("guarded")[AlertFacts.Guarded]);
+            Assert.Equal("false", Facts("guarded")[AlertFacts.Conditional]);
+            Assert.Equal("false", Facts("conditional")[AlertFacts.Guarded]);
+            Assert.Equal("true", Facts("conditional")[AlertFacts.Conditional]);
+            Assert.False(Facts("plain").ContainsKey(AlertFacts.Wave));
+
+            var english = new RuleEngine().Evaluate(graph, null).Select(a => a.IgnoreKey + JsonConvert.SerializeObject(a.Facts)).ToList();
+            try
+            {
+                Core.Localization.L.Language = "fr";
+                Assert.Equal(english, new RuleEngine().Evaluate(graph, null).Select(a => a.IgnoreKey + JsonConvert.SerializeObject(a.Facts)));
+            }
+            finally { Core.Localization.L.Language = "en"; }
+
+            // The other rules give no fact for now.
+            Assert.All(new RuleEngine().Evaluate(graph, null).Where(a => a.Code != "A01"), a => Assert.Empty(a.Facts));
+        }
+
+        [Fact]
+        public void A01_of_a_simulation_gives_its_facts()
+        {
+            var snapshot = SweepEnvironment(tables: 2, stepsPerTable: 5, loopEvery: 1);
+            var looping = AllColumnsSweep.Run(snapshot, null, null, new SweepOptions { Messages = { "Update" }, KeepResults = true }).Entries.First();
+            var alert = Assert.Single(looping.Alerts, a => a.Code == "A01");
+            Assert.Equal("false", alert.Facts[AlertFacts.Guarded]);
+            Assert.Equal("false", alert.Facts[AlertFacts.Conditional]);
+            Assert.Equal("false", alert.Facts[AlertFacts.DepthLimitReached]);
+            Assert.Equal(looping.Result.LoopDetectedAtWave.ToString(), alert.Facts[AlertFacts.Wave]);
+            Assert.Equal(alert.Wave.ToString(), alert.Facts[AlertFacts.Wave]);
+
+            var limited = AllColumnsSweep.Run(snapshot, null, null, new SweepOptions { Messages = { "Update" }, MaxWaves = 1 }).Entries.First();
+            Assert.Equal("true", Assert.Single(limited.Alerts, a => a.Code == "A01").Facts[AlertFacts.DepthLimitReached]);
+        }
+
+        [Fact]
+        public void The_facts_are_not_part_of_the_document_format()
+        {
+            var alert = new Alert { Code = "A01", Facts = { [AlertFacts.Guarded] = "true" } };
+            var json = JsonConvert.SerializeObject(alert, JsonExporter.Settings);
+            Assert.DoesNotContain("Facts", json);
+            Assert.DoesNotContain("guarded", json);
+            Assert.Empty(JsonConvert.DeserializeObject<Alert>(json, JsonExporter.Settings).Facts);
+        }
+
         // ---------- Origin ----------
 
         [Fact]

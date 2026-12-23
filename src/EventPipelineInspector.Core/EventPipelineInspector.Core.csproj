@@ -33,6 +33,16 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
     <PackageReference Include="HamzaBarrak.Xrm.Workflow.Core" Version="1.2026.12.24" />
   </ItemGroup>
+  <!-- Frozen public API: PublicAPI.Shipped.txt lists it, and the build fails on any undeclared addition (RS0016) or any
+       removal (RS0017). Additions go to PublicAPI.Unshipped.txt, then to Shipped when the package is published. -->
+  <PropertyGroup>
+    <WarningsAsErrors>$(WarningsAsErrors);RS0016;RS0017</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="3.3.4" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="EventPipelineInspector.Tests" />
     <InternalsVisibleTo Include="EventPipelineInspector.Compare" />

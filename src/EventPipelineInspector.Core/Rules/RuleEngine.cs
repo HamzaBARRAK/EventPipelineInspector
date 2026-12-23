@@ -92,8 +92,17 @@ namespace EventPipelineInspector.Core.Rules
                     : string.Format(Localization.L.T("A01.ReasonSimulation"), string.Join(", ", names));
                 if (guarded) reason += " " + Localization.L.T("A01.Guarded");
                 else if (simulation.LoopIsConditional) reason += " " + Localization.L.T("A01.Conditional");
+                var facts = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    [AlertFacts.Guarded] = AlertFacts.Of(guarded),
+                    [AlertFacts.Conditional] = AlertFacts.Of(simulation.LoopIsConditional),
+                    [AlertFacts.DepthLimitReached] = AlertFacts.Of(simulation.DepthLimitReached)
+                };
+                if (simulation.LoopDetectedAtWave.HasValue)
+                    facts[AlertFacts.Wave] = simulation.LoopDetectedAtWave.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 alerts.Add(new Alert
                 {
+                    Facts = facts,
                     Code = "A01",
                     Severity = guarded ? Severity.Medium : simulation.LoopIsConditional ? Severity.High : Severity.Critical,
                     Title = Localization.L.T("A01.Title"),

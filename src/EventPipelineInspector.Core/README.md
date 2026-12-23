@@ -98,12 +98,24 @@ tables (performance test of the repository). `SweepResult.Skipped` counts the ta
   that contains the core, which is the host's version when the core is merged into it.
 - **No global state.** Rules and simulation change no static field and leave their inputs unchanged. The display language
   (`L.Language`, English by default, `"fr"` for French) is the only global setting, and the analysis never changes it.
+  `L.Language` is global to the process: a multi-user host must rely on the codes and the facts, not on the texts
+  (`Title`, `Reason`, `Recommendation`, `SimulationResult.Notes`).
 - **Facts for programs.** Each alert gives its code, severity, nodes (`NodeKeys`, `NodeIds`), columns (`Columns`), simulation
   wave (`Wave`) and a stable key (`IgnoreKey`: code and first node id). The key does not depend on the texts, the conditions
   or the language. `SimulationResult` also exposes `LoopNodeKeys`, `GuardedLoopNodeKeys`, `DepthLimitReached` and
   `LoopDetectedAtWave`.
+- **Structured facts.** `Alert.Facts` holds facts independent of the language, with the stable keys of `AlertFacts`
+  (keys are only added, never renamed); values are `"true"` / `"false"` or invariant numbers. The rules that give no fact
+  leave it empty.
+
+  | Key | Rule | Value |
+  |---|---|---|
+  | `guarded` | A01 | every element of the loop tests `context.Depth` or compares with the PreImage |
+  | `conditional` | A01 | the loop only happens through writes made under a condition |
+  | `wave` | A01 of a simulation | wave where the loop was found |
+  | `depthLimitReached` | A01 of a simulation | the chain reached the maximum number of waves |
 - **Stable format.** The document format `EventPipelineInspector/1` does not change. The facts added for programs (`Columns`,
-  `Wave`, `LoopDetectedAtWave`, `LoopColumns`, `EventNode.Origin`) are not serialized.
+  `Wave`, `Facts`, `LoopDetectedAtWave`, `LoopColumns`, `EventNode.Origin`) are not serialized.
 
 The assembly scanner that guesses what a plugin writes is a separate package: `HamzaBarrak.EventPipelineInspector.AssemblyScanner`.
 
