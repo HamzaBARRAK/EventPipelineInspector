@@ -3,7 +3,7 @@
 Versions are dated (`1.YYYY.M.D`). The XrmToolBox tool (`HamzaBarrak.XrmToolBox.EventPipelineInspector`) and the core package
 (`HamzaBarrak.EventPipelineInspector.Core`) share the same version.
 
-## Unreleased
+## 1.2026.12.23
 
 ### Workflow reading corrections
 
