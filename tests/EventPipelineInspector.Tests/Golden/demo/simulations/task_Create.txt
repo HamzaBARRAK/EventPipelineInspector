@@ -1,0 +1,6 @@
+Pipeline task / Create – contoso-demo
+
+[PostOperation (40) – in the transaction]
+    1  Plugin – Contoso.Plugins.Task.AssignToQueue: Create of task  (Filtering: –)
+
+Simulation (): 1 elements triggered including 1 synchronous · estimated synchronous time 0 ms (1 without statistics)

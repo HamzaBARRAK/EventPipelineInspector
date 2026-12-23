@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline contact / Update</title><style>
+:root{--bg:#f7f7f5;--fg:#1f2328;--muted:#656d76;--card:#fff;--line:#d8dee4;--crit:#c62828;--high:#e8590c;--med:#d4a106;--info:#5b6b7c;--tx:#eef4ff}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#9aa4ae;--card:#1f2228;--line:#30363d;--tx:#1b2433}}
+body{margin:0;padding:24px;font:14px/1.5 'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}.muted{color:var(--muted)}
+.lane{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:10px;background:var(--card)}
+.lane.tx{background:var(--tx)}.lane h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cards{display:flex;flex-wrap:wrap;gap:8px}.card{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:6px 10px;min-width:200px;max-width:340px;background:var(--card)}
+.card.Critical{border-left-color:var(--crit)}.card.High{border-left-color:var(--high)}.card.Medium{border-left-color:var(--med)}.card.Info{border-left-color:var(--info)}
+.card.off{opacity:.5}.card b{display:block}.badge{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 6px;margin:2px 2px 0 0;color:var(--muted)}
+.commit{border-top:2px dashed var(--muted);margin:14px 0;text-align:center;color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.sev{font-weight:600}.sev.Critical{color:var(--crit)}.sev.High{color:var(--high)}.sev.Medium{color:var(--med)}.sev.Info{color:var(--info)}
+@media (max-width:600px){body{padding:16px}.card{min-width:0;max-width:100%;flex:1 1 100%}}
+</style></head><body>
+<h1>Pipeline – contact / Update</h1><div class="muted">Environment: contoso-prod &#183; Generated on <date> by Event Pipeline Inspector 0.0.0.0</div>
+<div class="lane tx"><h3>PostOperation (40) – in the transaction</h3><div class="cards">
+<div class="card "><b>Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact</b><span class="muted">Plugin · Rank 1</span><br><span class="badge">all columns (via Assign: ownerid)</span></div>
+<div class="card "><b>Contoso.Plugins.Contact.PropagateToAccount: Update of contact</b><span class="muted">Plugin · Rank 1</span><br><span class="badge">description</span></div>
+</div></div>
+<h2>Alerts</h2>
+<p>No alert.</p>
+<h2>Simulation</h2><p>Modified columns: name<br>20 elements triggered including 14 synchronous &#183; estimated synchronous time 8545 ms (5 without statistics)</p>
+<h3>Wave 1 – contact / Update (name)</h3><table>
+<tr><td>Triggered</td><td>Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact</td><td>Filtering does not apply to this message</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Contact.PropagateToAccount: Update of contact</td><td>Filtered column present in the Target (the caller sends every column)</td></tr>
+</table>
+<h3>Wave 2 – account / Update (revenue)</h3><table>
+<tr><td>Triggered</td><td>Recalculate segment</td><td>Modified columns: revenue &#183; may add customertypecode to the Target (condition)</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Account.CalculateCreditLimit: Update of account</td><td>Modified columns: revenue &#183; adds creditlimit to the Target</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Account.SyncToErp: Update of account</td><td>No filtering: every column</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Account.RollupToParent: Update of account</td><td>Modified columns: revenue</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Account.AuditTrail: Update of account</td><td>Modified columns: creditlimit, revenue</td></tr>
+<tr><td>Conditional</td><td>Key account alert</td><td>Depends on the filter revenue gt 1000000</td></tr>
+<tr><td>Conditional</td><td>Margin (new_margin)</td><td>Calculated on read: never stored, no pipeline event.</td></tr>
+<tr><td>Not triggered</td><td>Credit limit required</td><td>Conditions on other columns</td></tr>
+<tr><td>Not triggered</td><td>Contoso.Plugins.Account.ValidateVat: Update of account</td><td>No filtered column modified</td></tr>
+<tr><td>Not triggered</td><td>Contoso.Plugins.Account.ShareWithTeam: Assign of account</td><td>Assign step: runs only when ownerid is in the Target</td></tr>
+<tr><td>Not triggered</td><td>ERP webhook: Update of account</td><td>No filtered column modified</td></tr>
+<tr><td>Not triggered</td><td>Notify the account manager</td><td>Not in the trigger list</td></tr>
+<tr><td>Not triggered</td><td>Dataverse subscription 7f3c… (created by Julie Martin)</td><td>Message or columns not concerned</td></tr>
+</table>
+<h3>Wave 3 – account / Update (revenue; if description; ? Contoso.Plugins.Account.SyncToErp: Update of account)</h3><table>
+<tr><td>Triggered</td><td>Recalculate segment</td><td>Modified columns: revenue &#183; may add customertypecode to the Target (condition)</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Account.CalculateCreditLimit: Update of account</td><td>Modified columns: revenue &#183; adds creditlimit to the Target</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Account.SyncToErp: Update of account</td><td>No filtering: every column</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Account.RollupToParent: Update of account</td><td>Modified columns: revenue</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Account.AuditTrail: Update of account</td><td>Modified columns: creditlimit, revenue</td></tr>
+<tr><td>Conditional</td><td>Credit limit required</td><td>May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account &#183; may add creditonhold to the Target (condition)</td></tr>
+<tr><td>Conditional</td><td>Contoso.Plugins.Account.ValidateVat: Update of account</td><td>May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditional</td><td>ERP webhook: Update of account</td><td>May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditional</td><td>Notify the account manager</td><td>May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditional</td><td>Dataverse subscription 7f3c… (created by Julie Martin)</td><td>May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditional</td><td>Key account alert</td><td>Depends on the filter revenue gt 1000000</td></tr>
+<tr><td>Conditional</td><td>Margin (new_margin)</td><td>Calculated on read: never stored, no pipeline event.</td></tr>
+<tr><td>Not triggered</td><td>Contoso.Plugins.Account.ShareWithTeam: Assign of account</td><td>Assign step: runs only when ownerid is in the Target</td></tr>
+</table>
+<h3>Wave 3 – task / Create</h3><table>
+<tr><td>Triggered</td><td>Contoso.Plugins.Task.AssignToQueue: Create of task</td><td>Filtering does not apply to this message</td></tr>
+</table>
+<p class="muted">Loop: account / Update is triggered again with the same columns (revenue, description).</p>
+<p class="muted">Loop: task / Create is triggered again with the same columns ().</p>
+<p class="muted">Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Account.SyncToErp: Update of account</p>
+<p class="muted">External systems called by webhook / service endpoint may write back to Dataverse (new operation, outside this chain); declare their writes in the annotations file: ERP webhook: Update of account</p>
+</body></html>

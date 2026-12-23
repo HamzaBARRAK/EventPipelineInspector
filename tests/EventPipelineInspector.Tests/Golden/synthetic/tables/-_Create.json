@@ -1,0 +1,112 @@
+{
+  "Format": "EventPipelineInspector/1",
+  "Graphs": [
+    {
+      "EnvironmentName": "Synthetic",
+      "OrganizationId": "f604634b-6295-68e1-ff41-99ea1fb201b0",
+      "Entity": "*",
+      "Message": "Create",
+      "GeneratedOn": "<date>",
+      "ToolVersion": "0.0.0.0",
+      "Nodes": [
+        {
+          "Id": "5e7a3bf2-4800-59b7-1b9e-5ed8236746b0",
+          "Kind": "PluginStep",
+          "Name": "Microsoft.Dynamics.Generic0",
+          "Entity": "*",
+          "Message": "Create",
+          "Stage": 40,
+          "RegisteredStage": 0,
+          "Mode": "Sync",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": true,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Microsoft.Dynamics.Generic",
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "49263b03-29ff-3067-7994-44451cef5eef",
+          "Kind": "PluginStep",
+          "Name": "Microsoft.Dynamics.Generic5",
+          "Entity": "*",
+          "Message": "Create",
+          "Stage": 40,
+          "RegisteredStage": 0,
+          "Mode": "Sync",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": true,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Microsoft.Dynamics.Generic",
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        }
+      ],
+      "Columns": [],
+      "Warnings": []
+    }
+  ],
+  "Alerts": [
+    {
+      "Code": "A03",
+      "Severity": "Medium",
+      "Title": "Duplicate rank",
+      "Reason": "Same rank in PostOperation (rank 0): Microsoft.Dynamics.Generic0, Microsoft.Dynamics.Generic5.",
+      "Recommendation": "Set distinct ranks for a deterministic order.",
+      "NodeKeys": [
+        "PluginStep:5e7a3bf2480059b71b9e5ed8236746b0:Create",
+        "PluginStep:49263b0329ff3067799444451cef5eef:Create"
+      ],
+      "NodeIds": [
+        "5e7a3bf2-4800-59b7-1b9e-5ed8236746b0",
+        "49263b03-29ff-3067-7994-44451cef5eef"
+      ],
+      "Entity": "*",
+      "Message": "Create",
+      "IgnoreKey": "A03:5e7a3bf2480059b71b9e5ed8236746b0",
+      "IsIgnored": false
+    }
+  ]
+}

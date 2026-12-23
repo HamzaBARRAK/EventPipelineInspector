@@ -1,0 +1,8 @@
+Pipeline * / Create – Synthetic
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic0  (Filtering: –)
+    0  Plugin – Microsoft.Dynamics.Generic5  (Filtering: –)
+
+Alerts:
+  A03 (Medium) Same rank in PostOperation (rank 0): Microsoft.Dynamics.Generic0, Microsoft.Dynamics.Generic5.

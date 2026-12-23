@@ -1,0 +1,51 @@
+{
+  "Reads": [],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "description"
+      ],
+      "Condition": {
+        "Kind": "Unknown",
+        "Values": [],
+        "Children": [],
+        "Text": "Equal"
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "task",
+      "Operation": "Create",
+      "Columns": [
+        "subject",
+        "regardingobjectid"
+      ],
+      "Condition": {
+        "Kind": "Unknown",
+        "Values": [],
+        "Children": [],
+        "Text": "Equal"
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "description"
+    ]
+  },
+  "Creates": {
+    "task": [
+      "subject",
+      "regardingobjectid"
+    ]
+  },
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

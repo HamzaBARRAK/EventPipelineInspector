@@ -1,0 +1,11 @@
+Pipeline account / Assign – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    1  Plugin – Contoso.Plugins.Step0_5  (Filtering: ownerid, description, revenue (via Update: ownerid))
+
+[PreOperation (20) – in the transaction]
+    2  Plugin – Microsoft.Dynamics.Step0_6  (Filtering: revenue, telephone1)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: – (via Update: ownerid))
+    0  Plugin – Microsoft.Dynamics.Generic3  (Filtering: –)

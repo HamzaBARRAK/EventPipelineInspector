@@ -1,0 +1,6 @@
+Pipeline new_table2 / Assign – Synthetic
+
+[PreOperation (20) – in the transaction]
+    0  Plugin – Contoso.Plugins.Step2_1  (Filtering: ownerid, description)
+
+Simulation (): 1 elements triggered including 1 synchronous · estimated synchronous time 0 ms (1 without statistics)

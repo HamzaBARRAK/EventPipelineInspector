@@ -1,0 +1,9 @@
+<Activity x:Class="XrmWorkflowFormula01" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mxswa="clr-namespace:Microsoft.Xrm.Sdk.Workflow.Activities;assembly=Microsoft.Xrm.Sdk.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Calculated column definition (FormulaDefinition): reads revenue and numberofemployees, and the name of the parent account. -->
+  <mxswa:Workflow>
+    <mxswa:GetEntityProperty Attribute="revenue" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="account" Value="[f1]" />
+    <mxswa:GetEntityProperty Attribute="numberofemployees" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="account" Value="[f2]" />
+    <mxswa:GetEntityProperty Attribute="name" Entity="[InputEntities(&quot;related_parentaccountid#account&quot;)]" EntityName="account" Value="[f3]" />
+    <mxswa:SetEntityProperty Attribute="new_revenueperemployee" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="account" Value="[f1]" />
+  </mxswa:Workflow>
+</Activity>

@@ -1,0 +1,55 @@
+{
+  "Format": "EventPipelineInspector/1",
+  "Graphs": [
+    {
+      "EnvironmentName": "Synthetic",
+      "OrganizationId": "f604634b-6295-68e1-ff41-99ea1fb201b0",
+      "Entity": "*",
+      "Message": "Delete",
+      "GeneratedOn": "<date>",
+      "ToolVersion": "0.0.0.0",
+      "Nodes": [
+        {
+          "Id": "ddb100f7-24fa-186f-bfd8-141d90447c52",
+          "Kind": "PluginStep",
+          "Name": "Microsoft.Dynamics.Generic2",
+          "Entity": "*",
+          "Message": "Delete",
+          "Stage": 40,
+          "RegisteredStage": 0,
+          "Mode": "Sync",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": true,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Microsoft.Dynamics.Generic",
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        }
+      ],
+      "Columns": [],
+      "Warnings": []
+    }
+  ],
+  "Alerts": []
+}

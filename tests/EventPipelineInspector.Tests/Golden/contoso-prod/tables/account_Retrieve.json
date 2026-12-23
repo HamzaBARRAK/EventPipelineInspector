@@ -1,0 +1,248 @@
+{
+  "Format": "EventPipelineInspector/1",
+  "Graphs": [
+    {
+      "EnvironmentName": "contoso-prod",
+      "EnvironmentUrl": "https://contoso-prod.crm4.dynamics.com",
+      "OrganizationId": "99999999-2222-3333-4444-555555555555",
+      "Entity": "account",
+      "EntityDisplayName": "Account",
+      "Message": "Retrieve",
+      "GeneratedOn": "<date>",
+      "ToolVersion": "0.0.0.0",
+      "Nodes": [
+        {
+          "Id": "0000000a-0000-0000-0000-000000000001",
+          "Kind": "PluginStep",
+          "Name": "Contoso.Plugins.Account.MaskIban: Retrieve of account",
+          "Entity": "account",
+          "Message": "Retrieve",
+          "Stage": 40,
+          "RegisteredStage": 40,
+          "Mode": "Sync",
+          "Rank": 1,
+          "FilteringAttributes": [],
+          "Images": [],
+          "RunAs": "Calling user",
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Contoso.Plugins.Account.MaskIban",
+          "PluginTypeId": "000001fe-0000-0000-0000-000000000001",
+          "AssemblyName": "Contoso.Plugins",
+          "AssemblyVersion": "1.4.0.0",
+          "IsolationMode": "Sandbox",
+          "AsyncAutoDelete": true,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "a3f326e5-444d-5a6a-2ee6-357b61ed8302",
+          "Kind": "CalculatedColumn",
+          "Name": "Margin (new_margin)",
+          "Entity": "account",
+          "Message": "Retrieve",
+          "Stage": 40,
+          "RegisteredStage": 0,
+          "Mode": "Informational",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [
+            "new_margin"
+          ],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Definition",
+          "Reads": [],
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false,
+          "Detail": "Calculated on read: never stored, no pipeline event."
+        }
+      ],
+      "Columns": [
+        {
+          "LogicalName": "accountnumber",
+          "DisplayName": "Account Number",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "creditlimit",
+          "DisplayName": "Credit Limit",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "creditonhold",
+          "DisplayName": "Credit Hold",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "customertypecode",
+          "DisplayName": "Relationship Type",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "description",
+          "DisplayName": "Description",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "industrycode",
+          "DisplayName": "Industry",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "name",
+          "DisplayName": "Account Name",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "new_costs",
+          "DisplayName": "Costs",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "new_margin",
+          "DisplayName": "Margin",
+          "SourceType": 1,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "numberofemployees",
+          "DisplayName": "Employees",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "ownerid",
+          "DisplayName": "Owner",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "revenue",
+          "DisplayName": "Annual Revenue",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "statecode",
+          "DisplayName": "Status",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "statuscode",
+          "DisplayName": "Status Reason",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "telephone1",
+          "DisplayName": "Main Phone",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "vatnumber",
+          "DisplayName": "VAT number",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        }
+      ],
+      "Warnings": []
+    }
+  ],
+  "Alerts": [
+    {
+      "Code": "A12",
+      "Severity": "High",
+      "Title": "Plugin on read",
+      "Reason": "Contoso.Plugins.Account.MaskIban: Retrieve of account: synchronous step on Retrieve.",
+      "Recommendation": "Check the impact on every view and every form.",
+      "NodeKeys": [
+        "PluginStep:0000000a000000000000000000000001:Retrieve"
+      ],
+      "NodeIds": [
+        "0000000a-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Retrieve",
+      "IgnoreKey": "A12:0000000a000000000000000000000001",
+      "IsIgnored": false
+    }
+  ]
+}

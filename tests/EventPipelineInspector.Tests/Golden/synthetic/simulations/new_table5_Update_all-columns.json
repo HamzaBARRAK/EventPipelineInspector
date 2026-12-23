@@ -1,0 +1,252 @@
+{
+  "Request": {
+    "Entity": "new_table5",
+    "Message": "Update",
+    "ChangedColumns": [
+      "name"
+    ],
+    "CallerSendsAllColumns": true,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "new_table5",
+      "Message": "Update",
+      "ChangedColumns": [
+        "name"
+      ],
+      "CallerSendsAllColumns": true,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "new_table5",
+        "Message": "Update",
+        "Columns": [
+          "name"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:0c1161097c317969ae79a4cbc81b6771:Update",
+            "NodeName": "Contoso.Plugins.Step5_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message · adds statuscode, revenue, telephone1 to the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "statuscode",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:3003d83abd30803bdc95209dea1a8c2c:Update",
+            "NodeName": "Contoso.Plugins.Step5_2",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: name · adds ownerid to the Target",
+            "MatchedColumns": [
+              "name"
+            ],
+            "WrittenColumns": [
+              "ownerid",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:43d770ad4522560bf9badcdcf0d09ab3:Update",
+            "NodeName": "Contoso.Plugins.Step5_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: statuscode",
+            "MatchedColumns": [
+              "statuscode"
+            ],
+            "WrittenColumns": [
+              "ownerid"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update",
+            "NodeName": "Contoso.Plugins.Step5_0",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "statuscode",
+              "description",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "new_table5",
+        "Message": "Update",
+        "Columns": [
+          "description",
+          "revenue",
+          "statuscode",
+          "telephone1"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [
+          "Contoso.Plugins.Step5_0"
+        ],
+        "IsConditional": false,
+        "CausedBy": [
+          "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:0c1161097c317969ae79a4cbc81b6771:Update",
+            "NodeName": "Contoso.Plugins.Step5_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "statuscode",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:3003d83abd30803bdc95209dea1a8c2c:Update",
+            "NodeName": "Contoso.Plugins.Step5_2",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: description · adds ownerid to the Target",
+            "MatchedColumns": [
+              "description"
+            ],
+            "WrittenColumns": [
+              "ownerid",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:43d770ad4522560bf9badcdcf0d09ab3:Update",
+            "NodeName": "Contoso.Plugins.Step5_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: statuscode",
+            "MatchedColumns": [
+              "statuscode"
+            ],
+            "WrittenColumns": [
+              "ownerid"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update",
+            "NodeName": "Contoso.Plugins.Step5_0",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "statuscode",
+              "description",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [
+      "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update"
+    ],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Loop: new_table5 / Update is triggered again with the same columns (statuscode, description, revenue, telephone1).",
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Step5_4, Contoso.Plugins.Step5_2, Contoso.Plugins.Step5_5, Contoso.Plugins.Step5_0"
+    ]
+  },
+  "Alerts": [
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "The simulation loops on: Contoso.Plugins.Step5_0.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update"
+      ],
+      "NodeIds": [
+        "8fc861e4-36d5-5eed-0b9c-4177ef8d3d83"
+      ],
+      "Entity": "new_table5",
+      "Message": "Update",
+      "IgnoreKey": "A01:8fc861e436d55eed0b9c4177ef8d3d83",
+      "IsIgnored": false
+    }
+  ]
+}

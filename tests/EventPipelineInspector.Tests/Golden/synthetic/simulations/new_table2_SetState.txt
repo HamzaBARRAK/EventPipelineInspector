@@ -1,0 +1,6 @@
+Pipeline new_table2 / SetState – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    1  Plugin – Contoso.Plugins.Step2_5  (Filtering: revenue)
+
+Simulation (): 1 elements triggered including 1 synchronous · estimated synchronous time 0 ms (1 without statistics)

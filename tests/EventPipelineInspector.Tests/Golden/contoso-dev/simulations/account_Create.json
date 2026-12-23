@@ -1,0 +1,137 @@
+{
+  "Request": {
+    "Entity": "account",
+    "Message": "Create",
+    "ChangedColumns": [],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "account",
+      "Message": "Create",
+      "ChangedColumns": [],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "account",
+        "Message": "Create",
+        "Columns": [],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:0000000b000000000000000000000001:Create",
+            "NodeName": "Contoso.Plugins.Account.ValidateVat: Create of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:0000000c000000000000000000000001:Create",
+            "NodeName": "Contoso.Plugins.Account.CreateWelcomeTask: Create of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Annotation"
+          },
+          {
+            "NodeKey": "BackgroundWorkflow:0000000e000000000000000000000001:Create",
+            "NodeName": "Notify the account manager",
+            "Kind": "BackgroundWorkflow",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Workflow triggered by this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "CalculatedColumn:a3f326e5444d5a6a2ee6357b61ed8302:Create",
+            "NodeName": "Margin (new_margin)",
+            "Kind": "CalculatedColumn",
+            "Mode": "Informational",
+            "Stage": 40,
+            "Rank": 0,
+            "Entity": "account",
+            "Message": "Create",
+            "Outcome": "Conditional",
+            "Reason": "Calculated on read: never stored, no pipeline event.",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "new_margin"
+            ],
+            "WritesSource": "Definition"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "task",
+        "Message": "Create",
+        "Columns": [],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [
+          "PluginStep:0000000c000000000000000000000001:Create"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:00000015000000000000000000000001:Create",
+            "NodeName": "Contoso.Plugins.Task.AssignToQueue: Create of task",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "task",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "AssemblyScan"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Account.ValidateVat: Create of account"
+    ]
+  },
+  "Alerts": []
+}

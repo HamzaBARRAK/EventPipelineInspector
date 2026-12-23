@@ -1,0 +1,19 @@
+{
+  "Reads": [],
+  "WriteGroups": [],
+  "Updates": {},
+  "Creates": {},
+  "ChildWorkflowCalls": [
+    {
+      "Item1": "0000013a-0000-0000-0000-000000000000",
+      "Item2": "account"
+    }
+  ],
+  "ChildWorkflows": [
+    "0000013a-0000-0000-0000-000000000000"
+  ],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

@@ -1,0 +1,3 @@
+Pipeline new_table4 / Delete – Synthetic
+
+Simulation (): 0 elements triggered including 0 synchronous · estimated synchronous time 0 ms

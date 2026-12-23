@@ -1,0 +1,70 @@
+{
+  "Request": {
+    "Entity": "account",
+    "Message": "Assign",
+    "ChangedColumns": [],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "account",
+      "Message": "Assign",
+      "ChangedColumns": [],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "account",
+        "Message": "Assign",
+        "Columns": [
+          "ownerid"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:aa427f09a03396e50ae9f782bcfe2e99:Assign",
+            "NodeName": "Contoso.Plugins.Step0_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Assign",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: ownerid · adds statuscode, description, revenue, telephone1 to the Target",
+            "MatchedColumns": [
+              "ownerid"
+            ],
+            "WrittenColumns": [
+              "statuscode",
+              "description",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Step0_5"
+    ]
+  },
+  "Alerts": []
+}

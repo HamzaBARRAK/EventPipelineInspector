@@ -1,0 +1,36 @@
+{
+  "Reads": [
+    "name"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "description",
+        "websiteurl",
+        "fax"
+      ],
+      "Condition": {
+        "Kind": "Compare",
+        "Column": "name",
+        "Operator": "NotNull",
+        "Values": [],
+        "Children": []
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {},
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [
+    "description",
+    "websiteurl",
+    "fax"
+  ],
+  "ParseFailed": false
+}

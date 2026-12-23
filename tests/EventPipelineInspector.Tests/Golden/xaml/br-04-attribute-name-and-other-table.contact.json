@@ -1,0 +1,29 @@
+{
+  "Reads": [],
+  "WriteGroups": [
+    {
+      "Entity": "contact",
+      "Operation": "Update",
+      "Columns": [
+        "jobtitle"
+      ],
+      "Condition": {
+        "Kind": "Unknown",
+        "Values": [],
+        "Children": [],
+        "Text": "Like"
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {},
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [
+    "jobtitle"
+  ],
+  "ParseFailed": false
+}

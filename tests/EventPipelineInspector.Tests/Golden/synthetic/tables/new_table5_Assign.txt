@@ -1,0 +1,14 @@
+Pipeline new_table5 / Assign – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    2  Plugin – Contoso.Plugins.Step5_4  (Filtering: statuscode, ownerid, description)
+
+[PreOperation (20) – in the transaction]
+    1  Plugin – Microsoft.Dynamics.Step5_6  (Filtering: name, telephone1)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: – (via Update: ownerid))
+    0  Plugin – Microsoft.Dynamics.Generic3  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    1  Plugin – Contoso.Plugins.Step5_0  (Filtering: – (via Update: ownerid))

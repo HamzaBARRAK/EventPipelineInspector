@@ -1,0 +1,14 @@
+Pipeline new_table2 / SetState – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    1  Plugin – Contoso.Plugins.Step2_5  (Filtering: revenue)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: – (via Update: statecode, statuscode))
+    0  Plugin – Microsoft.Dynamics.Generic4  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    0  Plugin – Microsoft.Dynamics.Step2_6  (Filtering: name, statuscode)
+
+Alerts:
+  A06 (Medium) Microsoft.Dynamics.Step2_6: asynchronous step without automatic deletion of successful jobs.

@@ -1,0 +1,4 @@
+Pipeline * / Delete – Synthetic
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic2  (Filtering: –)

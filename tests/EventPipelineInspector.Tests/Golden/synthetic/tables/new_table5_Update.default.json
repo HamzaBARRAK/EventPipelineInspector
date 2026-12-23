@@ -1,0 +1,80 @@
+{
+  "Nodes": [
+    "PluginStep:0c1161097c317969ae79a4cbc81b6771:Update",
+    "PluginStep:3003d83abd30803bdc95209dea1a8c2c:Update",
+    "PluginStep:43d770ad4522560bf9badcdcf0d09ab3:Update",
+    "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update"
+  ],
+  "Alerts": [
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "Contoso.Plugins.Step5_0 writes statuscode, description, revenue, telephone1, which is part of its own trigger.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update"
+      ],
+      "NodeIds": [
+        "8fc861e4-36d5-5eed-0b9c-4177ef8d3d83"
+      ],
+      "Entity": "new_table5",
+      "Message": "Update",
+      "IgnoreKey": "A01:8fc861e436d55eed0b9c4177ef8d3d83",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A02",
+      "Severity": "High",
+      "Title": "Update step without filtering",
+      "Reason": "Contoso.Plugins.Step5_0 (PreOperation) runs on every Update, whatever the modified columns.",
+      "Recommendation": "Limit to the columns really read by the plugin.",
+      "NodeKeys": [
+        "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update"
+      ],
+      "NodeIds": [
+        "8fc861e4-36d5-5eed-0b9c-4177ef8d3d83"
+      ],
+      "Entity": "new_table5",
+      "Message": "Update",
+      "IgnoreKey": "A02:8fc861e436d55eed0b9c4177ef8d3d83",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A11",
+      "Severity": "High",
+      "Title": "Write conflict",
+      "Reason": "Column telephone1 is written by: Contoso.Plugins.Step5_2, Contoso.Plugins.Step5_0.",
+      "Recommendation": "Group the logic or set the order explicitly.",
+      "NodeKeys": [
+        "PluginStep:3003d83abd30803bdc95209dea1a8c2c:Update",
+        "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update"
+      ],
+      "NodeIds": [
+        "3003d83a-bd30-803b-dc95-209dea1a8c2c",
+        "8fc861e4-36d5-5eed-0b9c-4177ef8d3d83"
+      ],
+      "Entity": "new_table5",
+      "Message": "Update",
+      "IgnoreKey": "A11:3003d83abd30803bdc95209dea1a8c2c",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A06",
+      "Severity": "Medium",
+      "Title": "Async jobs kept",
+      "Reason": "Contoso.Plugins.Step5_0: asynchronous step without automatic deletion of successful jobs.",
+      "Recommendation": "Enable automatic deletion to limit the asyncoperation table.",
+      "NodeKeys": [
+        "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update"
+      ],
+      "NodeIds": [
+        "8fc861e4-36d5-5eed-0b9c-4177ef8d3d83"
+      ],
+      "Entity": "new_table5",
+      "Message": "Update",
+      "IgnoreKey": "A06:8fc861e436d55eed0b9c4177ef8d3d83",
+      "IsIgnored": false
+    }
+  ]
+}

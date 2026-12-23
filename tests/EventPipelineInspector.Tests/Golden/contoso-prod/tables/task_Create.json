@@ -1,0 +1,79 @@
+{
+  "Format": "EventPipelineInspector/1",
+  "Graphs": [
+    {
+      "EnvironmentName": "contoso-prod",
+      "EnvironmentUrl": "https://contoso-prod.crm4.dynamics.com",
+      "OrganizationId": "99999999-2222-3333-4444-555555555555",
+      "Entity": "task",
+      "EntityDisplayName": "Task",
+      "Message": "Create",
+      "GeneratedOn": "<date>",
+      "ToolVersion": "0.0.0.0",
+      "Nodes": [
+        {
+          "Id": "00000015-0000-0000-0000-000000000001",
+          "Kind": "PluginStep",
+          "Name": "Contoso.Plugins.Task.AssignToQueue: Create of task",
+          "Entity": "task",
+          "Message": "Create",
+          "Stage": 40,
+          "RegisteredStage": 40,
+          "Mode": "Sync",
+          "Rank": 1,
+          "FilteringAttributes": [],
+          "Images": [],
+          "RunAs": "Calling user",
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "AssemblyScan",
+          "Reads": [],
+          "TypeName": "Contoso.Plugins.Task.AssignToQueue",
+          "PluginTypeId": "00000209-0000-0000-0000-000000000001",
+          "AssemblyName": "Contoso.Plugins",
+          "AssemblyVersion": "1.4.0.0",
+          "IsolationMode": "Sandbox",
+          "AsyncAutoDelete": true,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        }
+      ],
+      "Columns": [
+        {
+          "LogicalName": "subject",
+          "DisplayName": "subject",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "regardingobjectid",
+          "DisplayName": "regardingobjectid",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        }
+      ],
+      "Warnings": []
+    }
+  ],
+  "Alerts": []
+}

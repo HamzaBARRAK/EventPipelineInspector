@@ -1,0 +1,30 @@
+{
+  "Reads": [
+    "name",
+    "accountid"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "task",
+      "Operation": "Create",
+      "Columns": [
+        "subject",
+        "regardingobjectid"
+      ],
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {},
+  "Creates": {
+    "task": [
+      "subject",
+      "regardingobjectid"
+    ]
+  },
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

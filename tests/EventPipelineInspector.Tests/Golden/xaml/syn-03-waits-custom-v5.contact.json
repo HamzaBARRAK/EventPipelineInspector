@@ -1,0 +1,49 @@
+{
+  "Reads": [],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "description"
+      ],
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "description"
+    ]
+  },
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [
+    {
+      "Item1": "Legacy.Tools.ArchiveRecord",
+      "Item2": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "Equal"
+          },
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "wait"
+          }
+        ]
+      }
+    }
+  ],
+  "CustomActivities": [
+    "Legacy.Tools.ArchiveRecord"
+  ],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

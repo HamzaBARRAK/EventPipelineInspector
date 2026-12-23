@@ -1,0 +1,7 @@
+Pipeline new_table1 / Delete – Synthetic
+
+[PreOperation (20) – in the transaction]
+    2  Plugin – Contoso.Plugins.Step1_4  (Filtering: statuscode, ownerid, description) [Disabled]
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic2  (Filtering: –)

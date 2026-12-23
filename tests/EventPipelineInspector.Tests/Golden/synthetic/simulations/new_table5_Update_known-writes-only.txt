@@ -1,0 +1,19 @@
+Pipeline new_table5 / Update – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    2  Plugin – Contoso.Plugins.Step5_4  (Filtering: statuscode, ownerid, description (via Assign: ownerid))
+
+[PreOperation (20) – in the transaction]
+    0  Plugin – Contoso.Plugins.Step5_2  (Filtering: name, description)
+    2  Plugin – Contoso.Plugins.Step5_5  (Filtering: ownerid, description, revenue (via SetState: statecode, statuscode))
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    1  Plugin – Contoso.Plugins.Step5_0  (Filtering: all columns)
+
+Alerts:
+  A01 (Critical) Contoso.Plugins.Step5_0 writes statuscode, description, revenue, telephone1, which is part of its own trigger.
+  A02 (High) Contoso.Plugins.Step5_0 (PreOperation) runs on every Update, whatever the modified columns.
+  A11 (High) Column telephone1 is written by: Contoso.Plugins.Step5_2, Contoso.Plugins.Step5_0.
+  A06 (Medium) Contoso.Plugins.Step5_0: asynchronous step without automatic deletion of successful jobs.
+
+Simulation (description, name): 5 elements triggered including 3 synchronous · estimated synchronous time 0 ms (3 without statistics)

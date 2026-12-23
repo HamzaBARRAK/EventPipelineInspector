@@ -1,0 +1,36 @@
+{
+  "Reads": [
+    "industrycode"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "customertypecode",
+        "accountcategorycode"
+      ],
+      "Condition": {
+        "Kind": "Compare",
+        "Column": "industrycode",
+        "Operator": "Equal",
+        "Values": [
+          "7"
+        ],
+        "Children": []
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {},
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [
+    "customertypecode",
+    "accountcategorycode"
+  ],
+  "ParseFailed": false
+}

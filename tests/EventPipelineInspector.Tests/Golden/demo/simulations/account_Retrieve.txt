@@ -1,0 +1,12 @@
+Pipeline account / Retrieve – contoso-demo
+
+[PostOperation (40) – in the transaction]
+    1  Plugin – Contoso.Plugins.Account.MaskIban: Retrieve of account  (Filtering: –)
+
+[Informational (calculated columns, rollups, duplicate detection, SLA, routing)]
+    0  Calculated column – Margin (new_margin)  (Filtering: –)
+
+Alerts:
+  A12 (High) Contoso.Plugins.Account.MaskIban: Retrieve of account: synchronous step on Retrieve.
+
+Simulation (): 22 elements triggered including 14 synchronous · estimated synchronous time 8545 ms (5 without statistics)

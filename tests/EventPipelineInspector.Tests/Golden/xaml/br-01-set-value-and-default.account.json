@@ -1,0 +1,58 @@
+{
+  "Reads": [
+    "creditlimit"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "creditonhold"
+      ],
+      "Condition": {
+        "Kind": "Compare",
+        "Column": "creditlimit",
+        "Operator": "GreaterThan",
+        "Values": [
+          "50000"
+        ],
+        "Children": []
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "paymenttermscode"
+      ],
+      "Condition": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "creditlimit",
+            "Operator": "GreaterThan",
+            "Values": [
+              "50000"
+            ],
+            "Children": []
+          }
+        ]
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {},
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [
+    "creditonhold",
+    "paymenttermscode"
+  ],
+  "ParseFailed": false
+}

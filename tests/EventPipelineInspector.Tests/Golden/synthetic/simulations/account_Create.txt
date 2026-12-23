@@ -1,0 +1,12 @@
+Pipeline account / Create – Synthetic
+
+[PreOperation (20) – in the transaction]
+    0  Plugin – Contoso.Plugins.Step0_2  (Filtering: statuscode)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    0  Plugin – Contoso.Plugins.Step0_0  (Filtering: name, telephone1)
+
+Alerts:
+  A06 (Medium) Contoso.Plugins.Step0_0: asynchronous step without automatic deletion of successful jobs.
+
+Simulation (): 11 elements triggered including 7 synchronous · estimated synchronous time 0 ms (4 without statistics)

@@ -1,0 +1,202 @@
+{
+  "Format": "EventPipelineInspector/1",
+  "Graphs": [
+    {
+      "EnvironmentName": "Synthetic",
+      "OrganizationId": "f604634b-6295-68e1-ff41-99ea1fb201b0",
+      "Entity": "new_table2",
+      "Message": "Assign",
+      "GeneratedOn": "<date>",
+      "ToolVersion": "0.0.0.0",
+      "Nodes": [
+        {
+          "Id": "ac02147d-302f-dfe6-b5fe-7fc535ed868f",
+          "Kind": "PluginStep",
+          "Name": "Contoso.Plugins.Step2_1",
+          "Entity": "new_table2",
+          "Message": "Assign",
+          "Stage": 20,
+          "RegisteredStage": 20,
+          "Mode": "Sync",
+          "Rank": 0,
+          "FilteringAttributes": [
+            "ownerid",
+            "description"
+          ],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [
+            "ownerid",
+            "revenue"
+          ],
+          "WritesOtherTables": {
+            "new_table3": [
+              "name"
+            ]
+          },
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Contoso.Plugins.Step1",
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "fcdee304-d4da-c5a2-5680-8de8570db1e5",
+          "Kind": "PluginStep",
+          "Name": "Microsoft.Dynamics.Generic1",
+          "Entity": "*",
+          "Message": "Assign",
+          "Stage": 40,
+          "RegisteredStage": 0,
+          "Mode": "Sync",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": true,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Microsoft.Dynamics.Generic",
+          "AsyncAutoDelete": false,
+          "ViaMessage": "Update",
+          "ImplicitTriggerColumns": [
+            "ownerid"
+          ],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "880d0dc1-c67d-1d87-98b5-0880bacf020e",
+          "Kind": "PluginStep",
+          "Name": "Microsoft.Dynamics.Generic3",
+          "Entity": "*",
+          "Message": "Assign",
+          "Stage": 40,
+          "RegisteredStage": 0,
+          "Mode": "Sync",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": true,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Microsoft.Dynamics.Generic",
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "8bccb80e-2605-5a06-1848-253205bb22c9",
+          "Kind": "PluginStep",
+          "Name": "Microsoft.Dynamics.Step2_7",
+          "Entity": "new_table2",
+          "Message": "Assign",
+          "Stage": 10,
+          "RegisteredStage": 20,
+          "Mode": "Async",
+          "Rank": 0,
+          "FilteringAttributes": [
+            "name",
+            "ownerid"
+          ],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": true,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Microsoft.Dynamics.Plugin",
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        }
+      ],
+      "Columns": [],
+      "Warnings": [
+        "Assign and SetState requests also run the Update steps (ownerid / statecode in the Target); they are shown with the \"via Update\" mention."
+      ]
+    }
+  ],
+  "Alerts": [
+    {
+      "Code": "A06",
+      "Severity": "Medium",
+      "Title": "Async jobs kept",
+      "Reason": "Microsoft.Dynamics.Step2_7: asynchronous step without automatic deletion of successful jobs.",
+      "Recommendation": "Enable automatic deletion to limit the asyncoperation table.",
+      "NodeKeys": [
+        "PluginStep:8bccb80e26055a061848253205bb22c9:Assign"
+      ],
+      "NodeIds": [
+        "8bccb80e-2605-5a06-1848-253205bb22c9"
+      ],
+      "Entity": "new_table2",
+      "Message": "Assign",
+      "IgnoreKey": "A06:8bccb80e26055a061848253205bb22c9",
+      "IsIgnored": false
+    }
+  ]
+}

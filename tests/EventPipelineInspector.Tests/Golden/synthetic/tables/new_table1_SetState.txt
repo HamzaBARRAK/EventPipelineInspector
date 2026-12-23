@@ -1,0 +1,9 @@
+Pipeline new_table1 / SetState – Synthetic
+
+[PreOperation (20) – in the transaction]
+    2  Plugin – Contoso.Plugins.Step1_0  (Filtering: statuscode, description, revenue, telephone1 (via Update: statecode, statuscode))
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: – (via Update: statecode, statuscode))
+    0  Plugin – Microsoft.Dynamics.Generic4  (Filtering: –)
+    0  Real-time workflow – Contoso.Plugins.Step1_3  (Filtering: –) [Disabled]

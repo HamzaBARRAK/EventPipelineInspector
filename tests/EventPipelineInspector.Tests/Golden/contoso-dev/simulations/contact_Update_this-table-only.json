@@ -1,0 +1,82 @@
+{
+  "Request": {
+    "Entity": "contact",
+    "Message": "Update",
+    "ChangedColumns": [
+      "description"
+    ],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": false,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "contact",
+      "Message": "Update",
+      "ChangedColumns": [
+        "description"
+      ],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": false,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "contact",
+        "Message": "Update",
+        "Columns": [
+          "description"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:00000016000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "contact",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "AssemblyScan"
+          },
+          {
+            "NodeKey": "PluginStep:00000014000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Contact.PropagateToAccount: Update of contact",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "contact",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: description",
+            "MatchedColumns": [
+              "description"
+            ],
+            "WrittenColumns": [],
+            "WritesSource": "Annotation"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": []
+  },
+  "Alerts": []
+}

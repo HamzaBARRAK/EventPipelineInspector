@@ -1,0 +1,9 @@
+Pipeline new_table5 / Delete – Synthetic
+
+[PreOperation (20) – in the transaction]
+    2  Plugin – Contoso.Plugins.Step5_1  (Filtering: name, statuscode, ownerid)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    1  Real-time workflow – Contoso.Plugins.Step5_3  (Filtering: –)
+
+Simulation (): 6 elements triggered including 3 synchronous · estimated synchronous time 0 ms (3 without statistics)

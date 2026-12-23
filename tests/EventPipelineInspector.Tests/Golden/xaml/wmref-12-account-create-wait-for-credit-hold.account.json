@@ -1,0 +1,46 @@
+{
+  "Reads": [
+    "creditonhold"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "description"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "creditonhold",
+            "Operator": "Equal",
+            "Values": [],
+            "Children": []
+          },
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "wait"
+          }
+        ]
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "description"
+    ]
+  },
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

@@ -1,0 +1,20 @@
+Pipeline new_table3 / Create – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    2  Plugin – Contoso.Plugins.Step3_1  (Filtering: revenue, telephone1)
+    2  Plugin – Microsoft.Dynamics.Step3_6  (Filtering: description)
+
+[PreOperation (20) – in the transaction]
+    1  Plugin – Contoso.Plugins.Step3_4  (Filtering: –)
+    1  Real-time workflow – Contoso.Plugins.Step3_3  (Filtering: –)
+    2  Plugin – Contoso.Plugins.Step3_0  (Filtering: name, description, revenue, telephone1) [Disabled]
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic0  (Filtering: –)
+    0  Plugin – Microsoft.Dynamics.Generic5  (Filtering: –)
+
+Alerts:
+  A11 (High) Column telephone1 is written by: Contoso.Plugins.Step3_4, Contoso.Plugins.Step3_3.
+  A03 (Medium) Same rank in PreValidation (rank 2): Contoso.Plugins.Step3_1, Microsoft.Dynamics.Step3_6.
+  A03 (Medium) Same rank in PreOperation (rank 1): Contoso.Plugins.Step3_4, Contoso.Plugins.Step3_3.
+  A03 (Medium) Same rank in PostOperation (rank 0): Microsoft.Dynamics.Generic0, Microsoft.Dynamics.Generic5.

@@ -1,0 +1,983 @@
+## Frise
+A1	Text	Environnement : contoso-demo · Généré le <date> par Event Pipeline Inspector 0.0.0.0
+A3	Text	Couloir
+B3	Text	Étape
+C3	Text	Rang
+D3	Text	Type
+E3	Text	Nom
+F3	Text	Mode
+G3	Text	Filtrage
+H3	Text	Run as
+I3	Text	Écritures
+J3	Text	État
+K3	Text	Managé
+L3	Text	Solutions
+M3	Text	Durée moyenne
+A4	Text	Logique serveur déclarative (règles métier de portée Entité)
+B4	Text	PreOperation
+C4	Number	0
+D4	Text	Règle métier
+E4	Text	Credit limit required
+F4	Text	Sync
+G4	Text	creditlimit, customertypecode
+H4	Text	Appelant
+I4	Text	creditonhold
+J4	Text	Actif
+K4	Boolean	FALSE
+A5	Text	PreOperation (20) – dans la transaction
+B5	Text	PreOperation
+C5	Number	1
+D5	Text	Plugin
+E5	Text	Contoso.Plugins.Account.ValidateVat: Update of account
+F5	Text	Sync
+G5	Text	vatnumber
+H5	Text	Appelant
+J5	Text	Actif
+K5	Boolean	TRUE
+L5	Text	Contoso Core
+M5	Text	45 ms
+A6	Text	PreOperation (20) – dans la transaction
+B6	Text	PreOperation
+C6	Number	1
+D6	Text	Workflow temps réel
+E6	Text	Recalculate segment
+F6	Text	Sync
+G6	Text	revenue
+H6	Text	Propriétaire
+I6	Text	customertypecode
+J6	Text	Actif
+K6	Boolean	FALSE
+A7	Text	PreOperation (20) – dans la transaction
+B7	Text	PreOperation
+C7	Number	2
+D7	Text	Plugin
+E7	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+F7	Text	Sync
+G7	Text	revenue, numberofemployees
+H7	Text	Appelant
+I7	Text	creditlimit
+J7	Text	Actif
+K7	Boolean	TRUE
+L7	Text	Contoso Core
+M7	Text	3400 ms
+A8	Text	PostOperation (40) – dans la transaction
+B8	Text	PostOperation
+C8	Number	1
+D8	Text	Plugin
+E8	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+F8	Text	Sync
+G8	Text	toutes les colonnes (via Assign: ownerid)
+H8	Text	Appelant
+I8	Text	inconnu (code du plugin)
+J8	Text	Actif
+K8	Boolean	FALSE
+A9	Text	PostOperation (40) – dans la transaction
+B9	Text	PostOperation
+C9	Number	1
+D9	Text	Plugin
+E9	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+F9	Text	Sync
+G9	Text	toutes les colonnes
+H9	Text	Appelant
+I9	Text	inconnu (code du plugin)
+J9	Text	Actif
+K9	Boolean	FALSE
+M9	Text	850 ms
+A10	Text	PostOperation (40) – dans la transaction
+B10	Text	PostOperation
+C10	Number	5
+D10	Text	Plugin
+E10	Text	Contoso.Plugins.Account.RollupToParent: Update of account
+F10	Text	Sync
+G10	Text	revenue
+H10	Text	Appelant
+I10	Text	revenue
+J10	Text	Actif
+K10	Boolean	FALSE
+A11	Text	PostOperation (40) – dans la transaction
+B11	Text	PostOperation
+C11	Number	10
+D11	Text	Webhook
+E11	Text	ERP webhook: Update of account
+F11	Text	Sync
+G11	Text	name, accountnumber
+H11	Text	Appelant
+J11	Text	Actif
+K11	Boolean	FALSE
+A12	Text	PostOperation (40) – dans la transaction
+B12	Text	PostOperation
+C12	Number	20
+D12	Text	Plugin
+E12	Text	Contoso.Plugins.Account.LegacyScoring: Update of account
+F12	Text	Sync
+G12	Text	industrycode
+H12	Text	Appelant
+I12	Text	inconnu (code du plugin)
+J12	Text	Désactivé
+K12	Boolean	TRUE
+L12	Text	Contoso Core
+A13	Text	Asynchrone – exécuté après le commit, ordre non garanti
+B13	Text	PostOperation
+C13	Number	1
+D13	Text	Plugin
+E13	Text	Contoso.Plugins.Account.AuditTrail: Update of account
+F13	Text	Async
+G13	Text	creditlimit, revenue
+H13	Text	Appelant
+I13	Text	+task
+J13	Text	Actif
+K13	Boolean	FALSE
+A14	Text	Asynchrone – exécuté après le commit, ordre non garanti
+B14	Text	PostOperation
+C14	Number	1
+D14	Text	Workflow en arrière-plan
+E14	Text	Notify the account manager
+F14	Text	Async
+G14	Text	ownerid
+H14	Text	Paul Durand
+J14	Text	Actif
+K14	Boolean	FALSE
+A15	Text	Asynchrone – exécuté après le commit, ordre non garanti
+B15	Text	PostOperation
+C15	Number	1
+D15	Text	Cloud flow
+E15	Text	Dataverse subscription 7f3c… (created by Julie Martin)
+F15	Text	Async
+G15	Text	telephone1
+H15	Text	Propriétaire du flow
+J15	Text	Actif
+K15	Boolean	FALSE
+A16	Text	Asynchrone – exécuté après le commit, ordre non garanti
+B16	Text	PostOperation
+C16	Number	1
+D16	Text	Cloud flow
+E16	Text	Key account alert
+F16	Text	Async
+G16	Text	revenue [revenue gt 1000000]
+H16	Text	Propriétaire du flow
+I16	Text	description
+J16	Text	Actif
+K16	Boolean	FALSE
+A17	Text	Asynchrone – exécuté après le commit, ordre non garanti
+B17	Text	PostOperation
+C17	Number	1
+D17	Text	Cloud flow
+E17	Text	Teams synchronization
+F17	Text	Async
+G17	Text	toutes les colonnes
+H17	Text	Propriétaire du flow
+I17	Text	contact: description
+J17	Text	Actif
+K17	Boolean	FALSE
+A18	Text	Informatif (colonnes calculées, cumulatives, doublons, SLA, acheminement)
+B18	Text	0
+C18	Number	0
+D18	Text	Colonne calculée
+E18	Text	Margin (new_margin)
+F18	Text	Informational
+G18	Text	–
+I18	Text	new_margin
+J18	Text	Actif
+K18	Boolean	FALSE
+A19	Text	Côté client (JavaScript de formulaire, règles métier de formulaire)
+B19	Text	0
+C19	Number	0
+D19	Text	Script de formulaire
+E19	Text	Contoso.Account.onRevenueChange
+F19	Text	Client
+G19	Text	revenue
+H19	Text	Appelant
+J19	Text	Actif
+K19	Boolean	FALSE
+## Alertes
+A1	Text	Code
+B1	Text	Sévérité
+C1	Text	Règle
+D1	Text	Raison
+E1	Text	Recommandation
+F1	Text	Ignorée
+A2	Text	A01
+B2	Text	Critique
+C2	Text	Boucle potentielle
+D2	Text	Contoso.Plugins.Account.RollupToParent: Update of account écrit revenue, qui fait partie de son propre déclencheur.
+E2	Text	Ajouter des filtering attributes, tester context.Depth, comparer avec la PreImage avant d'écrire.
+F2	Boolean	FALSE
+A3	Text	A02
+B3	Text	Élevée
+C3	Text	Step Update sans filtrage
+D3	Text	Contoso.Plugins.Account.SyncToErp: Update of account (PostOperation) s'exécute à chaque Update, quelles que soient les colonnes modifiées.
+E3	Text	Limiter aux colonnes réellement lues par le plugin.
+F3	Boolean	FALSE
+A4	Text	A04
+B4	Text	Élevée
+C4	Text	Plugin synchrone lent
+D4	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account : moyenne 3400 ms (seuil 2000 ms).
+E4	Text	Passer en asynchrone ou alléger la logique ; le sandbox coupe à 2 minutes.
+F4	Boolean	FALSE
+A5	Text	A05
+B5	Text	Élevée
+C5	Text	Taux d'échec élevé
+D5	Text	Contoso.Plugins.Account.SyncToErp: Update of account : 10 % d'échecs (1500 / 15000).
+E5	Text	Consulter le Plugin Trace Log.
+F5	Boolean	FALSE
+A6	Text	A08
+B6	Text	Élevée
+C6	Text	Appel externe synchrone
+D6	Text	ERP webhook: Update of account : appel synchrone vers Webhook https://erp.contoso.com/hooks/account dans la transaction.
+E6	Text	Passer en asynchrone pour sortir l'appel de la transaction.
+F6	Boolean	FALSE
+A7	Text	A09
+B7	Text	Élevée
+C7	Text	Impersonation invalide
+D7	Text	Notify the account manager s'exécute sous Paul Durand, utilisateur désactivé ou supprimé.
+E7	Text	Remplacer par un compte applicatif actif.
+F7	Boolean	FALSE
+A8	Text	A03
+B8	Text	Moyenne
+C8	Text	Rang en double
+D8	Text	Rang en double en PreOperation (rang 1) : Contoso.Plugins.Account.ValidateVat: Update of account, Recalculate segment.
+E8	Text	Fixer des rangs distincts pour un ordre déterministe.
+F8	Boolean	FALSE
+A9	Text	A06
+B9	Text	Moyenne
+C9	Text	Jobs asynchrones conservés
+D9	Text	Contoso.Plugins.Account.AuditTrail: Update of account : step asynchrone sans suppression automatique des jobs réussis.
+E9	Text	Activer la suppression automatique pour limiter la table asyncoperation.
+F9	Boolean	FALSE
+A10	Text	A07
+B10	Text	Moyenne
+C10	Text	Image complète
+D10	Text	Contoso.Plugins.Account.AuditTrail: Update of account : PostImage « post » contient toutes les colonnes.
+E10	Text	Lister uniquement les colonnes utiles.
+F10	Boolean	FALSE
+A11	Text	A10
+B11	Text	Moyenne
+C11	Text	Flow trop large
+D11	Text	Teams synchronization : flow de portée Organisation sur Update sans colonnes de déclenchement ni filtre.
+E11	Text	Ajouter des colonnes de déclenchement ou une condition.
+F11	Boolean	FALSE
+A12	Text	A14
+B12	Text	Info
+C12	Text	Workflow classique
+D12	Text	Notify the account manager : workflow classique en arrière-plan.
+E12	Text	Envisager une migration vers Power Automate ou un plugin asynchrone.
+F12	Boolean	FALSE
+A13	Text	A15
+B13	Text	Info
+C13	Text	Élément inactif
+D13	Text	Contoso.Plugins.Account.LegacyScoring: Update of account est désactivé mais toujours présent dans : Contoso Core.
+E13	Text	Nettoyer ou documenter la raison.
+F13	Boolean	FALSE
+## Simulation
+A1	Text	Colonnes modifiées: name
+A2	Text	49 éléments déclenchés dont 30 synchrones · temps synchrone estimé 17985 ms (7 sans statistiques)
+A4	Text	Vague
+B4	Text	Table
+C4	Text	Message
+D4	Text	Résultat
+E4	Text	Type
+F4	Text	Nom
+G4	Text	Raison
+H4	Text	Écritures
+A5	Number	1
+B5	Text	account
+C5	Text	Update
+D5	Text	Ne se déclenche pas
+E5	Text	Règle métier
+F5	Text	Credit limit required
+G5	Text	Conditions sur d'autres colonnes
+H5	Text	creditonhold
+A6	Number	1
+B6	Text	account
+C6	Text	Update
+D6	Text	Ne se déclenche pas
+E6	Text	Plugin
+F6	Text	Contoso.Plugins.Account.ValidateVat: Update of account
+G6	Text	Aucune colonne filtrée modifiée
+A7	Number	1
+B7	Text	account
+C7	Text	Update
+D7	Text	Ne se déclenche pas
+E7	Text	Workflow temps réel
+F7	Text	Recalculate segment
+G7	Text	Hors liste de déclenchement
+H7	Text	customertypecode
+A8	Number	1
+B8	Text	account
+C8	Text	Update
+D8	Text	Ne se déclenche pas
+E8	Text	Plugin
+F8	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+G8	Text	Aucune colonne filtrée modifiée
+H8	Text	creditlimit
+A9	Number	1
+B9	Text	account
+C9	Text	Update
+D9	Text	Ne se déclenche pas
+E9	Text	Plugin
+F9	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+G9	Text	Step Assign : ne s'exécute que si ownerid est dans la Target
+A10	Number	1
+B10	Text	account
+C10	Text	Update
+D10	Text	Se déclenche
+E10	Text	Plugin
+F10	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+G10	Text	Aucun filtrage : toutes les colonnes
+A11	Number	1
+B11	Text	account
+C11	Text	Update
+D11	Text	Ne se déclenche pas
+E11	Text	Plugin
+F11	Text	Contoso.Plugins.Account.RollupToParent: Update of account
+G11	Text	Aucune colonne filtrée modifiée
+H11	Text	revenue
+A12	Number	1
+B12	Text	account
+C12	Text	Update
+D12	Text	Se déclenche
+E12	Text	Webhook
+F12	Text	ERP webhook: Update of account
+G12	Text	Colonnes modifiées : name
+A13	Number	1
+B13	Text	account
+C13	Text	Update
+D13	Text	Ne se déclenche pas
+E13	Text	Plugin
+F13	Text	Contoso.Plugins.Account.AuditTrail: Update of account
+G13	Text	Aucune colonne filtrée modifiée
+A14	Number	1
+B14	Text	account
+C14	Text	Update
+D14	Text	Ne se déclenche pas
+E14	Text	Workflow en arrière-plan
+F14	Text	Notify the account manager
+G14	Text	Hors liste de déclenchement
+A15	Number	1
+B15	Text	account
+C15	Text	Update
+D15	Text	Ne se déclenche pas
+E15	Text	Cloud flow
+F15	Text	Dataverse subscription 7f3c… (created by Julie Martin)
+G15	Text	Message ou colonnes non concernés
+A16	Number	1
+B16	Text	account
+C16	Text	Update
+D16	Text	Ne se déclenche pas
+E16	Text	Cloud flow
+F16	Text	Key account alert
+G16	Text	Message ou colonnes non concernés
+H16	Text	description
+A17	Number	1
+B17	Text	account
+C17	Text	Update
+D17	Text	Se déclenche
+E17	Text	Cloud flow
+F17	Text	Teams synchronization
+G17	Text	Aucun filtrage : toutes les colonnes
+H17	Text	description
+A18	Number	1
+B18	Text	account
+C18	Text	Update
+D18	Text	Conditionnel
+E18	Text	Colonne calculée
+F18	Text	Margin (new_margin)
+G18	Text	Calculée à la lecture : jamais stockée, aucun événement de pipeline.
+H18	Text	new_margin
+A19	Number	2
+B19	Text	account
+C19	Text	Update
+D19	Text	Conditionnel
+E19	Text	Règle métier
+F19	Text	Credit limit required
+G19	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account · peut ajouter creditonhold à la Target (condition)
+H19	Text	creditonhold
+A20	Number	2
+B20	Text	account
+C20	Text	Update
+D20	Text	Conditionnel
+E20	Text	Plugin
+F20	Text	Contoso.Plugins.Account.ValidateVat: Update of account
+G20	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account
+A21	Number	2
+B21	Text	account
+C21	Text	Update
+D21	Text	Conditionnel
+E21	Text	Workflow temps réel
+F21	Text	Recalculate segment
+G21	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account · peut ajouter customertypecode à la Target (condition)
+H21	Text	customertypecode
+A22	Number	2
+B22	Text	account
+C22	Text	Update
+D22	Text	Conditionnel
+E22	Text	Plugin
+F22	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+G22	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account · peut ajouter creditlimit à la Target (condition)
+H22	Text	creditlimit
+A23	Number	2
+B23	Text	account
+C23	Text	Update
+D23	Text	Ne se déclenche pas
+E23	Text	Plugin
+F23	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+G23	Text	Step Assign : ne s'exécute que si ownerid est dans la Target
+A24	Number	2
+B24	Text	account
+C24	Text	Update
+D24	Text	Conditionnel
+E24	Text	Plugin
+F24	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+G24	Text	Aucun filtrage : toutes les colonnes · l'Update n'a lieu que sous condition
+A25	Number	2
+B25	Text	account
+C25	Text	Update
+D25	Text	Conditionnel
+E25	Text	Plugin
+F25	Text	Contoso.Plugins.Account.RollupToParent: Update of account
+G25	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account
+H25	Text	revenue
+A26	Number	2
+B26	Text	account
+C26	Text	Update
+D26	Text	Conditionnel
+E26	Text	Webhook
+F26	Text	ERP webhook: Update of account
+G26	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account
+A27	Number	2
+B27	Text	account
+C27	Text	Update
+D27	Text	Conditionnel
+E27	Text	Plugin
+F27	Text	Contoso.Plugins.Account.AuditTrail: Update of account
+G27	Text	Colonnes creditlimit écrite par Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+A28	Number	2
+B28	Text	account
+C28	Text	Update
+D28	Text	Conditionnel
+E28	Text	Workflow en arrière-plan
+F28	Text	Notify the account manager
+G28	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account
+A29	Number	2
+B29	Text	account
+C29	Text	Update
+D29	Text	Conditionnel
+E29	Text	Cloud flow
+F29	Text	Dataverse subscription 7f3c… (created by Julie Martin)
+G29	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account
+A30	Number	2
+B30	Text	account
+C30	Text	Update
+D30	Text	Conditionnel
+E30	Text	Cloud flow
+F30	Text	Key account alert
+G30	Text	Dépend du filtre revenue gt 1000000
+H30	Text	description
+A31	Number	2
+B31	Text	account
+C31	Text	Update
+D31	Text	Conditionnel
+E31	Text	Cloud flow
+F31	Text	Teams synchronization
+G31	Text	Aucun filtrage : toutes les colonnes · l'Update n'a lieu que sous condition
+H31	Text	description
+A32	Number	2
+B32	Text	account
+C32	Text	Update
+D32	Text	Conditionnel
+E32	Text	Colonne calculée
+F32	Text	Margin (new_margin)
+G32	Text	Calculée à la lecture : jamais stockée, aucun événement de pipeline.
+H32	Text	new_margin
+A33	Number	2
+B33	Text	contact
+C33	Text	Update
+D33	Text	Ne se déclenche pas
+E33	Text	Plugin
+F33	Text	Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact
+G33	Text	Step Assign : ne s'exécute que si ownerid est dans la Target
+A34	Number	2
+B34	Text	contact
+C34	Text	Update
+D34	Text	Se déclenche
+E34	Text	Plugin
+F34	Text	Contoso.Plugins.Contact.PropagateToAccount: Update of contact
+G34	Text	Colonnes modifiées : description
+H34	Text	revenue
+A35	Number	3
+B35	Text	account
+C35	Text	Update
+D35	Text	Ne se déclenche pas
+E35	Text	Règle métier
+F35	Text	Credit limit required
+G35	Text	Conditions sur d'autres colonnes
+H35	Text	creditonhold
+A36	Number	3
+B36	Text	account
+C36	Text	Update
+D36	Text	Ne se déclenche pas
+E36	Text	Plugin
+F36	Text	Contoso.Plugins.Account.ValidateVat: Update of account
+G36	Text	Aucune colonne filtrée modifiée
+A37	Number	3
+B37	Text	account
+C37	Text	Update
+D37	Text	Se déclenche
+E37	Text	Workflow temps réel
+F37	Text	Recalculate segment
+G37	Text	Colonnes modifiées : revenue · peut ajouter customertypecode à la Target (condition)
+H37	Text	customertypecode
+A38	Number	3
+B38	Text	account
+C38	Text	Update
+D38	Text	Se déclenche
+E38	Text	Plugin
+F38	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+G38	Text	Colonnes modifiées : revenue · ajoute creditlimit à la Target
+H38	Text	creditlimit
+A39	Number	3
+B39	Text	account
+C39	Text	Update
+D39	Text	Ne se déclenche pas
+E39	Text	Plugin
+F39	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+G39	Text	Step Assign : ne s'exécute que si ownerid est dans la Target
+A40	Number	3
+B40	Text	account
+C40	Text	Update
+D40	Text	Se déclenche
+E40	Text	Plugin
+F40	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+G40	Text	Aucun filtrage : toutes les colonnes
+A41	Number	3
+B41	Text	account
+C41	Text	Update
+D41	Text	Se déclenche
+E41	Text	Plugin
+F41	Text	Contoso.Plugins.Account.RollupToParent: Update of account
+G41	Text	Colonnes modifiées : revenue
+H41	Text	revenue
+A42	Number	3
+B42	Text	account
+C42	Text	Update
+D42	Text	Ne se déclenche pas
+E42	Text	Webhook
+F42	Text	ERP webhook: Update of account
+G42	Text	Aucune colonne filtrée modifiée
+A43	Number	3
+B43	Text	account
+C43	Text	Update
+D43	Text	Se déclenche
+E43	Text	Plugin
+F43	Text	Contoso.Plugins.Account.AuditTrail: Update of account
+G43	Text	Colonnes modifiées : creditlimit, revenue
+A44	Number	3
+B44	Text	account
+C44	Text	Update
+D44	Text	Ne se déclenche pas
+E44	Text	Workflow en arrière-plan
+F44	Text	Notify the account manager
+G44	Text	Hors liste de déclenchement
+A45	Number	3
+B45	Text	account
+C45	Text	Update
+D45	Text	Ne se déclenche pas
+E45	Text	Cloud flow
+F45	Text	Dataverse subscription 7f3c… (created by Julie Martin)
+G45	Text	Message ou colonnes non concernés
+A46	Number	3
+B46	Text	account
+C46	Text	Update
+D46	Text	Conditionnel
+E46	Text	Cloud flow
+F46	Text	Key account alert
+G46	Text	Dépend du filtre revenue gt 1000000
+H46	Text	description
+A47	Number	3
+B47	Text	account
+C47	Text	Update
+D47	Text	Se déclenche
+E47	Text	Cloud flow
+F47	Text	Teams synchronization
+G47	Text	Aucun filtrage : toutes les colonnes
+H47	Text	description
+A48	Number	3
+B48	Text	account
+C48	Text	Update
+D48	Text	Conditionnel
+E48	Text	Colonne calculée
+F48	Text	Margin (new_margin)
+G48	Text	Calculée à la lecture : jamais stockée, aucun événement de pipeline.
+H48	Text	new_margin
+A49	Number	3
+B49	Text	task
+C49	Text	Create
+D49	Text	Conditionnel
+E49	Text	Plugin
+F49	Text	Contoso.Plugins.Task.AssignToQueue: Create of task
+G49	Text	Le filtrage ne s'applique pas à ce message · cette vague n'a lieu que sous condition
+A50	Number	3
+B50	Text	contact
+C50	Text	Update
+D50	Text	Ne se déclenche pas
+E50	Text	Plugin
+F50	Text	Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact
+G50	Text	Step Assign : ne s'exécute que si ownerid est dans la Target
+A51	Number	3
+B51	Text	contact
+C51	Text	Update
+D51	Text	Conditionnel
+E51	Text	Plugin
+F51	Text	Contoso.Plugins.Contact.PropagateToAccount: Update of contact
+G51	Text	Colonnes description écrite par Teams synchronization
+H51	Text	revenue
+A52	Number	4
+B52	Text	account
+C52	Text	Update
+D52	Text	Conditionnel
+E52	Text	Règle métier
+F52	Text	Credit limit required
+G52	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account · peut ajouter creditonhold à la Target (condition)
+H52	Text	creditonhold
+A53	Number	4
+B53	Text	account
+C53	Text	Update
+D53	Text	Conditionnel
+E53	Text	Plugin
+F53	Text	Contoso.Plugins.Account.ValidateVat: Update of account
+G53	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account
+A54	Number	4
+B54	Text	account
+C54	Text	Update
+D54	Text	Se déclenche
+E54	Text	Workflow temps réel
+F54	Text	Recalculate segment
+G54	Text	Colonnes modifiées : revenue · peut ajouter customertypecode à la Target (condition)
+H54	Text	customertypecode
+A55	Number	4
+B55	Text	account
+C55	Text	Update
+D55	Text	Se déclenche
+E55	Text	Plugin
+F55	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+G55	Text	Colonnes modifiées : revenue · ajoute creditlimit à la Target
+H55	Text	creditlimit
+A56	Number	4
+B56	Text	account
+C56	Text	Update
+D56	Text	Ne se déclenche pas
+E56	Text	Plugin
+F56	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+G56	Text	Step Assign : ne s'exécute que si ownerid est dans la Target
+A57	Number	4
+B57	Text	account
+C57	Text	Update
+D57	Text	Se déclenche
+E57	Text	Plugin
+F57	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+G57	Text	Aucun filtrage : toutes les colonnes
+A58	Number	4
+B58	Text	account
+C58	Text	Update
+D58	Text	Se déclenche
+E58	Text	Plugin
+F58	Text	Contoso.Plugins.Account.RollupToParent: Update of account
+G58	Text	Colonnes modifiées : revenue
+H58	Text	revenue
+A59	Number	4
+B59	Text	account
+C59	Text	Update
+D59	Text	Conditionnel
+E59	Text	Webhook
+F59	Text	ERP webhook: Update of account
+G59	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account
+A60	Number	4
+B60	Text	account
+C60	Text	Update
+D60	Text	Se déclenche
+E60	Text	Plugin
+F60	Text	Contoso.Plugins.Account.AuditTrail: Update of account
+G60	Text	Colonnes modifiées : creditlimit, revenue
+A61	Number	4
+B61	Text	account
+C61	Text	Update
+D61	Text	Conditionnel
+E61	Text	Workflow en arrière-plan
+F61	Text	Notify the account manager
+G61	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account
+A62	Number	4
+B62	Text	account
+C62	Text	Update
+D62	Text	Conditionnel
+E62	Text	Cloud flow
+F62	Text	Dataverse subscription 7f3c… (created by Julie Martin)
+G62	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account
+A63	Number	4
+B63	Text	account
+C63	Text	Update
+D63	Text	Conditionnel
+E63	Text	Cloud flow
+F63	Text	Key account alert
+G63	Text	Dépend du filtre revenue gt 1000000
+H63	Text	description
+A64	Number	4
+B64	Text	account
+C64	Text	Update
+D64	Text	Se déclenche
+E64	Text	Cloud flow
+F64	Text	Teams synchronization
+G64	Text	Aucun filtrage : toutes les colonnes
+H64	Text	description
+A65	Number	4
+B65	Text	account
+C65	Text	Update
+D65	Text	Conditionnel
+E65	Text	Colonne calculée
+F65	Text	Margin (new_margin)
+G65	Text	Calculée à la lecture : jamais stockée, aucun événement de pipeline.
+H65	Text	new_margin
+A66	Number	5
+B66	Text	account
+C66	Text	Update
+D66	Text	Conditionnel
+E66	Text	Règle métier
+F66	Text	Credit limit required
+G66	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account · peut ajouter creditonhold à la Target (condition)
+H66	Text	creditonhold
+A67	Number	5
+B67	Text	account
+C67	Text	Update
+D67	Text	Conditionnel
+E67	Text	Plugin
+F67	Text	Contoso.Plugins.Account.ValidateVat: Update of account
+G67	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account
+A68	Number	5
+B68	Text	account
+C68	Text	Update
+D68	Text	Se déclenche
+E68	Text	Workflow temps réel
+F68	Text	Recalculate segment
+G68	Text	Colonnes modifiées : revenue · peut ajouter customertypecode à la Target (condition)
+H68	Text	customertypecode
+A69	Number	5
+B69	Text	account
+C69	Text	Update
+D69	Text	Se déclenche
+E69	Text	Plugin
+F69	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+G69	Text	Colonnes modifiées : revenue · ajoute creditlimit à la Target
+H69	Text	creditlimit
+A70	Number	5
+B70	Text	account
+C70	Text	Update
+D70	Text	Ne se déclenche pas
+E70	Text	Plugin
+F70	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+G70	Text	Step Assign : ne s'exécute que si ownerid est dans la Target
+A71	Number	5
+B71	Text	account
+C71	Text	Update
+D71	Text	Se déclenche
+E71	Text	Plugin
+F71	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+G71	Text	Aucun filtrage : toutes les colonnes
+A72	Number	5
+B72	Text	account
+C72	Text	Update
+D72	Text	Se déclenche
+E72	Text	Plugin
+F72	Text	Contoso.Plugins.Account.RollupToParent: Update of account
+G72	Text	Colonnes modifiées : revenue
+H72	Text	revenue
+A73	Number	5
+B73	Text	account
+C73	Text	Update
+D73	Text	Conditionnel
+E73	Text	Webhook
+F73	Text	ERP webhook: Update of account
+G73	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account
+A74	Number	5
+B74	Text	account
+C74	Text	Update
+D74	Text	Se déclenche
+E74	Text	Plugin
+F74	Text	Contoso.Plugins.Account.AuditTrail: Update of account
+G74	Text	Colonnes modifiées : creditlimit, revenue
+A75	Number	5
+B75	Text	account
+C75	Text	Update
+D75	Text	Conditionnel
+E75	Text	Workflow en arrière-plan
+F75	Text	Notify the account manager
+G75	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account
+A76	Number	5
+B76	Text	account
+C76	Text	Update
+D76	Text	Conditionnel
+E76	Text	Cloud flow
+F76	Text	Dataverse subscription 7f3c… (created by Julie Martin)
+G76	Text	Peut être déclenché par les écritures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account
+A77	Number	5
+B77	Text	account
+C77	Text	Update
+D77	Text	Conditionnel
+E77	Text	Cloud flow
+F77	Text	Key account alert
+G77	Text	Dépend du filtre revenue gt 1000000
+H77	Text	description
+A78	Number	5
+B78	Text	account
+C78	Text	Update
+D78	Text	Se déclenche
+E78	Text	Cloud flow
+F78	Text	Teams synchronization
+G78	Text	Aucun filtrage : toutes les colonnes
+H78	Text	description
+A79	Number	5
+B79	Text	account
+C79	Text	Update
+D79	Text	Conditionnel
+E79	Text	Colonne calculée
+F79	Text	Margin (new_margin)
+G79	Text	Calculée à la lecture : jamais stockée, aucun événement de pipeline.
+H79	Text	new_margin
+## Steps et images
+A1	Text	Nom
+B1	Text	Étape
+C1	Text	Mode
+D1	Text	Rang
+E1	Text	Type
+F1	Text	Assembly
+G1	Text	Version
+H1	Text	Isolation
+I1	Text	Filtrage
+J1	Text	Images
+K1	Text	Async auto delete
+L1	Text	Configuration
+M1	Text	Durée moyenne
+N1	Text	Exécutions
+O1	Text	Échecs
+A2	Text	Contoso.Plugins.Account.ValidateVat: Update of account
+B2	Text	PreOperation
+C2	Text	Sync
+D2	Number	1
+E2	Text	Contoso.Plugins.Account.ValidateVat
+F2	Text	Contoso.Plugins
+G2	Text	1.4.0.0
+H2	Text	Sandbox
+I2	Text	vatnumber
+K2	Boolean	TRUE
+M2	Text	45 ms
+N2	Number	12000
+O2	Number	30
+A3	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+B3	Text	PreOperation
+C3	Text	Sync
+D3	Number	2
+E3	Text	Contoso.Plugins.Account.CalculateCreditLimit
+F3	Text	Contoso.Plugins
+G3	Text	1.4.0.0
+H3	Text	Sandbox
+I3	Text	revenue, numberofemployees
+J3	Text	PreImage(pre: revenue, creditlimit)
+K3	Boolean	TRUE
+M3	Text	3400 ms
+N3	Number	9000
+O3	Number	12
+A4	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+B4	Text	PostOperation
+C4	Text	Sync
+D4	Number	1
+E4	Text	Contoso.Plugins.Account.ShareWithTeam
+F4	Text	Contoso.Plugins
+G4	Text	1.4.0.0
+H4	Text	Sandbox
+I4	Text	toutes les colonnes (via Assign: ownerid)
+K4	Boolean	TRUE
+A5	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+B5	Text	PostOperation
+C5	Text	Sync
+D5	Number	1
+E5	Text	Contoso.Plugins.Account.SyncToErp
+F5	Text	Contoso.Plugins
+G5	Text	1.4.0.0
+H5	Text	Sandbox
+I5	Text	toutes les colonnes
+K5	Boolean	TRUE
+M5	Text	850 ms
+N5	Number	15000
+O5	Number	1500
+A6	Text	Contoso.Plugins.Account.RollupToParent: Update of account
+B6	Text	PostOperation
+C6	Text	Sync
+D6	Number	5
+E6	Text	Contoso.Plugins.Account.RollupToParent
+F6	Text	Contoso.Plugins
+G6	Text	1.4.0.0
+H6	Text	Sandbox
+I6	Text	revenue
+K6	Boolean	TRUE
+A7	Text	ERP webhook: Update of account
+B7	Text	PostOperation
+C7	Text	Sync
+D7	Number	10
+E7	Text	ERP webhook
+G7	Text	1.4.0.0
+H7	Text	Sandbox
+I7	Text	name, accountnumber
+K7	Boolean	TRUE
+A8	Text	Contoso.Plugins.Account.LegacyScoring: Update of account
+B8	Text	PostOperation
+C8	Text	Sync
+D8	Number	20
+E8	Text	Contoso.Plugins.Account.LegacyScoring
+F8	Text	Contoso.Plugins
+G8	Text	1.4.0.0
+H8	Text	Sandbox
+I8	Text	industrycode
+K8	Boolean	TRUE
+A9	Text	Contoso.Plugins.Account.AuditTrail: Update of account
+B9	Text	PostOperation
+C9	Text	Async
+D9	Number	1
+E9	Text	Contoso.Plugins.Account.AuditTrail
+F9	Text	Contoso.Plugins
+G9	Text	1.4.0.0
+H9	Text	Sandbox
+I9	Text	creditlimit, revenue
+J9	Text	PostImage(post: *)
+K9	Boolean	FALSE
+## Flows
+A1	Text	Nom
+B1	Text	Message
+C1	Text	Filtrage
+D1	Text	Filter expression
+E1	Text	Scope
+F1	Text	Run as
+G1	Text	Abonnement confirmé
+H1	Text	Écritures
+I1	Text	Hors solution
+A2	Text	Dataverse subscription 7f3c… (created by Julie Martin)
+B2	Text	Update
+C2	Text	telephone1
+E2	Text	Utilisateur
+F2	Text	Propriétaire du flow
+G2	Boolean	TRUE
+I2	Boolean	TRUE
+A3	Text	Key account alert
+B3	Text	Update
+C3	Text	revenue [revenue gt 1000000]
+D3	Text	revenue gt 1000000
+E3	Text	Organisation
+F3	Text	Propriétaire du flow
+G3	Boolean	TRUE
+H3	Text	description
+I3	Boolean	FALSE
+A4	Text	Teams synchronization
+B4	Text	Update
+C4	Text	toutes les colonnes
+E4	Text	Organisation
+F4	Text	Propriétaire du flow
+G4	Boolean	TRUE
+H4	Text	contact: description
+I4	Boolean	FALSE

@@ -1,0 +1,212 @@
+{
+  "Reads": [
+    "revenue",
+    "industrycode",
+    "primarycontactid"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "customertypecode"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterThan",
+            "Values": [
+              "1000000"
+            ],
+            "Children": []
+          },
+          {
+            "Kind": "Compare",
+            "Column": "industrycode",
+            "Operator": "Equal",
+            "Values": [
+              "7"
+            ],
+            "Children": []
+          }
+        ]
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "account",
+      "Operation": "Assign",
+      "Columns": [
+        "ownerid"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "Null",
+            "Values": [],
+            "Children": []
+          },
+          {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "And",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Compare",
+                    "Column": "revenue",
+                    "Operator": "GreaterThan",
+                    "Values": [
+                      "1000000"
+                    ],
+                    "Children": []
+                  },
+                  {
+                    "Kind": "Compare",
+                    "Column": "industrycode",
+                    "Operator": "Equal",
+                    "Values": [
+                      "7"
+                    ],
+                    "Children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "account",
+      "Operation": "SetState",
+      "Columns": [
+        "statecode",
+        "statuscode"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "True"
+          },
+          {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "Null",
+                "Values": [],
+                "Children": []
+              }
+            ]
+          },
+          {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "And",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Compare",
+                    "Column": "revenue",
+                    "Operator": "GreaterThan",
+                    "Values": [
+                      "1000000"
+                    ],
+                    "Children": []
+                  },
+                  {
+                    "Kind": "Compare",
+                    "Column": "industrycode",
+                    "Operator": "Equal",
+                    "Values": [
+                      "7"
+                    ],
+                    "Children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "customertypecode"
+    ]
+  },
+  "Creates": {},
+  "ChildWorkflowCalls": [
+    {
+      "Item1": "11111111-2222-4333-8444-555555555555",
+      "Item2": "account",
+      "Item3": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "primarycontactid",
+            "Operator": "NotNull",
+            "Values": [],
+            "Children": []
+          },
+          {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "revenue",
+                "Operator": "GreaterThan",
+                "Values": [
+                  "1000000"
+                ],
+                "Children": []
+              },
+              {
+                "Kind": "Compare",
+                "Column": "industrycode",
+                "Operator": "Equal",
+                "Values": [
+                  "7"
+                ],
+                "Children": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "ChildWorkflows": [
+    "11111111-2222-4333-8444-555555555555"
+  ],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

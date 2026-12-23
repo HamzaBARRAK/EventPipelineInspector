@@ -1,0 +1,25 @@
+{
+  "Nodes": [
+    "PluginStep:775ffc2d44eabf60578f1a89a4442ccb:Create",
+    "PluginStep:2370a03f7eac60c84135d8b9b4baa868:Create"
+  ],
+  "Alerts": [
+    {
+      "Code": "A06",
+      "Severity": "Medium",
+      "Title": "Async jobs kept",
+      "Reason": "Contoso.Plugins.Step4_2: asynchronous step without automatic deletion of successful jobs.",
+      "Recommendation": "Enable automatic deletion to limit the asyncoperation table.",
+      "NodeKeys": [
+        "PluginStep:2370a03f7eac60c84135d8b9b4baa868:Create"
+      ],
+      "NodeIds": [
+        "2370a03f-7eac-60c8-4135-d8b9b4baa868"
+      ],
+      "Entity": "new_table4",
+      "Message": "Create",
+      "IgnoreKey": "A06:2370a03f7eac60c84135d8b9b4baa868",
+      "IsIgnored": false
+    }
+  ]
+}

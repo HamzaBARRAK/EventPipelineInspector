@@ -1,0 +1,65 @@
+{
+  "Nodes": [
+    "PluginStep:2d54c4f79b1757967435546699588630:Update",
+    "PluginStep:aa427f09a03396e50ae9f782bcfe2e99:Update",
+    "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update",
+    "PluginStep:2267b425a27c8d64732f37dd3f160f85:Update"
+  ],
+  "Alerts": [
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "Contoso.Plugins.Step0_3 writes ownerid, description, telephone1, which is part of its own trigger.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update"
+      ],
+      "NodeIds": [
+        "f7d89151-ac3d-fd9e-d129-0c1842004497"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A01:f7d89151ac3dfd9ed1290c1842004497",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A11",
+      "Severity": "High",
+      "Title": "Write conflict",
+      "Reason": "Column description is written by: Contoso.Plugins.Step0_5, Contoso.Plugins.Step0_3.",
+      "Recommendation": "Group the logic or set the order explicitly.",
+      "NodeKeys": [
+        "PluginStep:aa427f09a03396e50ae9f782bcfe2e99:Update",
+        "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update"
+      ],
+      "NodeIds": [
+        "aa427f09-a033-96e5-0ae9-f782bcfe2e99",
+        "f7d89151-ac3d-fd9e-d129-0c1842004497"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A11:aa427f09a03396e50ae9f782bcfe2e99",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A11",
+      "Severity": "High",
+      "Title": "Write conflict",
+      "Reason": "Column telephone1 is written by: Contoso.Plugins.Step0_5, Contoso.Plugins.Step0_3.",
+      "Recommendation": "Group the logic or set the order explicitly.",
+      "NodeKeys": [
+        "PluginStep:aa427f09a03396e50ae9f782bcfe2e99:Update",
+        "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update"
+      ],
+      "NodeIds": [
+        "aa427f09-a033-96e5-0ae9-f782bcfe2e99",
+        "f7d89151-ac3d-fd9e-d129-0c1842004497"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A11:aa427f09a03396e50ae9f782bcfe2e99",
+      "IsIgnored": false
+    }
+  ]
+}

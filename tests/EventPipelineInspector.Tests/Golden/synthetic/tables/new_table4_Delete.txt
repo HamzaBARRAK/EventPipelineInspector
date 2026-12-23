@@ -1,0 +1,5 @@
+Pipeline new_table4 / Delete – Synthetic
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic2  (Filtering: –)
+    0  Plugin – Microsoft.Dynamics.Step4_7  (Filtering: description)

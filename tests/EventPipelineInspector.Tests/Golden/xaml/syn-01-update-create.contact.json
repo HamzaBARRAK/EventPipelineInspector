@@ -1,0 +1,58 @@
+{
+  "Reads": [],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "description",
+        "creditonhold",
+        "industrycode"
+      ],
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "task",
+      "Operation": "Create",
+      "Columns": [
+        "subject",
+        "regardingobjectid",
+        "scheduledend",
+        "description"
+      ],
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "contact",
+      "Operation": "Update",
+      "Columns": [
+        "jobtitle"
+      ],
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "description",
+      "creditonhold",
+      "industrycode"
+    ],
+    "contact": [
+      "jobtitle"
+    ]
+  },
+  "Creates": {
+    "task": [
+      "subject",
+      "regardingobjectid",
+      "scheduledend",
+      "description"
+    ]
+  },
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

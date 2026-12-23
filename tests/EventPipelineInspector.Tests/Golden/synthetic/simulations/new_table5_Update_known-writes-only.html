@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline new_table5 / Update</title><style>
+:root{--bg:#f7f7f5;--fg:#1f2328;--muted:#656d76;--card:#fff;--line:#d8dee4;--crit:#c62828;--high:#e8590c;--med:#d4a106;--info:#5b6b7c;--tx:#eef4ff}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#9aa4ae;--card:#1f2228;--line:#30363d;--tx:#1b2433}}
+body{margin:0;padding:24px;font:14px/1.5 'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}.muted{color:var(--muted)}
+.lane{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:10px;background:var(--card)}
+.lane.tx{background:var(--tx)}.lane h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cards{display:flex;flex-wrap:wrap;gap:8px}.card{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:6px 10px;min-width:200px;max-width:340px;background:var(--card)}
+.card.Critical{border-left-color:var(--crit)}.card.High{border-left-color:var(--high)}.card.Medium{border-left-color:var(--med)}.card.Info{border-left-color:var(--info)}
+.card.off{opacity:.5}.card b{display:block}.badge{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 6px;margin:2px 2px 0 0;color:var(--muted)}
+.commit{border-top:2px dashed var(--muted);margin:14px 0;text-align:center;color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.sev{font-weight:600}.sev.Critical{color:var(--crit)}.sev.High{color:var(--high)}.sev.Medium{color:var(--med)}.sev.Info{color:var(--info)}
+@media (max-width:600px){body{padding:16px}.card{min-width:0;max-width:100%;flex:1 1 100%}}
+</style></head><body>
+<h1>Pipeline – new_table5 / Update</h1><div class="muted">Environment: Synthetic &#183; Generated on <date> by Event Pipeline Inspector 0.0.0.0</div>
+<div class="lane"><h3>PreValidation (10) – outside the transaction for a top-level call</h3><div class="cards">
+<div class="card "><b>Contoso.Plugins.Step5_4</b><span class="muted">Plugin · Rank 2</span><br><span class="badge">statuscode, ownerid, description (via Assign: ownerid)</span></div>
+</div></div>
+<div class="lane tx"><h3>PreOperation (20) – in the transaction</h3><div class="cards">
+<div class="card High"><b>Contoso.Plugins.Step5_2</b><span class="muted">Plugin · Rank 0</span><br><span class="badge">name, description</span></div>
+<div class="card "><b>Contoso.Plugins.Step5_5</b><span class="muted">Plugin · Rank 2</span><br><span class="badge">ownerid, description, revenue (via SetState: statecode, statuscode)</span></div>
+</div></div>
+<div class="commit">— Commit —</div>
+<div class="lane"><h3>Asynchronous – runs after the commit, order not guaranteed</h3><div class="cards">
+<div class="card Critical"><b>Contoso.Plugins.Step5_0</b><span class="muted">Plugin · Rank 1</span><br><span class="badge">all columns</span></div>
+</div></div>
+<h2>Alerts</h2>
+<table><tr><th>Code</th><th>Severity</th><th>Reason</th><th>Recommendation</th></tr>
+<tr><td>A01</td><td class="sev Critical">Critical</td><td>Contoso.Plugins.Step5_0 writes statuscode, description, revenue, telephone1, which is part of its own trigger.</td><td>Add filtering attributes, test context.Depth, compare with the PreImage before writing.</td></tr>
+<tr><td>A02</td><td class="sev High">High</td><td>Contoso.Plugins.Step5_0 (PreOperation) runs on every Update, whatever the modified columns.</td><td>Limit to the columns really read by the plugin.</td></tr>
+<tr><td>A11</td><td class="sev High">High</td><td>Column telephone1 is written by: Contoso.Plugins.Step5_2, Contoso.Plugins.Step5_0.</td><td>Group the logic or set the order explicitly.</td></tr>
+<tr><td>A06</td><td class="sev Medium">Medium</td><td>Contoso.Plugins.Step5_0: asynchronous step without automatic deletion of successful jobs.</td><td>Enable automatic deletion to limit the asyncoperation table.</td></tr>
+</table>
+<h2>Simulation</h2><p>Modified columns: description, name<br>5 elements triggered including 3 synchronous &#183; estimated synchronous time 0 ms (3 without statistics)</p>
+<h3>Wave 1 – new_table5 / Update (description, name)</h3><table>
+<tr><td>Triggered</td><td>Contoso.Plugins.Step5_2</td><td>Modified columns: name, description &#183; adds ownerid, telephone1 to the Target</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Step5_0</td><td>No filtering: every column</td></tr>
+<tr><td>Not triggered</td><td>Contoso.Plugins.Step5_4</td><td>Assign step: runs only when ownerid is in the Target</td></tr>
+<tr><td>Not triggered</td><td>Contoso.Plugins.Step5_5</td><td>SetState step: runs only when statecode, statuscode is in the Target</td></tr>
+</table>
+<h3>Wave 2 – new_table5 / Update (description, revenue, statuscode, telephone1)</h3><table>
+<tr><td>Triggered</td><td>Contoso.Plugins.Step5_2</td><td>Modified columns: description &#183; adds ownerid to the Target</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Step5_5</td><td>Modified columns: statuscode</td></tr>
+<tr><td>Triggered</td><td>Contoso.Plugins.Step5_0</td><td>No filtering: every column</td></tr>
+<tr><td>Not triggered</td><td>Contoso.Plugins.Step5_4</td><td>Assign step: runs only when ownerid is in the Target</td></tr>
+</table>
+<p class="muted">Loop: new_table5 / Update is triggered again with the same columns (statuscode, description, revenue, telephone1).</p>
+<p class="muted">Columns written by plugins are unknown unless declared in the annotations file or detected in the assembly. Contoso.Plugins.Step5_2, Contoso.Plugins.Step5_0, Contoso.Plugins.Step5_5</p>
+</body></html>

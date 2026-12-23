@@ -1,0 +1,12 @@
+Pipeline new_table1 / Update – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    2  Plugin – Contoso.Plugins.Step1_1  (Filtering: revenue, telephone1)
+
+[PreOperation (20) – in the transaction]
+    2  Plugin – Contoso.Plugins.Step1_0  (Filtering: statuscode, description, revenue, telephone1)
+
+Alerts:
+  A11 (High) Column name is written by: Contoso.Plugins.Step1_1, Contoso.Plugins.Step1_0.
+
+Simulation (description, name, ownerid): 1 elements triggered including 1 synchronous · estimated synchronous time 0 ms (1 without statistics)

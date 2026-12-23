@@ -1,0 +1,6 @@
+Pipeline new_table3 / SetState – Synthetic
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Contoso.Plugins.Step3_2  (Filtering: telephone1)
+
+Simulation (): 13 elements triggered including 6 synchronous · estimated synchronous time 0 ms (6 without statistics)

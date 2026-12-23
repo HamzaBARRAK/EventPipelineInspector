@@ -1,0 +1,10 @@
+Pipeline new_table5 / Delete – Synthetic
+
+[PreOperation (20) – in the transaction]
+    2  Plugin – Contoso.Plugins.Step5_1  (Filtering: name, statuscode, ownerid)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic2  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    1  Real-time workflow – Contoso.Plugins.Step5_3  (Filtering: –)

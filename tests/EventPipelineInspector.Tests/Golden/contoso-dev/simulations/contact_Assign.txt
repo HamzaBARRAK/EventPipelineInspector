@@ -1,0 +1,6 @@
+Pipeline contact / Assign – contoso-demo
+
+[PostOperation (40) – in the transaction]
+    1  Plugin – Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact  (Filtering: –)
+
+Simulation (): 1 elements triggered including 1 synchronous · estimated synchronous time 0 ms (1 without statistics)

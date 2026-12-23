@@ -1,0 +1,88 @@
+{
+  "Request": {
+    "Entity": "new_table1",
+    "Message": "Update",
+    "ChangedColumns": [
+      "name"
+    ],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "new_table1",
+      "Message": "Update",
+      "ChangedColumns": [
+        "name"
+      ],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "new_table1",
+        "Message": "Update",
+        "Columns": [
+          "name"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:3a9f374c557963d48007ddde4a5d9bc5:Update",
+            "NodeName": "Contoso.Plugins.Step1_1",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table1",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "No filtered column modified",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "ownerid",
+              "revenue"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:0d6773da917ef906482bb626a694ee37:Update",
+            "NodeName": "Contoso.Plugins.Step1_0",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "new_table1",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "No filtered column modified",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "statuscode",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": []
+  },
+  "Alerts": []
+}

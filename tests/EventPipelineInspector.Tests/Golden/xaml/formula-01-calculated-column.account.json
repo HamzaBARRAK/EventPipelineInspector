@@ -1,0 +1,26 @@
+{
+  "Reads": [
+    "revenue",
+    "numberofemployees"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "new_revenueperemployee"
+      ],
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {},
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [
+    "new_revenueperemployee"
+  ],
+  "ParseFailed": false
+}

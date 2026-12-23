@@ -1,0 +1,7 @@
+Pipeline new_table3 / Delete – Synthetic
+
+[PreOperation (20) – in the transaction]
+    2  Plugin – Microsoft.Dynamics.Step3_7  (Filtering: statuscode, description)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic2  (Filtering: –)

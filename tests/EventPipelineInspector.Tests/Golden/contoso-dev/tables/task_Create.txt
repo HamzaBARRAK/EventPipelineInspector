@@ -1,0 +1,4 @@
+Pipeline task / Create – contoso-demo
+
+[PostOperation (40) – in the transaction]
+    1  Plugin – Contoso.Plugins.Task.AssignToQueue: Create of task  (Filtering: –)

@@ -1,0 +1,19 @@
+Pipeline account / Create – contoso-prod
+
+[PreOperation (20) – in the transaction]
+    1  Plugin – Contoso.Plugins.Account.ValidateVat: Create of account  (Filtering: –)
+
+[PostOperation (40) – in the transaction]
+    1  Plugin – Contoso.Plugins.Account.CreateWelcomeTask: Create of account  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    1  Background workflow – Notify the account manager  (Filtering: –)
+
+[Informational (calculated columns, rollups, duplicate detection, SLA, routing)]
+    0  Calculated column – Margin (new_margin)  (Filtering: –)
+
+Alerts:
+  A09 (High) Notify the account manager runs as Paul Durand, a disabled or deleted user.
+  A14 (Info) Notify the account manager: classic background workflow.
+
+Simulation (): 4 elements triggered including 3 synchronous · estimated synchronous time 0 ms (3 without statistics)

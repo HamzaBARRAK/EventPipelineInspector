@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline account / Update</title><style>
+:root{--bg:#f7f7f5;--fg:#1f2328;--muted:#656d76;--card:#fff;--line:#d8dee4;--crit:#c62828;--high:#e8590c;--med:#d4a106;--info:#5b6b7c;--tx:#eef4ff}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#9aa4ae;--card:#1f2228;--line:#30363d;--tx:#1b2433}}
+body{margin:0;padding:24px;font:14px/1.5 'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}.muted{color:var(--muted)}
+.lane{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:10px;background:var(--card)}
+.lane.tx{background:var(--tx)}.lane h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cards{display:flex;flex-wrap:wrap;gap:8px}.card{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:6px 10px;min-width:200px;max-width:340px;background:var(--card)}
+.card.Critical{border-left-color:var(--crit)}.card.High{border-left-color:var(--high)}.card.Medium{border-left-color:var(--med)}.card.Info{border-left-color:var(--info)}
+.card.off{opacity:.5}.card b{display:block}.badge{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 6px;margin:2px 2px 0 0;color:var(--muted)}
+.commit{border-top:2px dashed var(--muted);margin:14px 0;text-align:center;color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.sev{font-weight:600}.sev.Critical{color:var(--crit)}.sev.High{color:var(--high)}.sev.Medium{color:var(--med)}.sev.Info{color:var(--info)}
+@media (max-width:600px){body{padding:16px}.card{min-width:0;max-width:100%;flex:1 1 100%}}
+</style></head><body>
+<h1>Pipeline – account / Update</h1><div class="muted">Environment: contoso-demo &#183; Generated on <date> by Event Pipeline Inspector 0.0.0.0</div>
+<div class="lane"><h3>Server-side declarative logic (entity-scope business rules)</h3><div class="cards">
+<div class="card "><b>Credit limit required</b><span class="muted">Business rule · Rank 0</span><br><span class="badge">creditlimit, customertypecode</span></div>
+</div></div>
+<div class="lane tx"><h3>PreOperation (20) – in the transaction</h3><div class="cards">
+<div class="card Medium"><b>Contoso.Plugins.Account.ValidateVat: Update of account</b><span class="muted">Plugin · Rank 1</span><br><span class="badge">vatnumber</span><span class="badge">managed</span><span class="badge">non deterministic order</span></div>
+<div class="card Medium"><b>Recalculate segment</b><span class="muted">Real-time workflow · Rank 1</span><br><span class="badge">revenue</span><span class="badge">non deterministic order</span></div>
+<div class="card High"><b>Contoso.Plugins.Account.CalculateCreditLimit: Update of account</b><span class="muted">Plugin · Rank 2</span><br><span class="badge">revenue, numberofemployees</span><span class="badge">PreImage(pre: revenue, creditlimit)</span><span class="badge">managed</span></div>
+</div></div>
+<div class="lane tx"><h3>PostOperation (40) – in the transaction</h3><div class="cards">
+<div class="card "><b>Contoso.Plugins.Account.ShareWithTeam: Assign of account</b><span class="muted">Plugin · Rank 1</span><br><span class="badge">all columns (via Assign: ownerid)</span></div>
+<div class="card High"><b>Contoso.Plugins.Account.SyncToErp: Update of account</b><span class="muted">Plugin · Rank 1</span><br><span class="badge">all columns</span></div>
+<div class="card Critical"><b>Contoso.Plugins.Account.RollupToParent: Update of account</b><span class="muted">Plugin · Rank 5</span><br><span class="badge">revenue</span></div>
+<div class="card High"><b>ERP webhook: Update of account</b><span class="muted">Webhook · Rank 10</span><br><span class="badge">name, accountnumber</span></div>
+<div class="card Info off"><b>Contoso.Plugins.Account.LegacyScoring: Update of account</b><span class="muted">Plugin · Rank 20</span><br><span class="badge">industrycode</span><span class="badge">managed</span></div>
+</div></div>
+<div class="commit">— Commit —</div>
+<div class="lane"><h3>Asynchronous – runs after the commit, order not guaranteed</h3><div class="cards">
+<div class="card Medium"><b>Contoso.Plugins.Account.AuditTrail: Update of account</b><span class="muted">Plugin · Rank 1</span><br><span class="badge">creditlimit, revenue</span><span class="badge">PostImage(post: *)</span></div>
+<div class="card High"><b>Notify the account manager</b><span class="muted">Background workflow · Rank 1</span><br><span class="badge">ownerid</span><span class="badge">Paul Durand</span></div>
+<div class="card "><b>Dataverse subscription 7f3c… (created by Julie Martin)</b><span class="muted">Cloud flow · Rank 1</span><br><span class="badge">telephone1</span></div>
+<div class="card "><b>Key account alert</b><span class="muted">Cloud flow · Rank 1</span><br><span class="badge">revenue [revenue gt 1000000]</span></div>
+<div class="card Medium"><b>Teams synchronization</b><span class="muted">Cloud flow · Rank 1</span><br><span class="badge">all columns</span></div>
+</div></div>
+<div class="lane"><h3>Informational (calculated columns, rollups, duplicate detection, SLA, routing)</h3><div class="cards">
+<div class="card "><b>Margin (new_margin)</b><span class="muted">Calculated column · Rank 0</span><br><span class="badge">–</span></div>
+</div></div>
+<div class="lane"><h3>Client side (form JavaScript, form-scope business rules)</h3><div class="cards">
+<div class="card "><b>Contoso.Account.onRevenueChange</b><span class="muted">Form script · Rank 0</span><br><span class="badge">revenue</span></div>
+</div></div>
+<h2>Alerts</h2>
+<table><tr><th>Code</th><th>Severity</th><th>Reason</th><th>Recommendation</th></tr>
+<tr><td>A01</td><td class="sev Critical">Critical</td><td>Contoso.Plugins.Account.RollupToParent: Update of account writes revenue, which is part of its own trigger.</td><td>Add filtering attributes, test context.Depth, compare with the PreImage before writing.</td></tr>
+<tr><td>A02</td><td class="sev High">High</td><td>Contoso.Plugins.Account.SyncToErp: Update of account (PostOperation) runs on every Update, whatever the modified columns.</td><td>Limit to the columns really read by the plugin.</td></tr>
+<tr><td>A04</td><td class="sev High">High</td><td>Contoso.Plugins.Account.CalculateCreditLimit: Update of account: average 3400 ms (threshold 2000 ms).</td><td>Move to asynchronous or lighten the logic; the sandbox stops after 2 minutes.</td></tr>
+<tr><td>A05</td><td class="sev High">High</td><td>Contoso.Plugins.Account.SyncToErp: Update of account: 10 % failures (1500 / 15000).</td><td>Check the Plugin Trace Log.</td></tr>
+<tr><td>A08</td><td class="sev High">High</td><td>ERP webhook: Update of account: synchronous call to Webhook https://erp.contoso.com/hooks/account inside the transaction.</td><td>Move to asynchronous to take the call out of the transaction.</td></tr>
+<tr><td>A09</td><td class="sev High">High</td><td>Notify the account manager runs as Paul Durand, a disabled or deleted user.</td><td>Replace with an active application user.</td></tr>
+<tr><td>A03</td><td class="sev Medium">Medium</td><td>Same rank in PreOperation (rank 1): Contoso.Plugins.Account.ValidateVat: Update of account, Recalculate segment.</td><td>Set distinct ranks for a deterministic order.</td></tr>
+<tr><td>A06</td><td class="sev Medium">Medium</td><td>Contoso.Plugins.Account.AuditTrail: Update of account: asynchronous step without automatic deletion of successful jobs.</td><td>Enable automatic deletion to limit the asyncoperation table.</td></tr>
+<tr><td>A07</td><td class="sev Medium">Medium</td><td>Contoso.Plugins.Account.AuditTrail: Update of account: PostImage &quot;post&quot; contains every column.</td><td>List only the useful columns.</td></tr>
+<tr><td>A10</td><td class="sev Medium">Medium</td><td>Teams synchronization: organization-wide flow on Update without filtering columns nor filter expression.</td><td>Add trigger columns or a filter condition.</td></tr>
+<tr><td>A14</td><td class="sev Info">Info</td><td>Notify the account manager: classic background workflow.</td><td>Consider a migration to Power Automate or an asynchronous plugin.</td></tr>
+<tr><td>A15</td><td class="sev Info">Info</td><td>Contoso.Plugins.Account.LegacyScoring: Update of account is disabled but still in: Contoso Core.</td><td>Clean up or document the reason.</td></tr>
+</table>
+</body></html>

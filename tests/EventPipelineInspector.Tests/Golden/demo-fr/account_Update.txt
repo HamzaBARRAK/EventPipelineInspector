@@ -1,0 +1,45 @@
+Pipeline account / Update – contoso-demo
+
+[Logique serveur déclarative (règles métier de portée Entité)]
+    0  Règle métier – Credit limit required  (Filtrage: creditlimit, customertypecode)
+
+[PreOperation (20) – dans la transaction]
+    1  Plugin – Contoso.Plugins.Account.ValidateVat: Update of account  (Filtrage: vatnumber)
+    1  Workflow temps réel – Recalculate segment  (Filtrage: revenue)
+    2  Plugin – Contoso.Plugins.Account.CalculateCreditLimit: Update of account  (Filtrage: revenue, numberofemployees)
+
+[PostOperation (40) – dans la transaction]
+    1  Plugin – Contoso.Plugins.Account.ShareWithTeam: Assign of account  (Filtrage: toutes les colonnes (via Assign: ownerid))
+    1  Plugin – Contoso.Plugins.Account.SyncToErp: Update of account  (Filtrage: toutes les colonnes)
+    5  Plugin – Contoso.Plugins.Account.RollupToParent: Update of account  (Filtrage: revenue)
+   10  Webhook – ERP webhook: Update of account  (Filtrage: name, accountnumber)
+   20  Plugin – Contoso.Plugins.Account.LegacyScoring: Update of account  (Filtrage: industrycode) [Désactivé]
+
+[Asynchrone – exécuté après le commit, ordre non garanti]
+    1  Plugin – Contoso.Plugins.Account.AuditTrail: Update of account  (Filtrage: creditlimit, revenue)
+    1  Workflow en arrière-plan – Notify the account manager  (Filtrage: ownerid)
+    1  Cloud flow – Dataverse subscription 7f3c… (created by Julie Martin)  (Filtrage: telephone1)
+    1  Cloud flow – Key account alert  (Filtrage: revenue [revenue gt 1000000])
+    1  Cloud flow – Teams synchronization  (Filtrage: toutes les colonnes)
+
+[Informatif (colonnes calculées, cumulatives, doublons, SLA, acheminement)]
+    0  Colonne calculée – Margin (new_margin)  (Filtrage: –)
+
+[Côté client (JavaScript de formulaire, règles métier de formulaire)]
+    0  Script de formulaire – Contoso.Account.onRevenueChange  (Filtrage: revenue)
+
+Alertes:
+  A01 (Critique) Contoso.Plugins.Account.RollupToParent: Update of account écrit revenue, qui fait partie de son propre déclencheur.
+  A02 (Élevée) Contoso.Plugins.Account.SyncToErp: Update of account (PostOperation) s'exécute à chaque Update, quelles que soient les colonnes modifiées.
+  A04 (Élevée) Contoso.Plugins.Account.CalculateCreditLimit: Update of account : moyenne 3400 ms (seuil 2000 ms).
+  A05 (Élevée) Contoso.Plugins.Account.SyncToErp: Update of account : 10 % d'échecs (1500 / 15000).
+  A08 (Élevée) ERP webhook: Update of account : appel synchrone vers Webhook https://erp.contoso.com/hooks/account dans la transaction.
+  A09 (Élevée) Notify the account manager s'exécute sous Paul Durand, utilisateur désactivé ou supprimé.
+  A03 (Moyenne) Rang en double en PreOperation (rang 1) : Contoso.Plugins.Account.ValidateVat: Update of account, Recalculate segment.
+  A06 (Moyenne) Contoso.Plugins.Account.AuditTrail: Update of account : step asynchrone sans suppression automatique des jobs réussis.
+  A07 (Moyenne) Contoso.Plugins.Account.AuditTrail: Update of account : PostImage « post » contient toutes les colonnes.
+  A10 (Moyenne) Teams synchronization : flow de portée Organisation sur Update sans colonnes de déclenchement ni filtre.
+  A14 (Info) Notify the account manager : workflow classique en arrière-plan.
+  A15 (Info) Contoso.Plugins.Account.LegacyScoring: Update of account est désactivé mais toujours présent dans : Contoso Core.
+
+Simulation (name): 49 éléments déclenchés dont 30 synchrones · temps synchrone estimé 17985 ms (7 sans statistiques)

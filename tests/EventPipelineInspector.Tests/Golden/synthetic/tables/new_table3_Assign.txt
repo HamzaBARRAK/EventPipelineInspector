@@ -1,0 +1,8 @@
+Pipeline new_table3 / Assign – Synthetic
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: – (via Update: ownerid))
+    0  Plugin – Microsoft.Dynamics.Generic3  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    1  Plugin – Contoso.Plugins.Step3_5  (Filtering: –) [Disabled]

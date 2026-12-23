@@ -1,0 +1,192 @@
+{
+  "Nodes": [
+    "BusinessRule:00000012000000000000000000000001:Update",
+    "PluginStep:00000001000000000000000000000001:Update",
+    "RealtimeWorkflow:00000002000000000000000000000001:Update",
+    "PluginStep:00000003000000000000000000000001:Update",
+    "PluginStep:00000009000000000000000000000001:Update",
+    "PluginStep:00000004000000000000000000000001:Update",
+    "PluginStep:00000005000000000000000000000001:Update",
+    "Webhook:00000006000000000000000000000001:Update",
+    "PluginStep:00000007000000000000000000000001:Update",
+    "BackgroundWorkflow:0000000d000000000000000000000001:Update",
+    "CloudFlow:00000011000000000000000000000001:Update",
+    "CloudFlow:00000010000000000000000000000001:Update",
+    "CalculatedColumn:a3f326e5444d5a6a2ee6357b61ed8302:Update",
+    "FormScript:00000013000000000000000000000001:Update"
+  ],
+  "Alerts": [
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "Contoso.Plugins.Account.RollupToParent: Update of account writes revenue, which is part of its own trigger.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "PluginStep:00000005000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "00000005-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A01:00000005000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A02",
+      "Severity": "High",
+      "Title": "Update step without filtering",
+      "Reason": "Contoso.Plugins.Account.SyncToErp: Update of account (PostOperation) runs on every Update, whatever the modified columns.",
+      "Recommendation": "Limit to the columns really read by the plugin.",
+      "NodeKeys": [
+        "PluginStep:00000004000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "00000004-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A02:00000004000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A04",
+      "Severity": "High",
+      "Title": "Slow synchronous plugin",
+      "Reason": "Contoso.Plugins.Account.CalculateCreditLimit: Update of account: average 3400 ms (threshold 2000 ms).",
+      "Recommendation": "Move to asynchronous or lighten the logic; the sandbox stops after 2 minutes.",
+      "NodeKeys": [
+        "PluginStep:00000003000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "00000003-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A04:00000003000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A05",
+      "Severity": "High",
+      "Title": "High failure rate",
+      "Reason": "Contoso.Plugins.Account.SyncToErp: Update of account: 10 % failures (1500 / 15000).",
+      "Recommendation": "Check the Plugin Trace Log.",
+      "NodeKeys": [
+        "PluginStep:00000004000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "00000004-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A05:00000004000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A08",
+      "Severity": "High",
+      "Title": "Synchronous external call",
+      "Reason": "ERP webhook: Update of account: synchronous call to Webhook https://erp.contoso.com/hooks/account inside the transaction.",
+      "Recommendation": "Move to asynchronous to take the call out of the transaction.",
+      "NodeKeys": [
+        "Webhook:00000006000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "00000006-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A08:00000006000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A09",
+      "Severity": "High",
+      "Title": "Invalid impersonation",
+      "Reason": "Notify the account manager runs as Paul Durand, a disabled or deleted user.",
+      "Recommendation": "Replace with an active application user.",
+      "NodeKeys": [
+        "BackgroundWorkflow:0000000d000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "0000000d-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A09:0000000d000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A03",
+      "Severity": "Medium",
+      "Title": "Duplicate rank",
+      "Reason": "Same rank in PreOperation (rank 1): Contoso.Plugins.Account.ValidateVat: Update of account, Recalculate segment.",
+      "Recommendation": "Set distinct ranks for a deterministic order.",
+      "NodeKeys": [
+        "PluginStep:00000001000000000000000000000001:Update",
+        "RealtimeWorkflow:00000002000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "00000001-0000-0000-0000-000000000001",
+        "00000002-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A03:00000001000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A06",
+      "Severity": "Medium",
+      "Title": "Async jobs kept",
+      "Reason": "Contoso.Plugins.Account.AuditTrail: Update of account: asynchronous step without automatic deletion of successful jobs.",
+      "Recommendation": "Enable automatic deletion to limit the asyncoperation table.",
+      "NodeKeys": [
+        "PluginStep:00000007000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "00000007-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A06:00000007000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A07",
+      "Severity": "Medium",
+      "Title": "Full image",
+      "Reason": "Contoso.Plugins.Account.AuditTrail: Update of account: PostImage \"post\" contains every column.",
+      "Recommendation": "List only the useful columns.",
+      "NodeKeys": [
+        "PluginStep:00000007000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "00000007-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A07:00000007000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A14",
+      "Severity": "Info",
+      "Title": "Classic workflow",
+      "Reason": "Notify the account manager: classic background workflow.",
+      "Recommendation": "Consider a migration to Power Automate or an asynchronous plugin.",
+      "NodeKeys": [
+        "BackgroundWorkflow:0000000d000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "0000000d-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A14:0000000d000000000000000000000001",
+      "IsIgnored": false
+    }
+  ]
+}

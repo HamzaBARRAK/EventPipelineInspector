@@ -1,0 +1,47 @@
+{
+  "Nodes": [
+    "BusinessRule:00000012000000000000000000000001:Assign",
+    "PluginStep:00000009000000000000000000000001:Assign",
+    "PluginStep:00000004000000000000000000000001:Assign",
+    "BackgroundWorkflow:0000000d000000000000000000000001:Assign",
+    "CloudFlow:0000000f000000000000000000000001:Assign",
+    "CalculatedColumn:a3f326e5444d5a6a2ee6357b61ed8302:Assign",
+    "FormScript:00000013000000000000000000000001:Assign"
+  ],
+  "Alerts": [
+    {
+      "Code": "A05",
+      "Severity": "High",
+      "Title": "High failure rate",
+      "Reason": "Contoso.Plugins.Account.SyncToErp: Update of account: 10 % failures (1500 / 15000).",
+      "Recommendation": "Check the Plugin Trace Log.",
+      "NodeKeys": [
+        "PluginStep:00000004000000000000000000000001:Assign"
+      ],
+      "NodeIds": [
+        "00000004-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Assign",
+      "IgnoreKey": "A05:00000004000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A09",
+      "Severity": "High",
+      "Title": "Invalid impersonation",
+      "Reason": "Notify the account manager runs as Paul Durand, a disabled or deleted user.",
+      "Recommendation": "Replace with an active application user.",
+      "NodeKeys": [
+        "BackgroundWorkflow:0000000d000000000000000000000001:Assign"
+      ],
+      "NodeIds": [
+        "0000000d-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Assign",
+      "IgnoreKey": "A09:0000000d000000000000000000000001",
+      "IsIgnored": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Pipeline new_table3 / SetState – Synthetic
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Contoso.Plugins.Step3_2  (Filtering: telephone1)
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: – (via Update: statecode, statuscode))
+    0  Plugin – Microsoft.Dynamics.Generic4  (Filtering: –)

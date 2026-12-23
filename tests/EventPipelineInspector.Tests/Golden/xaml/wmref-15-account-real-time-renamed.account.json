@@ -1,0 +1,27 @@
+{
+  "Reads": [
+    "name"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "description"
+      ],
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "description"
+    ]
+  },
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

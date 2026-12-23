@@ -1,0 +1,34 @@
+{
+  "SourceName": "contoso-prod",
+  "TargetName": "contoso-demo",
+  "Differences": [
+    {
+      "Kind": "OnlyInTarget",
+      "Entity": "account",
+      "Message": "Update",
+      "ElementKind": "CloudFlow",
+      "Name": "Teams synchronization",
+      "SourceValue": "",
+      "TargetValue": "PostOperation #1 Async"
+    },
+    {
+      "Kind": "Rank",
+      "Entity": "account",
+      "Message": "Update",
+      "ElementKind": "PluginStep",
+      "Name": "Contoso.Plugins.Account.SyncToErp: Update of account",
+      "SourceValue": "3",
+      "TargetValue": "1"
+    },
+    {
+      "Kind": "Filtering",
+      "Entity": "account",
+      "Message": "Update",
+      "ElementKind": "PluginStep",
+      "Name": "Contoso.Plugins.Account.ValidateVat: Update of account",
+      "SourceValue": "name,vatnumber",
+      "TargetValue": "vatnumber"
+    }
+  ],
+  "Compared": 20
+}

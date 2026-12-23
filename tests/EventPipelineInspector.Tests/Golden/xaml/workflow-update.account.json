@@ -1,0 +1,65 @@
+{
+  "Reads": [
+    "revenue"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "customertypecode",
+        "creditonhold"
+      ],
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "contact",
+      "Operation": "Update",
+      "Columns": [
+        "description"
+      ],
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "task",
+      "Operation": "Create",
+      "Columns": [
+        "subject"
+      ],
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "customertypecode",
+      "creditonhold"
+    ],
+    "contact": [
+      "description"
+    ]
+  },
+  "Creates": {
+    "task": [
+      "subject"
+    ]
+  },
+  "ChildWorkflowCalls": [
+    {
+      "Item1": "b0a1c2d3-0000-4000-8000-123456789abc",
+      "Item2": "account"
+    }
+  ],
+  "ChildWorkflows": [
+    "b0a1c2d3-0000-4000-8000-123456789abc"
+  ],
+  "CustomActivityCalls": [
+    {
+      "Item1": "Contoso.Workflows.ComputeScore"
+    }
+  ],
+  "CustomActivities": [
+    "Contoso.Workflows.ComputeScore"
+  ],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

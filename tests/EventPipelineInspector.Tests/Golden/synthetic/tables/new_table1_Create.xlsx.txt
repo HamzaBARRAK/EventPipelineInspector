@@ -1,0 +1,146 @@
+## Timeline
+A1	Text	Environment: Synthetic · Generated on <date> by Event Pipeline Inspector 0.0.0.0
+A3	Text	Lane
+B3	Text	Stage
+C3	Text	Rank
+D3	Text	Type
+E3	Text	Name
+F3	Text	Mode
+G3	Text	Filtering
+H3	Text	Run as
+I3	Text	Writes
+J3	Text	State
+K3	Text	Managed
+L3	Text	Solutions
+M3	Text	Avg duration
+A4	Text	PreOperation (20) – in the transaction
+B4	Text	PreOperation
+C4	Number	2
+D4	Text	Plugin
+E4	Text	Microsoft.Dynamics.Step1_7
+F4	Text	Sync
+G4	Text	statuscode, ownerid, description, telephone1
+I4	Text	unknown (plugin code)
+J4	Text	Active
+K4	Boolean	FALSE
+A5	Text	PostOperation (40) – in the transaction
+B5	Text	PreOperation
+C5	Number	0
+D5	Text	Plugin
+E5	Text	Contoso.Plugins.Step1_5
+F5	Text	Sync
+G5	Text	name, description, telephone1
+I5	Text	ownerid
+J5	Text	Active
+K5	Boolean	FALSE
+A6	Text	PostOperation (40) – in the transaction
+B6	Text	0
+C6	Number	0
+D6	Text	Plugin
+E6	Text	Microsoft.Dynamics.Generic0
+F6	Text	Sync
+G6	Text	–
+I6	Text	unknown (plugin code)
+J6	Text	Active
+K6	Boolean	FALSE
+A7	Text	PostOperation (40) – in the transaction
+B7	Text	0
+C7	Number	0
+D7	Text	Plugin
+E7	Text	Microsoft.Dynamics.Generic5
+F7	Text	Sync
+G7	Text	–
+I7	Text	unknown (plugin code)
+J7	Text	Active
+K7	Boolean	FALSE
+A8	Text	Asynchronous – runs after the commit, order not guaranteed
+B8	Text	PreOperation
+C8	Number	2
+D8	Text	Plugin
+E8	Text	Microsoft.Dynamics.Step1_6
+F8	Text	Async
+G8	Text	–
+I8	Text	unknown (plugin code)
+J8	Text	Active
+K8	Boolean	FALSE
+## Alerts
+A1	Text	Code
+B1	Text	Severity
+C1	Text	Rule
+D1	Text	Reason
+E1	Text	Recommendation
+F1	Text	Ignored
+A2	Text	A03
+B2	Text	Medium
+C2	Text	Duplicate rank
+D2	Text	Same rank in PostOperation (rank 0): Microsoft.Dynamics.Generic0, Microsoft.Dynamics.Generic5.
+E2	Text	Set distinct ranks for a deterministic order.
+F2	Boolean	FALSE
+A3	Text	A06
+B3	Text	Medium
+C3	Text	Async jobs kept
+D3	Text	Microsoft.Dynamics.Step1_6: asynchronous step without automatic deletion of successful jobs.
+E3	Text	Enable automatic deletion to limit the asyncoperation table.
+F3	Boolean	FALSE
+## Simulation
+## Steps and images
+A1	Text	Name
+B1	Text	Stage
+C1	Text	Mode
+D1	Text	Rank
+E1	Text	Type
+F1	Text	Assembly
+G1	Text	Version
+H1	Text	Isolation
+I1	Text	Filtering
+J1	Text	Images
+K1	Text	Async auto delete
+L1	Text	Configuration
+M1	Text	Avg duration
+N1	Text	Executions
+O1	Text	Failures
+A2	Text	Microsoft.Dynamics.Step1_7
+B2	Text	PreOperation
+C2	Text	Sync
+D2	Number	2
+E2	Text	Microsoft.Dynamics.Plugin
+I2	Text	statuscode, ownerid, description, telephone1
+K2	Boolean	FALSE
+A3	Text	Contoso.Plugins.Step1_5
+B3	Text	PreOperation
+C3	Text	Sync
+D3	Number	0
+E3	Text	Contoso.Plugins.Step5
+I3	Text	name, description, telephone1
+K3	Boolean	FALSE
+A4	Text	Microsoft.Dynamics.Generic0
+B4	Text	0
+C4	Text	Sync
+D4	Number	0
+E4	Text	Microsoft.Dynamics.Generic
+I4	Text	–
+K4	Boolean	FALSE
+A5	Text	Microsoft.Dynamics.Generic5
+B5	Text	0
+C5	Text	Sync
+D5	Number	0
+E5	Text	Microsoft.Dynamics.Generic
+I5	Text	–
+K5	Boolean	FALSE
+A6	Text	Microsoft.Dynamics.Step1_6
+B6	Text	PreOperation
+C6	Text	Async
+D6	Number	2
+E6	Text	Microsoft.Dynamics.Plugin
+I6	Text	–
+K6	Boolean	FALSE
+## Flows
+A1	Text	Name
+B1	Text	Message
+C1	Text	Filtering
+D1	Text	Filter expression
+E1	Text	Scope
+F1	Text	Run as
+G1	Text	Subscription confirmed
+H1	Text	Writes
+I1	Text	Outside solution

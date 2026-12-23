@@ -1,0 +1,185 @@
+## Timeline
+A1	Text	Environment: Synthetic · Generated on <date> by Event Pipeline Inspector 0.0.0.0
+A3	Text	Lane
+B3	Text	Stage
+C3	Text	Rank
+D3	Text	Type
+E3	Text	Name
+F3	Text	Mode
+G3	Text	Filtering
+H3	Text	Run as
+I3	Text	Writes
+J3	Text	State
+K3	Text	Managed
+L3	Text	Solutions
+M3	Text	Avg duration
+A4	Text	PreValidation (10) – outside the transaction for a top-level call
+B4	Text	PreOperation
+C4	Number	2
+D4	Text	Plugin
+E4	Text	Contoso.Plugins.Step3_1
+F4	Text	Sync
+G4	Text	revenue, telephone1
+I4	Text	ownerid
+J4	Text	Active
+K4	Boolean	FALSE
+A5	Text	PreValidation (10) – outside the transaction for a top-level call
+B5	Text	PreOperation
+C5	Number	2
+D5	Text	Plugin
+E5	Text	Microsoft.Dynamics.Step3_6
+F5	Text	Sync
+G5	Text	description
+I5	Text	unknown (plugin code)
+J5	Text	Active
+K5	Boolean	FALSE
+A6	Text	PreOperation (20) – in the transaction
+B6	Text	PreOperation
+C6	Number	1
+D6	Text	Plugin
+E6	Text	Contoso.Plugins.Step3_4
+F6	Text	Sync
+G6	Text	–
+I6	Text	telephone1
+J6	Text	Active
+K6	Boolean	FALSE
+A7	Text	PreOperation (20) – in the transaction
+B7	Text	PreOperation
+C7	Number	1
+D7	Text	Real-time workflow
+E7	Text	Contoso.Plugins.Step3_3
+F7	Text	Sync
+G7	Text	–
+I7	Text	description, telephone1
+J7	Text	Active
+K7	Boolean	FALSE
+A8	Text	PreOperation (20) – in the transaction
+B8	Text	PreOperation
+C8	Number	2
+D8	Text	Plugin
+E8	Text	Contoso.Plugins.Step3_0
+F8	Text	Sync
+G8	Text	name, description, revenue, telephone1
+I8	Text	revenue, telephone1
+J8	Text	Disabled
+K8	Boolean	FALSE
+A9	Text	PostOperation (40) – in the transaction
+B9	Text	0
+C9	Number	0
+D9	Text	Plugin
+E9	Text	Microsoft.Dynamics.Generic0
+F9	Text	Sync
+G9	Text	–
+I9	Text	unknown (plugin code)
+J9	Text	Active
+K9	Boolean	FALSE
+A10	Text	PostOperation (40) – in the transaction
+B10	Text	0
+C10	Number	0
+D10	Text	Plugin
+E10	Text	Microsoft.Dynamics.Generic5
+F10	Text	Sync
+G10	Text	–
+I10	Text	unknown (plugin code)
+J10	Text	Active
+K10	Boolean	FALSE
+## Alerts
+A1	Text	Code
+B1	Text	Severity
+C1	Text	Rule
+D1	Text	Reason
+E1	Text	Recommendation
+F1	Text	Ignored
+A2	Text	A11
+B2	Text	High
+C2	Text	Write conflict
+D2	Text	Column telephone1 is written by: Contoso.Plugins.Step3_4, Contoso.Plugins.Step3_3.
+E2	Text	Group the logic or set the order explicitly.
+F2	Boolean	FALSE
+A3	Text	A03
+B3	Text	Medium
+C3	Text	Duplicate rank
+D3	Text	Same rank in PreValidation (rank 2): Contoso.Plugins.Step3_1, Microsoft.Dynamics.Step3_6.
+E3	Text	Set distinct ranks for a deterministic order.
+F3	Boolean	FALSE
+A4	Text	A03
+B4	Text	Medium
+C4	Text	Duplicate rank
+D4	Text	Same rank in PreOperation (rank 1): Contoso.Plugins.Step3_4, Contoso.Plugins.Step3_3.
+E4	Text	Set distinct ranks for a deterministic order.
+F4	Boolean	FALSE
+A5	Text	A03
+B5	Text	Medium
+C5	Text	Duplicate rank
+D5	Text	Same rank in PostOperation (rank 0): Microsoft.Dynamics.Generic0, Microsoft.Dynamics.Generic5.
+E5	Text	Set distinct ranks for a deterministic order.
+F5	Boolean	FALSE
+## Simulation
+## Steps and images
+A1	Text	Name
+B1	Text	Stage
+C1	Text	Mode
+D1	Text	Rank
+E1	Text	Type
+F1	Text	Assembly
+G1	Text	Version
+H1	Text	Isolation
+I1	Text	Filtering
+J1	Text	Images
+K1	Text	Async auto delete
+L1	Text	Configuration
+M1	Text	Avg duration
+N1	Text	Executions
+O1	Text	Failures
+A2	Text	Contoso.Plugins.Step3_1
+B2	Text	PreOperation
+C2	Text	Sync
+D2	Number	2
+E2	Text	Contoso.Plugins.Step1
+I2	Text	revenue, telephone1
+K2	Boolean	FALSE
+A3	Text	Microsoft.Dynamics.Step3_6
+B3	Text	PreOperation
+C3	Text	Sync
+D3	Number	2
+E3	Text	Microsoft.Dynamics.Plugin
+I3	Text	description
+K3	Boolean	FALSE
+A4	Text	Contoso.Plugins.Step3_4
+B4	Text	PreOperation
+C4	Text	Sync
+D4	Number	1
+E4	Text	Contoso.Plugins.Step4
+I4	Text	–
+K4	Boolean	FALSE
+A5	Text	Contoso.Plugins.Step3_0
+B5	Text	PreOperation
+C5	Text	Sync
+D5	Number	2
+E5	Text	Contoso.Plugins.Step0
+I5	Text	name, description, revenue, telephone1
+K5	Boolean	FALSE
+A6	Text	Microsoft.Dynamics.Generic0
+B6	Text	0
+C6	Text	Sync
+D6	Number	0
+E6	Text	Microsoft.Dynamics.Generic
+I6	Text	–
+K6	Boolean	FALSE
+A7	Text	Microsoft.Dynamics.Generic5
+B7	Text	0
+C7	Text	Sync
+D7	Number	0
+E7	Text	Microsoft.Dynamics.Generic
+I7	Text	–
+K7	Boolean	FALSE
+## Flows
+A1	Text	Name
+B1	Text	Message
+C1	Text	Filtering
+D1	Text	Filter expression
+E1	Text	Scope
+F1	Text	Run as
+G1	Text	Subscription confirmed
+H1	Text	Writes
+I1	Text	Outside solution

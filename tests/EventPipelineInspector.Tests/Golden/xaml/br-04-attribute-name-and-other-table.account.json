@@ -1,0 +1,58 @@
+{
+  "Reads": [
+    "telephone1"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "address1_country"
+      ],
+      "Condition": {
+        "Kind": "Compare",
+        "Column": "telephone1",
+        "Operator": "Contains",
+        "Values": [
+          "+33"
+        ],
+        "Children": []
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "address1_city"
+      ],
+      "Condition": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "telephone1",
+            "Operator": "Contains",
+            "Values": [
+              "+33"
+            ],
+            "Children": []
+          }
+        ]
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {},
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [
+    "address1_country",
+    "address1_city"
+  ],
+  "ParseFailed": false
+}

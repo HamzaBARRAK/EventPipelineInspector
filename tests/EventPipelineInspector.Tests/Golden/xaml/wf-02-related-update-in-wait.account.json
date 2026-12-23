@@ -1,0 +1,88 @@
+{
+  "Reads": [
+    "statuscode"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "contact",
+      "Operation": "Update",
+      "Columns": [
+        "description"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "statuscode",
+            "Operator": "In",
+            "Values": [
+              "1",
+              "2"
+            ],
+            "Children": []
+          },
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "wait"
+          }
+        ]
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "name"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Compare",
+                "Column": "statuscode",
+                "Operator": "In",
+                "Values": [
+                  "1",
+                  "2"
+                ],
+                "Children": []
+              }
+            ]
+          },
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "wait"
+          }
+        ]
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "contact": [
+      "description"
+    ],
+    "account": [
+      "name"
+    ]
+  },
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

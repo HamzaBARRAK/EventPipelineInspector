@@ -1,0 +1,13 @@
+Pipeline new_table2 / Delete – Synthetic
+
+[PreOperation (20) – in the transaction]
+    1  Plugin – Contoso.Plugins.Step2_2  (Filtering: ownerid)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Contoso.Plugins.Step2_4  (Filtering: –)
+    0  Plugin – Microsoft.Dynamics.Generic2  (Filtering: –)
+    1  Real-time workflow – Contoso.Plugins.Step2_3  (Filtering: –)
+    2  Plugin – Contoso.Plugins.Step2_0  (Filtering: description)
+
+Alerts:
+  A11 (High) Column name is written by: Contoso.Plugins.Step2_4, Contoso.Plugins.Step2_0.

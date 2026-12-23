@@ -1,0 +1,15 @@
+Pipeline account / SetState – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    1  Plugin – Contoso.Plugins.Step0_4  (Filtering: description)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: – (via Update: statecode, statuscode))
+    0  Plugin – Microsoft.Dynamics.Generic4  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    2  Plugin – Contoso.Plugins.Step0_1  (Filtering: description, revenue)
+
+Alerts:
+  A11 (High) Column telephone1 is written by: Contoso.Plugins.Step0_4, Contoso.Plugins.Step0_1.
+  A06 (Medium) Contoso.Plugins.Step0_1: asynchronous step without automatic deletion of successful jobs.

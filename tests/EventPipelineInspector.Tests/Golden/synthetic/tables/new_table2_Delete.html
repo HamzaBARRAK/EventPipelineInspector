@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline new_table2 / Delete</title><style>
+:root{--bg:#f7f7f5;--fg:#1f2328;--muted:#656d76;--card:#fff;--line:#d8dee4;--crit:#c62828;--high:#e8590c;--med:#d4a106;--info:#5b6b7c;--tx:#eef4ff}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#9aa4ae;--card:#1f2228;--line:#30363d;--tx:#1b2433}}
+body{margin:0;padding:24px;font:14px/1.5 'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}.muted{color:var(--muted)}
+.lane{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:10px;background:var(--card)}
+.lane.tx{background:var(--tx)}.lane h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cards{display:flex;flex-wrap:wrap;gap:8px}.card{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:6px 10px;min-width:200px;max-width:340px;background:var(--card)}
+.card.Critical{border-left-color:var(--crit)}.card.High{border-left-color:var(--high)}.card.Medium{border-left-color:var(--med)}.card.Info{border-left-color:var(--info)}
+.card.off{opacity:.5}.card b{display:block}.badge{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 6px;margin:2px 2px 0 0;color:var(--muted)}
+.commit{border-top:2px dashed var(--muted);margin:14px 0;text-align:center;color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.sev{font-weight:600}.sev.Critical{color:var(--crit)}.sev.High{color:var(--high)}.sev.Medium{color:var(--med)}.sev.Info{color:var(--info)}
+@media (max-width:600px){body{padding:16px}.card{min-width:0;max-width:100%;flex:1 1 100%}}
+</style></head><body>
+<h1>Pipeline – new_table2 / Delete</h1><div class="muted">Environment: Synthetic &#183; Generated on <date> by Event Pipeline Inspector 0.0.0.0</div>
+<div class="lane tx"><h3>PreOperation (20) – in the transaction</h3><div class="cards">
+<div class="card "><b>Contoso.Plugins.Step2_2</b><span class="muted">Plugin · Rank 1</span><br><span class="badge">ownerid</span></div>
+</div></div>
+<div class="lane tx"><h3>PostOperation (40) – in the transaction</h3><div class="cards">
+<div class="card High"><b>Contoso.Plugins.Step2_4</b><span class="muted">Plugin · Rank 0</span><br><span class="badge">–</span></div>
+<div class="card "><b>Microsoft.Dynamics.Generic2</b><span class="muted">Plugin · Rank 0</span><br><span class="badge">–</span></div>
+<div class="card "><b>Contoso.Plugins.Step2_3</b><span class="muted">Real-time workflow · Rank 1</span><br><span class="badge">–</span></div>
+<div class="card High"><b>Contoso.Plugins.Step2_0</b><span class="muted">Plugin · Rank 2</span><br><span class="badge">description</span></div>
+</div></div>
+<h2>Alerts</h2>
+<table><tr><th>Code</th><th>Severity</th><th>Reason</th><th>Recommendation</th></tr>
+<tr><td>A11</td><td class="sev High">High</td><td>Column name is written by: Contoso.Plugins.Step2_4, Contoso.Plugins.Step2_0.</td><td>Group the logic or set the order explicitly.</td></tr>
+</table>
+</body></html>

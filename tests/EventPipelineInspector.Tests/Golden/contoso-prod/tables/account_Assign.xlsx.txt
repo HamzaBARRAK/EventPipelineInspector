@@ -1,0 +1,148 @@
+## Timeline
+A1	Text	Environment: contoso-prod · Generated on <date> by Event Pipeline Inspector 0.0.0.0
+A3	Text	Lane
+B3	Text	Stage
+C3	Text	Rank
+D3	Text	Type
+E3	Text	Name
+F3	Text	Mode
+G3	Text	Filtering
+H3	Text	Run as
+I3	Text	Writes
+J3	Text	State
+K3	Text	Managed
+L3	Text	Solutions
+M3	Text	Avg duration
+A4	Text	Server-side declarative logic (entity-scope business rules)
+B4	Text	PreOperation
+C4	Number	0
+D4	Text	Business rule
+E4	Text	Credit limit required
+F4	Text	Sync
+G4	Text	creditlimit, customertypecode
+H4	Text	Calling user
+I4	Text	creditonhold
+J4	Text	Active
+K4	Boolean	FALSE
+A5	Text	PostOperation (40) – in the transaction
+B5	Text	PostOperation
+C5	Number	1
+D5	Text	Plugin
+E5	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+F5	Text	Sync
+G5	Text	–
+H5	Text	Calling user
+I5	Text	unknown (plugin code)
+J5	Text	Active
+K5	Boolean	FALSE
+A6	Text	PostOperation (40) – in the transaction
+B6	Text	PostOperation
+C6	Number	3
+D6	Text	Plugin
+E6	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+F6	Text	Sync
+G6	Text	– (via Update: ownerid)
+H6	Text	Calling user
+I6	Text	unknown (plugin code)
+J6	Text	Active
+K6	Boolean	FALSE
+M6	Text	850 ms
+A7	Text	Asynchronous – runs after the commit, order not guaranteed
+B7	Text	PostOperation
+C7	Number	1
+D7	Text	Background workflow
+E7	Text	Notify the account manager
+F7	Text	Async
+G7	Text	ownerid
+H7	Text	Paul Durand
+J7	Text	Active
+K7	Boolean	FALSE
+A8	Text	Informational (calculated columns, rollups, duplicate detection, SLA, routing)
+B8	Text	0
+C8	Number	0
+D8	Text	Calculated column
+E8	Text	Margin (new_margin)
+F8	Text	Informational
+G8	Text	–
+I8	Text	new_margin
+J8	Text	Active
+K8	Boolean	FALSE
+A9	Text	Client side (form JavaScript, form-scope business rules)
+B9	Text	0
+C9	Number	0
+D9	Text	Form script
+E9	Text	Contoso.Account.onRevenueChange
+F9	Text	Client
+G9	Text	revenue
+H9	Text	Calling user
+J9	Text	Active
+K9	Boolean	FALSE
+## Alerts
+A1	Text	Code
+B1	Text	Severity
+C1	Text	Rule
+D1	Text	Reason
+E1	Text	Recommendation
+F1	Text	Ignored
+A2	Text	A05
+B2	Text	High
+C2	Text	High failure rate
+D2	Text	Contoso.Plugins.Account.SyncToErp: Update of account: 10 % failures (1500 / 15000).
+E2	Text	Check the Plugin Trace Log.
+F2	Boolean	FALSE
+A3	Text	A09
+B3	Text	High
+C3	Text	Invalid impersonation
+D3	Text	Notify the account manager runs as Paul Durand, a disabled or deleted user.
+E3	Text	Replace with an active application user.
+F3	Boolean	FALSE
+## Simulation
+## Steps and images
+A1	Text	Name
+B1	Text	Stage
+C1	Text	Mode
+D1	Text	Rank
+E1	Text	Type
+F1	Text	Assembly
+G1	Text	Version
+H1	Text	Isolation
+I1	Text	Filtering
+J1	Text	Images
+K1	Text	Async auto delete
+L1	Text	Configuration
+M1	Text	Avg duration
+N1	Text	Executions
+O1	Text	Failures
+A2	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+B2	Text	PostOperation
+C2	Text	Sync
+D2	Number	1
+E2	Text	Contoso.Plugins.Account.ShareWithTeam
+F2	Text	Contoso.Plugins
+G2	Text	1.4.0.0
+H2	Text	Sandbox
+I2	Text	–
+K2	Boolean	TRUE
+A3	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+B3	Text	PostOperation
+C3	Text	Sync
+D3	Number	3
+E3	Text	Contoso.Plugins.Account.SyncToErp
+F3	Text	Contoso.Plugins
+G3	Text	1.4.0.0
+H3	Text	Sandbox
+I3	Text	– (via Update: ownerid)
+K3	Boolean	TRUE
+M3	Text	850 ms
+N3	Number	15000
+O3	Number	1500
+## Flows
+A1	Text	Name
+B1	Text	Message
+C1	Text	Filtering
+D1	Text	Filter expression
+E1	Text	Scope
+F1	Text	Run as
+G1	Text	Subscription confirmed
+H1	Text	Writes
+I1	Text	Outside solution

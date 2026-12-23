@@ -1,0 +1,18 @@
+Pipeline account / Update – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    1  Plugin – Contoso.Plugins.Step0_4  (Filtering: description (via SetState: statecode, statuscode))
+    1  Plugin – Contoso.Plugins.Step0_5  (Filtering: ownerid, description, revenue)
+
+[PostOperation (40) – in the transaction]
+    0  Real-time workflow – Contoso.Plugins.Step0_3  (Filtering: all columns)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    2  Plugin – Contoso.Plugins.Step0_1  (Filtering: description, revenue (via SetState: statecode, statuscode))
+
+Alerts:
+  A01 (Critical) Contoso.Plugins.Step0_3 writes ownerid, description, telephone1, which is part of its own trigger.
+  A11 (High) Column description is written by: Contoso.Plugins.Step0_5, Contoso.Plugins.Step0_3.
+  A11 (High) Column telephone1 is written by: Contoso.Plugins.Step0_5, Contoso.Plugins.Step0_3.
+
+Simulation (name): 7 elements triggered including 5 synchronous · estimated synchronous time 0 ms (3 without statistics)

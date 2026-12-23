@@ -1,0 +1,26 @@
+{
+  "Nodes": [
+    "PluginStep:265b8b0515b6fab5ca4206ded33e1987:Assign",
+    "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Assign",
+    "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Assign"
+  ],
+  "Alerts": [
+    {
+      "Code": "A06",
+      "Severity": "Medium",
+      "Title": "Async jobs kept",
+      "Reason": "Contoso.Plugins.Step4_1: asynchronous step without automatic deletion of successful jobs.",
+      "Recommendation": "Enable automatic deletion to limit the asyncoperation table.",
+      "NodeKeys": [
+        "PluginStep:265b8b0515b6fab5ca4206ded33e1987:Assign"
+      ],
+      "NodeIds": [
+        "265b8b05-15b6-fab5-ca42-06ded33e1987"
+      ],
+      "Entity": "new_table4",
+      "Message": "Assign",
+      "IgnoreKey": "A06:265b8b0515b6fab5ca4206ded33e1987",
+      "IsIgnored": false
+    }
+  ]
+}

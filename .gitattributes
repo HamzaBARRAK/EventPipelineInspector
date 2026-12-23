@@ -1,0 +1,2 @@
+tests/**/Golden/** -text
+tests/**/Data/** -text

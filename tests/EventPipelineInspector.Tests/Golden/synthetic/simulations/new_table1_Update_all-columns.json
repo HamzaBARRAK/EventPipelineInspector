@@ -1,0 +1,143 @@
+{
+  "Request": {
+    "Entity": "new_table1",
+    "Message": "Update",
+    "ChangedColumns": [
+      "name"
+    ],
+    "CallerSendsAllColumns": true,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "new_table1",
+      "Message": "Update",
+      "ChangedColumns": [
+        "name"
+      ],
+      "CallerSendsAllColumns": true,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "new_table1",
+        "Message": "Update",
+        "Columns": [
+          "name"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:3a9f374c557963d48007ddde4a5d9bc5:Update",
+            "NodeName": "Contoso.Plugins.Step1_1",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table1",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Filtered column present in the Target (the caller sends every column) · adds ownerid, revenue to the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "ownerid",
+              "revenue"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:0d6773da917ef906482bb626a694ee37:Update",
+            "NodeName": "Contoso.Plugins.Step1_0",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "new_table1",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: revenue · adds statuscode, telephone1 to the Target",
+            "MatchedColumns": [
+              "revenue"
+            ],
+            "WrittenColumns": [
+              "name",
+              "statuscode",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "new_table2",
+        "Message": "Update",
+        "Columns": [
+          "name"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [
+          "PluginStep:3a9f374c557963d48007ddde4a5d9bc5:Update"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:fa2ac5e8db4cafdadd739ea5805eb983:Update",
+            "NodeName": "Contoso.Plugins.Step2_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 1,
+            "Entity": "new_table2",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "SetState step: runs only when statecode, statuscode is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:ac02147d302fdfe6b5fe7fc535ed868f:Update",
+            "NodeName": "Contoso.Plugins.Step2_1",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "new_table2",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "ownerid",
+              "revenue"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Step1_1, Contoso.Plugins.Step1_0"
+    ]
+  },
+  "Alerts": []
+}

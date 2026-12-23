@@ -1,0 +1,126 @@
+[
+  {
+    "Entity": "account",
+    "Messages": [
+      {
+        "Message": "Create",
+        "Count": 2,
+        "MaxSeverity": "Medium"
+      },
+      {
+        "Message": "Update",
+        "Count": 2,
+        "MaxSeverity": "Critical"
+      },
+      {
+        "Message": "SetState",
+        "Count": 2,
+        "MaxSeverity": "High"
+      }
+    ],
+    "Total": 6,
+    "MaxSeverity": "Critical"
+  },
+  {
+    "Entity": "new_table1",
+    "Messages": [
+      {
+        "Message": "Create",
+        "Count": 1,
+        "MaxSeverity": "Medium"
+      },
+      {
+        "Message": "Update",
+        "Count": 2,
+        "MaxSeverity": "High"
+      }
+    ],
+    "Total": 3,
+    "MaxSeverity": "High"
+  },
+  {
+    "Entity": "new_table2",
+    "Messages": [
+      {
+        "Message": "Delete",
+        "Count": 4,
+        "MaxSeverity": "High"
+      },
+      {
+        "Message": "Assign",
+        "Count": 1,
+        "MaxSeverity": "Medium"
+      },
+      {
+        "Message": "SetState",
+        "Count": 1,
+        "MaxSeverity": "Medium"
+      }
+    ],
+    "Total": 6,
+    "MaxSeverity": "High"
+  },
+  {
+    "Entity": "new_table3",
+    "Messages": [
+      {
+        "Message": "Create",
+        "Count": 3,
+        "MaxSeverity": "High"
+      },
+      {
+        "Message": "SetState",
+        "Count": 1
+      }
+    ],
+    "Total": 4,
+    "MaxSeverity": "High"
+  },
+  {
+    "Entity": "new_table4",
+    "Messages": [
+      {
+        "Message": "Create",
+        "Count": 2,
+        "MaxSeverity": "Medium"
+      },
+      {
+        "Message": "Update",
+        "Count": 3,
+        "MaxSeverity": "Critical"
+      },
+      {
+        "Message": "Assign",
+        "Count": 1,
+        "MaxSeverity": "Medium"
+      }
+    ],
+    "Total": 6,
+    "MaxSeverity": "Critical"
+  },
+  {
+    "Entity": "new_table5",
+    "Messages": [
+      {
+        "Message": "Update",
+        "Count": 2,
+        "MaxSeverity": "Critical"
+      },
+      {
+        "Message": "Delete",
+        "Count": 2
+      },
+      {
+        "Message": "Assign",
+        "Count": 1
+      },
+      {
+        "Message": "SetState",
+        "Count": 1,
+        "MaxSeverity": "Medium"
+      }
+    ],
+    "Total": 6,
+    "MaxSeverity": "Critical"
+  }
+]

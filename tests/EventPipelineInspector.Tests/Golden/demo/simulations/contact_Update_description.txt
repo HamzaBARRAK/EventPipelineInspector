@@ -1,0 +1,7 @@
+Pipeline contact / Update – contoso-demo
+
+[PostOperation (40) – in the transaction]
+    1  Plugin – Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact  (Filtering: all columns (via Assign: ownerid))
+    1  Plugin – Contoso.Plugins.Contact.PropagateToAccount: Update of contact  (Filtering: description)
+
+Simulation (description): 21 elements triggered including 13 synchronous · estimated synchronous time 8545 ms (4 without statistics)

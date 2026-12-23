@@ -1,0 +1,53 @@
+[
+  {
+    "Entity": "account",
+    "Messages": [
+      {
+        "Message": "Create",
+        "Count": 3,
+        "MaxSeverity": "High"
+      },
+      {
+        "Message": "Update",
+        "Count": 12,
+        "MaxSeverity": "Critical"
+      },
+      {
+        "Message": "Assign",
+        "Count": 1,
+        "MaxSeverity": "High"
+      },
+      {
+        "Message": "Retrieve",
+        "Count": 1,
+        "MaxSeverity": "High"
+      }
+    ],
+    "Total": 17,
+    "MaxSeverity": "Critical"
+  },
+  {
+    "Entity": "contact",
+    "Messages": [
+      {
+        "Message": "Update",
+        "Count": 1
+      },
+      {
+        "Message": "Assign",
+        "Count": 1
+      }
+    ],
+    "Total": 2
+  },
+  {
+    "Entity": "task",
+    "Messages": [
+      {
+        "Message": "Create",
+        "Count": 1
+      }
+    ],
+    "Total": 1
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "Reads": [],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "customertypecode"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "GreaterThan"
+          },
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "Equal"
+          }
+        ]
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "creditonhold"
+      ],
+      "Condition": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "GreaterThan"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "Equal"
+              }
+            ]
+          }
+        ]
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "customertypecode",
+      "creditonhold"
+    ]
+  },
+  "Creates": {},
+  "ChildWorkflowCalls": [
+    {
+      "Item1": "b0a1c2d3-0000-4000-8000-123456789abc",
+      "Item2": "account",
+      "Item3": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "GreaterThan"
+          },
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "Equal"
+          }
+        ]
+      }
+    }
+  ],
+  "ChildWorkflows": [
+    "b0a1c2d3-0000-4000-8000-123456789abc"
+  ],
+  "CustomActivityCalls": [
+    {
+      "Item1": "Contoso.Workflows.ComputeScore",
+      "Item2": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "GreaterThan"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "Equal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "CustomActivities": [
+    "Contoso.Workflows.ComputeScore"
+  ],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

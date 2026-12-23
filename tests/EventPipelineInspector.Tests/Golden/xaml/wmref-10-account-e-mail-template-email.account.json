@@ -1,0 +1,14 @@
+{
+  "Reads": [
+    "primarycontactid"
+  ],
+  "WriteGroups": [],
+  "Updates": {},
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

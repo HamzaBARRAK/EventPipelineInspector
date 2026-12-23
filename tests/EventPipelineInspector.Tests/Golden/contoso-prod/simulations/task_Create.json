@@ -1,0 +1,59 @@
+{
+  "Request": {
+    "Entity": "task",
+    "Message": "Create",
+    "ChangedColumns": [],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "task",
+      "Message": "Create",
+      "ChangedColumns": [],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "task",
+        "Message": "Create",
+        "Columns": [],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:00000015000000000000000000000001:Create",
+            "NodeName": "Contoso.Plugins.Task.AssignToQueue: Create of task",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "task",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "AssemblyScan"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": []
+  },
+  "Alerts": []
+}

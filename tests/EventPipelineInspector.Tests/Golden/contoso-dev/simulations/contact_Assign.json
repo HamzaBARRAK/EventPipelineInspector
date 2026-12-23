@@ -1,0 +1,61 @@
+{
+  "Request": {
+    "Entity": "contact",
+    "Message": "Assign",
+    "ChangedColumns": [],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "contact",
+      "Message": "Assign",
+      "ChangedColumns": [],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "contact",
+        "Message": "Assign",
+        "Columns": [
+          "ownerid"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:00000016000000000000000000000001:Assign",
+            "NodeName": "Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "contact",
+            "Message": "Assign",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "AssemblyScan"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": []
+  },
+  "Alerts": []
+}

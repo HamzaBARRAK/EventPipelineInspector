@@ -1,0 +1,15 @@
+Pipeline new_table5 / SetState – Synthetic
+
+[PreOperation (20) – in the transaction]
+    2  Plugin – Contoso.Plugins.Step5_5  (Filtering: ownerid, description, revenue)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: – (via Update: statecode, statuscode))
+    0  Plugin – Microsoft.Dynamics.Generic4  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    1  Plugin – Contoso.Plugins.Step5_0  (Filtering: – (via Update: statecode, statuscode))
+    2  Plugin – Microsoft.Dynamics.Step5_7  (Filtering: ownerid)
+
+Alerts:
+  A06 (Medium) Microsoft.Dynamics.Step5_7: asynchronous step without automatic deletion of successful jobs.

@@ -1,0 +1,486 @@
+{
+  "Request": {
+    "Entity": "new_table4",
+    "Message": "Create",
+    "ChangedColumns": [],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "new_table4",
+      "Message": "Create",
+      "ChangedColumns": [],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "new_table4",
+        "Message": "Create",
+        "Columns": [],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:775ffc2d44eabf60578f1a89a4442ccb:Create",
+            "NodeName": "Contoso.Plugins.Step4_0",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "new_table4",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message · adds revenue to the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "revenue",
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:2370a03f7eac60c84135d8b9b4baa868:Create",
+            "NodeName": "Contoso.Plugins.Step4_2",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 20,
+            "Rank": 1,
+            "Entity": "new_table4",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "new_table5",
+        "Message": "Update",
+        "Columns": [
+          "name"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [
+          "PluginStep:775ffc2d44eabf60578f1a89a4442ccb:Create"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:0c1161097c317969ae79a4cbc81b6771:Update",
+            "NodeName": "Contoso.Plugins.Step5_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "statuscode",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:3003d83abd30803bdc95209dea1a8c2c:Update",
+            "NodeName": "Contoso.Plugins.Step5_2",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: name · adds ownerid, telephone1 to the Target",
+            "MatchedColumns": [
+              "name"
+            ],
+            "WrittenColumns": [
+              "ownerid",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:43d770ad4522560bf9badcdcf0d09ab3:Update",
+            "NodeName": "Contoso.Plugins.Step5_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "SetState step: runs only when statecode, statuscode is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "ownerid"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update",
+            "NodeName": "Contoso.Plugins.Step5_0",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "statuscode",
+              "description",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "new_table4",
+        "Message": "Update",
+        "Columns": [],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [
+          "Contoso.Plugins.Step4_2"
+        ],
+        "IsConditional": true,
+        "CausedBy": [
+          "PluginStep:2370a03f7eac60c84135d8b9b4baa868:Create"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:6b502fbbc1fdbaf002b83521a53a20c3:Update",
+            "NodeName": "Contoso.Plugins.Step4_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table4",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "May be triggered by the unknown writes of Contoso.Plugins.Step4_2 · may add description, revenue to the Target (condition)",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "description",
+              "revenue",
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:265b8b0515b6fab5ca4206ded33e1987:Update",
+            "NodeName": "Contoso.Plugins.Step4_1",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "new_table4",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update",
+            "NodeName": "Contoso.Plugins.Step4_5",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 40,
+            "Rank": 0,
+            "Entity": "new_table4",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "Columns description written by Contoso.Plugins.Step4_4",
+            "MatchedColumns": [
+              "description"
+            ],
+            "WrittenColumns": [
+              "statuscode",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update",
+            "NodeName": "Contoso.Plugins.Step4_3",
+            "Kind": "RealtimeWorkflow",
+            "Mode": "Async",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table4",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "No filtering: every column · the Update only happens under a condition",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "description",
+              "telephone1",
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 3,
+        "Entity": "new_table5",
+        "Message": "Update",
+        "Columns": [
+          "description",
+          "revenue",
+          "statuscode",
+          "telephone1"
+        ],
+        "ConditionalColumns": [
+          "name"
+        ],
+        "UnknownWritesBy": [
+          "Contoso.Plugins.Step5_0"
+        ],
+        "IsConditional": false,
+        "CausedBy": [
+          "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update",
+          "PluginStep:6b502fbbc1fdbaf002b83521a53a20c3:Update",
+          "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:0c1161097c317969ae79a4cbc81b6771:Update",
+            "NodeName": "Contoso.Plugins.Step5_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "statuscode",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:3003d83abd30803bdc95209dea1a8c2c:Update",
+            "NodeName": "Contoso.Plugins.Step5_2",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: description · adds ownerid to the Target",
+            "MatchedColumns": [
+              "description"
+            ],
+            "WrittenColumns": [
+              "ownerid",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:43d770ad4522560bf9badcdcf0d09ab3:Update",
+            "NodeName": "Contoso.Plugins.Step5_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: statuscode",
+            "MatchedColumns": [
+              "statuscode"
+            ],
+            "WrittenColumns": [
+              "ownerid"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update",
+            "NodeName": "Contoso.Plugins.Step5_0",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "new_table5",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "statuscode",
+              "description",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 3,
+        "Entity": "new_table4",
+        "Message": "Update",
+        "Columns": [],
+        "ConditionalColumns": [
+          "description",
+          "statuscode",
+          "telephone1"
+        ],
+        "UnknownWritesBy": [],
+        "IsConditional": true,
+        "CausedBy": [
+          "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update",
+          "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:6b502fbbc1fdbaf002b83521a53a20c3:Update",
+            "NodeName": "Contoso.Plugins.Step4_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table4",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "Columns statuscode written by Contoso.Plugins.Step4_5 · may add revenue to the Target (condition)",
+            "MatchedColumns": [
+              "statuscode"
+            ],
+            "WrittenColumns": [
+              "description",
+              "revenue",
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:265b8b0515b6fab5ca4206ded33e1987:Update",
+            "NodeName": "Contoso.Plugins.Step4_1",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "new_table4",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update",
+            "NodeName": "Contoso.Plugins.Step4_5",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 40,
+            "Rank": 0,
+            "Entity": "new_table4",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "Columns statuscode, description written by Contoso.Plugins.Step4_5",
+            "MatchedColumns": [
+              "statuscode",
+              "description"
+            ],
+            "WrittenColumns": [
+              "statuscode",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update",
+            "NodeName": "Contoso.Plugins.Step4_3",
+            "Kind": "RealtimeWorkflow",
+            "Mode": "Async",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table4",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "No filtering: every column · the Update only happens under a condition",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "description",
+              "telephone1",
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [
+      "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update",
+      "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update",
+      "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update",
+      "PluginStep:6b502fbbc1fdbaf002b83521a53a20c3:Update"
+    ],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Loop: new_table5 / Update is triggered again with the same columns (statuscode, description, revenue, telephone1, name).",
+      "Loop: new_table4 / Update is triggered again with the same columns (statuscode, telephone1, description).",
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Step4_0, Contoso.Plugins.Step4_2, Contoso.Plugins.Step5_2, Contoso.Plugins.Step5_0, Contoso.Plugins.Step4_4"
+    ]
+  },
+  "Alerts": [
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "The simulation loops on: Contoso.Plugins.Step5_0, Contoso.Plugins.Step4_4, Contoso.Plugins.Step4_5, Contoso.Plugins.Step4_3.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "PluginStep:8fc861e436d55eed0b9c4177ef8d3d83:Update",
+        "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update",
+        "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update",
+        "PluginStep:6b502fbbc1fdbaf002b83521a53a20c3:Update"
+      ],
+      "NodeIds": [],
+      "Entity": "new_table4",
+      "Message": "Create",
+      "IgnoreKey": "A01",
+      "IsIgnored": false
+    }
+  ]
+}

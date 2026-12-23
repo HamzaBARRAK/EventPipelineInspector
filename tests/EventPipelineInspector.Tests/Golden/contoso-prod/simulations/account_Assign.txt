@@ -1,0 +1,23 @@
+Pipeline account / Assign – contoso-prod
+
+[Server-side declarative logic (entity-scope business rules)]
+    0  Business rule – Credit limit required  (Filtering: creditlimit, customertypecode)
+
+[PostOperation (40) – in the transaction]
+    1  Plugin – Contoso.Plugins.Account.ShareWithTeam: Assign of account  (Filtering: –)
+    3  Plugin – Contoso.Plugins.Account.SyncToErp: Update of account  (Filtering: – (via Update: ownerid))
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    1  Background workflow – Notify the account manager  (Filtering: ownerid)
+
+[Informational (calculated columns, rollups, duplicate detection, SLA, routing)]
+    0  Calculated column – Margin (new_margin)  (Filtering: –)
+
+[Client side (form JavaScript, form-scope business rules)]
+    0  Form script – Contoso.Account.onRevenueChange  (Filtering: revenue)
+
+Alerts:
+  A05 (High) Contoso.Plugins.Account.SyncToErp: Update of account: 10 % failures (1500 / 15000).
+  A09 (High) Notify the account manager runs as Paul Durand, a disabled or deleted user.
+
+Simulation (): 22 elements triggered including 15 synchronous · estimated synchronous time 9395 ms (5 without statistics)

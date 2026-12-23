@@ -1,0 +1,386 @@
+## Timeline
+A1	Text	Environment: contoso-prod · Generated on <date> by Event Pipeline Inspector 0.0.0.0
+A3	Text	Lane
+B3	Text	Stage
+C3	Text	Rank
+D3	Text	Type
+E3	Text	Name
+F3	Text	Mode
+G3	Text	Filtering
+H3	Text	Run as
+I3	Text	Writes
+J3	Text	State
+K3	Text	Managed
+L3	Text	Solutions
+M3	Text	Avg duration
+A4	Text	Server-side declarative logic (entity-scope business rules)
+B4	Text	PreOperation
+C4	Number	0
+D4	Text	Business rule
+E4	Text	Credit limit required
+F4	Text	Sync
+G4	Text	creditlimit, customertypecode
+H4	Text	Calling user
+I4	Text	creditonhold
+J4	Text	Active
+K4	Boolean	FALSE
+A5	Text	PreOperation (20) – in the transaction
+B5	Text	PreOperation
+C5	Number	1
+D5	Text	Plugin
+E5	Text	Contoso.Plugins.Account.ValidateVat: Update of account
+F5	Text	Sync
+G5	Text	vatnumber, name
+H5	Text	Calling user
+J5	Text	Active
+K5	Boolean	TRUE
+L5	Text	Contoso Core
+M5	Text	45 ms
+A6	Text	PreOperation (20) – in the transaction
+B6	Text	PreOperation
+C6	Number	1
+D6	Text	Real-time workflow
+E6	Text	Recalculate segment
+F6	Text	Sync
+G6	Text	revenue
+H6	Text	Owner
+I6	Text	customertypecode
+J6	Text	Active
+K6	Boolean	FALSE
+A7	Text	PreOperation (20) – in the transaction
+B7	Text	PreOperation
+C7	Number	2
+D7	Text	Plugin
+E7	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+F7	Text	Sync
+G7	Text	revenue, numberofemployees
+H7	Text	Calling user
+I7	Text	creditlimit
+J7	Text	Active
+K7	Boolean	TRUE
+L7	Text	Contoso Core
+M7	Text	3400 ms
+A8	Text	PostOperation (40) – in the transaction
+B8	Text	PostOperation
+C8	Number	1
+D8	Text	Plugin
+E8	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+F8	Text	Sync
+G8	Text	all columns (via Assign: ownerid)
+H8	Text	Calling user
+I8	Text	unknown (plugin code)
+J8	Text	Active
+K8	Boolean	FALSE
+A9	Text	PostOperation (40) – in the transaction
+B9	Text	PostOperation
+C9	Number	3
+D9	Text	Plugin
+E9	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+F9	Text	Sync
+G9	Text	all columns
+H9	Text	Calling user
+I9	Text	unknown (plugin code)
+J9	Text	Active
+K9	Boolean	FALSE
+M9	Text	850 ms
+A10	Text	PostOperation (40) – in the transaction
+B10	Text	PostOperation
+C10	Number	5
+D10	Text	Plugin
+E10	Text	Contoso.Plugins.Account.RollupToParent: Update of account
+F10	Text	Sync
+G10	Text	revenue
+H10	Text	Calling user
+I10	Text	revenue
+J10	Text	Active
+K10	Boolean	FALSE
+A11	Text	PostOperation (40) – in the transaction
+B11	Text	PostOperation
+C11	Number	10
+D11	Text	Webhook
+E11	Text	ERP webhook: Update of account
+F11	Text	Sync
+G11	Text	name, accountnumber
+H11	Text	Calling user
+J11	Text	Active
+K11	Boolean	FALSE
+A12	Text	PostOperation (40) – in the transaction
+B12	Text	PostOperation
+C12	Number	20
+D12	Text	Plugin
+E12	Text	Contoso.Plugins.Account.LegacyScoring: Update of account
+F12	Text	Sync
+G12	Text	industrycode
+H12	Text	Calling user
+I12	Text	unknown (plugin code)
+J12	Text	Disabled
+K12	Boolean	TRUE
+L12	Text	Contoso Core
+A13	Text	Asynchronous – runs after the commit, order not guaranteed
+B13	Text	PostOperation
+C13	Number	1
+D13	Text	Plugin
+E13	Text	Contoso.Plugins.Account.AuditTrail: Update of account
+F13	Text	Async
+G13	Text	creditlimit, revenue
+H13	Text	Calling user
+I13	Text	+task
+J13	Text	Active
+K13	Boolean	FALSE
+A14	Text	Asynchronous – runs after the commit, order not guaranteed
+B14	Text	PostOperation
+C14	Number	1
+D14	Text	Background workflow
+E14	Text	Notify the account manager
+F14	Text	Async
+G14	Text	ownerid
+H14	Text	Paul Durand
+J14	Text	Active
+K14	Boolean	FALSE
+A15	Text	Asynchronous – runs after the commit, order not guaranteed
+B15	Text	PostOperation
+C15	Number	1
+D15	Text	Cloud flow
+E15	Text	Dataverse subscription 7f3c… (created by Julie Martin)
+F15	Text	Async
+G15	Text	telephone1
+H15	Text	Flow owner
+J15	Text	Active
+K15	Boolean	FALSE
+A16	Text	Asynchronous – runs after the commit, order not guaranteed
+B16	Text	PostOperation
+C16	Number	1
+D16	Text	Cloud flow
+E16	Text	Key account alert
+F16	Text	Async
+G16	Text	revenue [revenue gt 1000000]
+H16	Text	Flow owner
+I16	Text	description
+J16	Text	Active
+K16	Boolean	FALSE
+A17	Text	Informational (calculated columns, rollups, duplicate detection, SLA, routing)
+B17	Text	0
+C17	Number	0
+D17	Text	Calculated column
+E17	Text	Margin (new_margin)
+F17	Text	Informational
+G17	Text	–
+I17	Text	new_margin
+J17	Text	Active
+K17	Boolean	FALSE
+A18	Text	Client side (form JavaScript, form-scope business rules)
+B18	Text	0
+C18	Number	0
+D18	Text	Form script
+E18	Text	Contoso.Account.onRevenueChange
+F18	Text	Client
+G18	Text	revenue
+H18	Text	Calling user
+J18	Text	Active
+K18	Boolean	FALSE
+## Alerts
+A1	Text	Code
+B1	Text	Severity
+C1	Text	Rule
+D1	Text	Reason
+E1	Text	Recommendation
+F1	Text	Ignored
+A2	Text	A01
+B2	Text	Critical
+C2	Text	Potential loop
+D2	Text	Contoso.Plugins.Account.RollupToParent: Update of account writes revenue, which is part of its own trigger.
+E2	Text	Add filtering attributes, test context.Depth, compare with the PreImage before writing.
+F2	Boolean	FALSE
+A3	Text	A02
+B3	Text	High
+C3	Text	Update step without filtering
+D3	Text	Contoso.Plugins.Account.SyncToErp: Update of account (PostOperation) runs on every Update, whatever the modified columns.
+E3	Text	Limit to the columns really read by the plugin.
+F3	Boolean	FALSE
+A4	Text	A04
+B4	Text	High
+C4	Text	Slow synchronous plugin
+D4	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account: average 3400 ms (threshold 2000 ms).
+E4	Text	Move to asynchronous or lighten the logic; the sandbox stops after 2 minutes.
+F4	Boolean	FALSE
+A5	Text	A05
+B5	Text	High
+C5	Text	High failure rate
+D5	Text	Contoso.Plugins.Account.SyncToErp: Update of account: 10 % failures (1500 / 15000).
+E5	Text	Check the Plugin Trace Log.
+F5	Boolean	FALSE
+A6	Text	A08
+B6	Text	High
+C6	Text	Synchronous external call
+D6	Text	ERP webhook: Update of account: synchronous call to Webhook https://erp.contoso.com/hooks/account inside the transaction.
+E6	Text	Move to asynchronous to take the call out of the transaction.
+F6	Boolean	FALSE
+A7	Text	A09
+B7	Text	High
+C7	Text	Invalid impersonation
+D7	Text	Notify the account manager runs as Paul Durand, a disabled or deleted user.
+E7	Text	Replace with an active application user.
+F7	Boolean	FALSE
+A8	Text	A03
+B8	Text	Medium
+C8	Text	Duplicate rank
+D8	Text	Same rank in PreOperation (rank 1): Contoso.Plugins.Account.ValidateVat: Update of account, Recalculate segment.
+E8	Text	Set distinct ranks for a deterministic order.
+F8	Boolean	FALSE
+A9	Text	A06
+B9	Text	Medium
+C9	Text	Async jobs kept
+D9	Text	Contoso.Plugins.Account.AuditTrail: Update of account: asynchronous step without automatic deletion of successful jobs.
+E9	Text	Enable automatic deletion to limit the asyncoperation table.
+F9	Boolean	FALSE
+A10	Text	A07
+B10	Text	Medium
+C10	Text	Full image
+D10	Text	Contoso.Plugins.Account.AuditTrail: Update of account: PostImage "post" contains every column.
+E10	Text	List only the useful columns.
+F10	Boolean	FALSE
+A11	Text	A14
+B11	Text	Info
+C11	Text	Classic workflow
+D11	Text	Notify the account manager: classic background workflow.
+E11	Text	Consider a migration to Power Automate or an asynchronous plugin.
+F11	Boolean	FALSE
+A12	Text	A15
+B12	Text	Info
+C12	Text	Inactive element
+D12	Text	Contoso.Plugins.Account.LegacyScoring: Update of account is disabled but still in: Contoso Core.
+E12	Text	Clean up or document the reason.
+F12	Boolean	FALSE
+## Simulation
+## Steps and images
+A1	Text	Name
+B1	Text	Stage
+C1	Text	Mode
+D1	Text	Rank
+E1	Text	Type
+F1	Text	Assembly
+G1	Text	Version
+H1	Text	Isolation
+I1	Text	Filtering
+J1	Text	Images
+K1	Text	Async auto delete
+L1	Text	Configuration
+M1	Text	Avg duration
+N1	Text	Executions
+O1	Text	Failures
+A2	Text	Contoso.Plugins.Account.ValidateVat: Update of account
+B2	Text	PreOperation
+C2	Text	Sync
+D2	Number	1
+E2	Text	Contoso.Plugins.Account.ValidateVat
+F2	Text	Contoso.Plugins
+G2	Text	1.4.0.0
+H2	Text	Sandbox
+I2	Text	vatnumber, name
+K2	Boolean	TRUE
+M2	Text	45 ms
+N2	Number	12000
+O2	Number	30
+A3	Text	Contoso.Plugins.Account.CalculateCreditLimit: Update of account
+B3	Text	PreOperation
+C3	Text	Sync
+D3	Number	2
+E3	Text	Contoso.Plugins.Account.CalculateCreditLimit
+F3	Text	Contoso.Plugins
+G3	Text	1.4.0.0
+H3	Text	Sandbox
+I3	Text	revenue, numberofemployees
+J3	Text	PreImage(pre: revenue, creditlimit)
+K3	Boolean	TRUE
+M3	Text	3400 ms
+N3	Number	9000
+O3	Number	12
+A4	Text	Contoso.Plugins.Account.ShareWithTeam: Assign of account
+B4	Text	PostOperation
+C4	Text	Sync
+D4	Number	1
+E4	Text	Contoso.Plugins.Account.ShareWithTeam
+F4	Text	Contoso.Plugins
+G4	Text	1.4.0.0
+H4	Text	Sandbox
+I4	Text	all columns (via Assign: ownerid)
+K4	Boolean	TRUE
+A5	Text	Contoso.Plugins.Account.SyncToErp: Update of account
+B5	Text	PostOperation
+C5	Text	Sync
+D5	Number	3
+E5	Text	Contoso.Plugins.Account.SyncToErp
+F5	Text	Contoso.Plugins
+G5	Text	1.4.0.0
+H5	Text	Sandbox
+I5	Text	all columns
+K5	Boolean	TRUE
+M5	Text	850 ms
+N5	Number	15000
+O5	Number	1500
+A6	Text	Contoso.Plugins.Account.RollupToParent: Update of account
+B6	Text	PostOperation
+C6	Text	Sync
+D6	Number	5
+E6	Text	Contoso.Plugins.Account.RollupToParent
+F6	Text	Contoso.Plugins
+G6	Text	1.4.0.0
+H6	Text	Sandbox
+I6	Text	revenue
+K6	Boolean	TRUE
+A7	Text	ERP webhook: Update of account
+B7	Text	PostOperation
+C7	Text	Sync
+D7	Number	10
+E7	Text	ERP webhook
+G7	Text	1.4.0.0
+H7	Text	Sandbox
+I7	Text	name, accountnumber
+K7	Boolean	TRUE
+A8	Text	Contoso.Plugins.Account.LegacyScoring: Update of account
+B8	Text	PostOperation
+C8	Text	Sync
+D8	Number	20
+E8	Text	Contoso.Plugins.Account.LegacyScoring
+F8	Text	Contoso.Plugins
+G8	Text	1.4.0.0
+H8	Text	Sandbox
+I8	Text	industrycode
+K8	Boolean	TRUE
+A9	Text	Contoso.Plugins.Account.AuditTrail: Update of account
+B9	Text	PostOperation
+C9	Text	Async
+D9	Number	1
+E9	Text	Contoso.Plugins.Account.AuditTrail
+F9	Text	Contoso.Plugins
+G9	Text	1.4.0.0
+H9	Text	Sandbox
+I9	Text	creditlimit, revenue
+J9	Text	PostImage(post: *)
+K9	Boolean	FALSE
+## Flows
+A1	Text	Name
+B1	Text	Message
+C1	Text	Filtering
+D1	Text	Filter expression
+E1	Text	Scope
+F1	Text	Run as
+G1	Text	Subscription confirmed
+H1	Text	Writes
+I1	Text	Outside solution
+A2	Text	Dataverse subscription 7f3c… (created by Julie Martin)
+B2	Text	Update
+C2	Text	telephone1
+E2	Text	User
+F2	Text	Flow owner
+G2	Boolean	TRUE
+I2	Boolean	TRUE
+A3	Text	Key account alert
+B3	Text	Update
+C3	Text	revenue [revenue gt 1000000]
+D3	Text	revenue gt 1000000
+E3	Text	Organization
+F3	Text	Flow owner
+G3	Boolean	TRUE
+H3	Text	description
+I3	Boolean	FALSE

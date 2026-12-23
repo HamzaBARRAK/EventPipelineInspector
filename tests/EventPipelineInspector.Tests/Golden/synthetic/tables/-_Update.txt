@@ -1,0 +1,9 @@
+Pipeline * / Update – Synthetic
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: all columns)
+    0  Plugin – Microsoft.Dynamics.Generic3  (Filtering: all columns (via Assign: ownerid))
+    0  Plugin – Microsoft.Dynamics.Generic4  (Filtering: all columns (via SetState: statecode, statuscode))
+
+Alerts:
+  A02 (High) Microsoft.Dynamics.Generic1 (0) runs on every Update, whatever the modified columns.

@@ -1,0 +1,146 @@
+{
+  "Format": "EventPipelineInspector/1",
+  "Graphs": [
+    {
+      "EnvironmentName": "contoso-demo",
+      "EnvironmentUrl": "https://contoso-demo.crm4.dynamics.com",
+      "OrganizationId": "11111111-2222-3333-4444-555555555555",
+      "Entity": "contact",
+      "EntityDisplayName": "Contact",
+      "Message": "Update",
+      "GeneratedOn": "<date>",
+      "ToolVersion": "0.0.0.0",
+      "Nodes": [
+        {
+          "Id": "00000016-0000-0000-0000-000000000001",
+          "Kind": "PluginStep",
+          "Name": "Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact",
+          "Entity": "contact",
+          "Message": "Update",
+          "Stage": 40,
+          "RegisteredStage": 40,
+          "Mode": "Sync",
+          "Rank": 1,
+          "FilteringAttributes": [],
+          "Images": [],
+          "RunAs": "Calling user",
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "AssemblyScan",
+          "Reads": [],
+          "TypeName": "Contoso.Plugins.Contact.NotifyNewOwner",
+          "PluginTypeId": "0000020a-0000-0000-0000-000000000001",
+          "AssemblyName": "Contoso.Plugins",
+          "AssemblyVersion": "1.4.0.0",
+          "IsolationMode": "Sandbox",
+          "AsyncAutoDelete": true,
+          "ViaMessage": "Assign",
+          "ImplicitTriggerColumns": [
+            "ownerid"
+          ],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "00000014-0000-0000-0000-000000000001",
+          "Kind": "PluginStep",
+          "Name": "Contoso.Plugins.Contact.PropagateToAccount: Update of contact",
+          "Entity": "contact",
+          "Message": "Update",
+          "Stage": 40,
+          "RegisteredStage": 40,
+          "Mode": "Sync",
+          "Rank": 1,
+          "FilteringAttributes": [
+            "description"
+          ],
+          "Images": [],
+          "RunAs": "Calling user",
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {
+            "account": [
+              "revenue"
+            ]
+          },
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Annotation",
+          "Reads": [],
+          "TypeName": "Contoso.Plugins.Contact.PropagateToAccount",
+          "PluginTypeId": "00000208-0000-0000-0000-000000000001",
+          "AssemblyName": "Contoso.Plugins",
+          "AssemblyVersion": "1.4.0.0",
+          "IsolationMode": "Sandbox",
+          "AsyncAutoDelete": true,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        }
+      ],
+      "Columns": [
+        {
+          "LogicalName": "description",
+          "DisplayName": "description",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "firstname",
+          "DisplayName": "firstname",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "lastname",
+          "DisplayName": "lastname",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "parentcustomerid",
+          "DisplayName": "parentcustomerid",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        }
+      ],
+      "Warnings": []
+    }
+  ],
+  "Alerts": []
+}

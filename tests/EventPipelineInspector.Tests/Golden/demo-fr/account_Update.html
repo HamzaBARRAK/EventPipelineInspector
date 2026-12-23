@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline account / Update</title><style>
+:root{--bg:#f7f7f5;--fg:#1f2328;--muted:#656d76;--card:#fff;--line:#d8dee4;--crit:#c62828;--high:#e8590c;--med:#d4a106;--info:#5b6b7c;--tx:#eef4ff}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#9aa4ae;--card:#1f2228;--line:#30363d;--tx:#1b2433}}
+body{margin:0;padding:24px;font:14px/1.5 'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}.muted{color:var(--muted)}
+.lane{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:10px;background:var(--card)}
+.lane.tx{background:var(--tx)}.lane h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cards{display:flex;flex-wrap:wrap;gap:8px}.card{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:6px 10px;min-width:200px;max-width:340px;background:var(--card)}
+.card.Critical{border-left-color:var(--crit)}.card.High{border-left-color:var(--high)}.card.Medium{border-left-color:var(--med)}.card.Info{border-left-color:var(--info)}
+.card.off{opacity:.5}.card b{display:block}.badge{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 6px;margin:2px 2px 0 0;color:var(--muted)}
+.commit{border-top:2px dashed var(--muted);margin:14px 0;text-align:center;color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.sev{font-weight:600}.sev.Critical{color:var(--crit)}.sev.High{color:var(--high)}.sev.Medium{color:var(--med)}.sev.Info{color:var(--info)}
+@media (max-width:600px){body{padding:16px}.card{min-width:0;max-width:100%;flex:1 1 100%}}
+</style></head><body>
+<h1>Pipeline – account / Update</h1><div class="muted">Environnement : contoso-demo &#183; G&#233;n&#233;r&#233; le <date> par Event Pipeline Inspector 0.0.0.0</div>
+<div class="lane"><h3>Logique serveur d&#233;clarative (r&#232;gles m&#233;tier de port&#233;e Entit&#233;)</h3><div class="cards">
+<div class="card "><b>Credit limit required</b><span class="muted">R&#232;gle m&#233;tier · Rang 0</span><br><span class="badge">creditlimit, customertypecode</span></div>
+</div></div>
+<div class="lane tx"><h3>PreOperation (20) – dans la transaction</h3><div class="cards">
+<div class="card Medium"><b>Contoso.Plugins.Account.ValidateVat: Update of account</b><span class="muted">Plugin · Rang 1</span><br><span class="badge">vatnumber</span><span class="badge">managed</span><span class="badge">ordre non d&#233;terministe</span></div>
+<div class="card Medium"><b>Recalculate segment</b><span class="muted">Workflow temps r&#233;el · Rang 1</span><br><span class="badge">revenue</span><span class="badge">ordre non d&#233;terministe</span></div>
+<div class="card High"><b>Contoso.Plugins.Account.CalculateCreditLimit: Update of account</b><span class="muted">Plugin · Rang 2</span><br><span class="badge">revenue, numberofemployees</span><span class="badge">PreImage(pre: revenue, creditlimit)</span><span class="badge">managed</span></div>
+</div></div>
+<div class="lane tx"><h3>PostOperation (40) – dans la transaction</h3><div class="cards">
+<div class="card "><b>Contoso.Plugins.Account.ShareWithTeam: Assign of account</b><span class="muted">Plugin · Rang 1</span><br><span class="badge">toutes les colonnes (via Assign: ownerid)</span></div>
+<div class="card High"><b>Contoso.Plugins.Account.SyncToErp: Update of account</b><span class="muted">Plugin · Rang 1</span><br><span class="badge">toutes les colonnes</span></div>
+<div class="card Critical"><b>Contoso.Plugins.Account.RollupToParent: Update of account</b><span class="muted">Plugin · Rang 5</span><br><span class="badge">revenue</span></div>
+<div class="card High"><b>ERP webhook: Update of account</b><span class="muted">Webhook · Rang 10</span><br><span class="badge">name, accountnumber</span></div>
+<div class="card Info off"><b>Contoso.Plugins.Account.LegacyScoring: Update of account</b><span class="muted">Plugin · Rang 20</span><br><span class="badge">industrycode</span><span class="badge">managed</span></div>
+</div></div>
+<div class="commit">— Commit —</div>
+<div class="lane"><h3>Asynchrone – ex&#233;cut&#233; apr&#232;s le commit, ordre non garanti</h3><div class="cards">
+<div class="card Medium"><b>Contoso.Plugins.Account.AuditTrail: Update of account</b><span class="muted">Plugin · Rang 1</span><br><span class="badge">creditlimit, revenue</span><span class="badge">PostImage(post: *)</span></div>
+<div class="card High"><b>Notify the account manager</b><span class="muted">Workflow en arri&#232;re-plan · Rang 1</span><br><span class="badge">ownerid</span><span class="badge">Paul Durand</span></div>
+<div class="card "><b>Dataverse subscription 7f3c… (created by Julie Martin)</b><span class="muted">Cloud flow · Rang 1</span><br><span class="badge">telephone1</span></div>
+<div class="card "><b>Key account alert</b><span class="muted">Cloud flow · Rang 1</span><br><span class="badge">revenue [revenue gt 1000000]</span></div>
+<div class="card Medium"><b>Teams synchronization</b><span class="muted">Cloud flow · Rang 1</span><br><span class="badge">toutes les colonnes</span></div>
+</div></div>
+<div class="lane"><h3>Informatif (colonnes calcul&#233;es, cumulatives, doublons, SLA, acheminement)</h3><div class="cards">
+<div class="card "><b>Margin (new_margin)</b><span class="muted">Colonne calcul&#233;e · Rang 0</span><br><span class="badge">–</span></div>
+</div></div>
+<div class="lane"><h3>C&#244;t&#233; client (JavaScript de formulaire, r&#232;gles m&#233;tier de formulaire)</h3><div class="cards">
+<div class="card "><b>Contoso.Account.onRevenueChange</b><span class="muted">Script de formulaire · Rang 0</span><br><span class="badge">revenue</span></div>
+</div></div>
+<h2>Alertes</h2>
+<table><tr><th>Code</th><th>Sévérité</th><th>Raison</th><th>Recommandation</th></tr>
+<tr><td>A01</td><td class="sev Critical">Critique</td><td>Contoso.Plugins.Account.RollupToParent: Update of account &#233;crit revenue, qui fait partie de son propre d&#233;clencheur.</td><td>Ajouter des filtering attributes, tester context.Depth, comparer avec la PreImage avant d&#39;&#233;crire.</td></tr>
+<tr><td>A02</td><td class="sev High">&#201;lev&#233;e</td><td>Contoso.Plugins.Account.SyncToErp: Update of account (PostOperation) s&#39;ex&#233;cute &#224; chaque Update, quelles que soient les colonnes modifi&#233;es.</td><td>Limiter aux colonnes r&#233;ellement lues par le plugin.</td></tr>
+<tr><td>A04</td><td class="sev High">&#201;lev&#233;e</td><td>Contoso.Plugins.Account.CalculateCreditLimit: Update of account : moyenne 3400 ms (seuil 2000 ms).</td><td>Passer en asynchrone ou all&#233;ger la logique ; le sandbox coupe &#224; 2 minutes.</td></tr>
+<tr><td>A05</td><td class="sev High">&#201;lev&#233;e</td><td>Contoso.Plugins.Account.SyncToErp: Update of account : 10 % d&#39;&#233;checs (1500 / 15000).</td><td>Consulter le Plugin Trace Log.</td></tr>
+<tr><td>A08</td><td class="sev High">&#201;lev&#233;e</td><td>ERP webhook: Update of account : appel synchrone vers Webhook https://erp.contoso.com/hooks/account dans la transaction.</td><td>Passer en asynchrone pour sortir l&#39;appel de la transaction.</td></tr>
+<tr><td>A09</td><td class="sev High">&#201;lev&#233;e</td><td>Notify the account manager s&#39;ex&#233;cute sous Paul Durand, utilisateur d&#233;sactiv&#233; ou supprim&#233;.</td><td>Remplacer par un compte applicatif actif.</td></tr>
+<tr><td>A03</td><td class="sev Medium">Moyenne</td><td>Rang en double en PreOperation (rang 1) : Contoso.Plugins.Account.ValidateVat: Update of account, Recalculate segment.</td><td>Fixer des rangs distincts pour un ordre d&#233;terministe.</td></tr>
+<tr><td>A06</td><td class="sev Medium">Moyenne</td><td>Contoso.Plugins.Account.AuditTrail: Update of account : step asynchrone sans suppression automatique des jobs r&#233;ussis.</td><td>Activer la suppression automatique pour limiter la table asyncoperation.</td></tr>
+<tr><td>A07</td><td class="sev Medium">Moyenne</td><td>Contoso.Plugins.Account.AuditTrail: Update of account : PostImage &#171; post &#187; contient toutes les colonnes.</td><td>Lister uniquement les colonnes utiles.</td></tr>
+<tr><td>A10</td><td class="sev Medium">Moyenne</td><td>Teams synchronization : flow de port&#233;e Organisation sur Update sans colonnes de d&#233;clenchement ni filtre.</td><td>Ajouter des colonnes de d&#233;clenchement ou une condition.</td></tr>
+<tr><td>A14</td><td class="sev Info">Info</td><td>Notify the account manager : workflow classique en arri&#232;re-plan.</td><td>Envisager une migration vers Power Automate ou un plugin asynchrone.</td></tr>
+<tr><td>A15</td><td class="sev Info">Info</td><td>Contoso.Plugins.Account.LegacyScoring: Update of account est d&#233;sactiv&#233; mais toujours pr&#233;sent dans : Contoso Core.</td><td>Nettoyer ou documenter la raison.</td></tr>
+</table>
+<h2>Simulation</h2><p>Colonnes modifi&#233;es: name<br>49 &#233;l&#233;ments d&#233;clench&#233;s dont 30 synchrones &#183; temps synchrone estim&#233; 17985 ms (7 sans statistiques)</p>
+<h3>Vague 1 – account / Update (name)</h3><table>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.SyncToErp: Update of account</td><td>Aucun filtrage : toutes les colonnes</td></tr>
+<tr><td>Se d&#233;clenche</td><td>ERP webhook: Update of account</td><td>Colonnes modifi&#233;es : name</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Teams synchronization</td><td>Aucun filtrage : toutes les colonnes</td></tr>
+<tr><td>Conditionnel</td><td>Margin (new_margin)</td><td>Calcul&#233;e &#224; la lecture : jamais stock&#233;e, aucun &#233;v&#233;nement de pipeline.</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Credit limit required</td><td>Conditions sur d&#39;autres colonnes</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.ValidateVat: Update of account</td><td>Aucune colonne filtr&#233;e modifi&#233;e</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Recalculate segment</td><td>Hors liste de d&#233;clenchement</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.CalculateCreditLimit: Update of account</td><td>Aucune colonne filtr&#233;e modifi&#233;e</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.ShareWithTeam: Assign of account</td><td>Step Assign : ne s&#39;ex&#233;cute que si ownerid est dans la Target</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.RollupToParent: Update of account</td><td>Aucune colonne filtr&#233;e modifi&#233;e</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.AuditTrail: Update of account</td><td>Aucune colonne filtr&#233;e modifi&#233;e</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Notify the account manager</td><td>Hors liste de d&#233;clenchement</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Dataverse subscription 7f3c… (created by Julie Martin)</td><td>Message ou colonnes non concern&#233;s</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Key account alert</td><td>Message ou colonnes non concern&#233;s</td></tr>
+</table>
+<h3>Vague 2 – account / Update (? Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account) – conditionnel</h3><table>
+<tr><td>Conditionnel</td><td>Credit limit required</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account &#183; peut ajouter creditonhold &#224; la Target (condition)</td></tr>
+<tr><td>Conditionnel</td><td>Contoso.Plugins.Account.ValidateVat: Update of account</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Recalculate segment</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account &#183; peut ajouter customertypecode &#224; la Target (condition)</td></tr>
+<tr><td>Conditionnel</td><td>Contoso.Plugins.Account.CalculateCreditLimit: Update of account</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account &#183; peut ajouter creditlimit &#224; la Target (condition)</td></tr>
+<tr><td>Conditionnel</td><td>Contoso.Plugins.Account.SyncToErp: Update of account</td><td>Aucun filtrage : toutes les colonnes &#183; l&#39;Update n&#39;a lieu que sous condition</td></tr>
+<tr><td>Conditionnel</td><td>Contoso.Plugins.Account.RollupToParent: Update of account</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>ERP webhook: Update of account</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Contoso.Plugins.Account.AuditTrail: Update of account</td><td>Colonnes creditlimit &#233;crite par Contoso.Plugins.Account.CalculateCreditLimit: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Notify the account manager</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Dataverse subscription 7f3c… (created by Julie Martin)</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account, ERP webhook: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Key account alert</td><td>D&#233;pend du filtre revenue gt 1000000</td></tr>
+<tr><td>Conditionnel</td><td>Teams synchronization</td><td>Aucun filtrage : toutes les colonnes &#183; l&#39;Update n&#39;a lieu que sous condition</td></tr>
+<tr><td>Conditionnel</td><td>Margin (new_margin)</td><td>Calcul&#233;e &#224; la lecture : jamais stock&#233;e, aucun &#233;v&#233;nement de pipeline.</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.ShareWithTeam: Assign of account</td><td>Step Assign : ne s&#39;ex&#233;cute que si ownerid est dans la Target</td></tr>
+</table>
+<h3>Vague 2 – contact / Update (description)</h3><table>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Contact.PropagateToAccount: Update of contact</td><td>Colonnes modifi&#233;es : description</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact</td><td>Step Assign : ne s&#39;ex&#233;cute que si ownerid est dans la Target</td></tr>
+</table>
+<h3>Vague 3 – account / Update (revenue; si description)</h3><table>
+<tr><td>Se d&#233;clenche</td><td>Recalculate segment</td><td>Colonnes modifi&#233;es : revenue &#183; peut ajouter customertypecode &#224; la Target (condition)</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.CalculateCreditLimit: Update of account</td><td>Colonnes modifi&#233;es : revenue &#183; ajoute creditlimit &#224; la Target</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.SyncToErp: Update of account</td><td>Aucun filtrage : toutes les colonnes</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.RollupToParent: Update of account</td><td>Colonnes modifi&#233;es : revenue</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.AuditTrail: Update of account</td><td>Colonnes modifi&#233;es : creditlimit, revenue</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Teams synchronization</td><td>Aucun filtrage : toutes les colonnes</td></tr>
+<tr><td>Conditionnel</td><td>Key account alert</td><td>D&#233;pend du filtre revenue gt 1000000</td></tr>
+<tr><td>Conditionnel</td><td>Margin (new_margin)</td><td>Calcul&#233;e &#224; la lecture : jamais stock&#233;e, aucun &#233;v&#233;nement de pipeline.</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Credit limit required</td><td>Conditions sur d&#39;autres colonnes</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.ValidateVat: Update of account</td><td>Aucune colonne filtr&#233;e modifi&#233;e</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.ShareWithTeam: Assign of account</td><td>Step Assign : ne s&#39;ex&#233;cute que si ownerid est dans la Target</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>ERP webhook: Update of account</td><td>Aucune colonne filtr&#233;e modifi&#233;e</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Notify the account manager</td><td>Hors liste de d&#233;clenchement</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Dataverse subscription 7f3c… (created by Julie Martin)</td><td>Message ou colonnes non concern&#233;s</td></tr>
+</table>
+<h3>Vague 3 – task / Create – conditionnel</h3><table>
+<tr><td>Conditionnel</td><td>Contoso.Plugins.Task.AssignToQueue: Create of task</td><td>Le filtrage ne s&#39;applique pas &#224; ce message &#183; cette vague n&#39;a lieu que sous condition</td></tr>
+</table>
+<h3>Vague 3 – contact / Update (si description) – conditionnel</h3><table>
+<tr><td>Conditionnel</td><td>Contoso.Plugins.Contact.PropagateToAccount: Update of contact</td><td>Colonnes description &#233;crite par Teams synchronization</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact</td><td>Step Assign : ne s&#39;ex&#233;cute que si ownerid est dans la Target</td></tr>
+</table>
+<h3>Vague 4 – account / Update (revenue; si description; ? Contoso.Plugins.Account.SyncToErp: Update of account)</h3><table>
+<tr><td>Se d&#233;clenche</td><td>Recalculate segment</td><td>Colonnes modifi&#233;es : revenue &#183; peut ajouter customertypecode &#224; la Target (condition)</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.CalculateCreditLimit: Update of account</td><td>Colonnes modifi&#233;es : revenue &#183; ajoute creditlimit &#224; la Target</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.SyncToErp: Update of account</td><td>Aucun filtrage : toutes les colonnes</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.RollupToParent: Update of account</td><td>Colonnes modifi&#233;es : revenue</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.AuditTrail: Update of account</td><td>Colonnes modifi&#233;es : creditlimit, revenue</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Teams synchronization</td><td>Aucun filtrage : toutes les colonnes</td></tr>
+<tr><td>Conditionnel</td><td>Credit limit required</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account &#183; peut ajouter creditonhold &#224; la Target (condition)</td></tr>
+<tr><td>Conditionnel</td><td>Contoso.Plugins.Account.ValidateVat: Update of account</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>ERP webhook: Update of account</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Notify the account manager</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Dataverse subscription 7f3c… (created by Julie Martin)</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Key account alert</td><td>D&#233;pend du filtre revenue gt 1000000</td></tr>
+<tr><td>Conditionnel</td><td>Margin (new_margin)</td><td>Calcul&#233;e &#224; la lecture : jamais stock&#233;e, aucun &#233;v&#233;nement de pipeline.</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.ShareWithTeam: Assign of account</td><td>Step Assign : ne s&#39;ex&#233;cute que si ownerid est dans la Target</td></tr>
+</table>
+<h3>Vague 5 – account / Update (revenue; si description; ? Contoso.Plugins.Account.SyncToErp: Update of account)</h3><table>
+<tr><td>Se d&#233;clenche</td><td>Recalculate segment</td><td>Colonnes modifi&#233;es : revenue &#183; peut ajouter customertypecode &#224; la Target (condition)</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.CalculateCreditLimit: Update of account</td><td>Colonnes modifi&#233;es : revenue &#183; ajoute creditlimit &#224; la Target</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.SyncToErp: Update of account</td><td>Aucun filtrage : toutes les colonnes</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.RollupToParent: Update of account</td><td>Colonnes modifi&#233;es : revenue</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Contoso.Plugins.Account.AuditTrail: Update of account</td><td>Colonnes modifi&#233;es : creditlimit, revenue</td></tr>
+<tr><td>Se d&#233;clenche</td><td>Teams synchronization</td><td>Aucun filtrage : toutes les colonnes</td></tr>
+<tr><td>Conditionnel</td><td>Credit limit required</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account &#183; peut ajouter creditonhold &#224; la Target (condition)</td></tr>
+<tr><td>Conditionnel</td><td>Contoso.Plugins.Account.ValidateVat: Update of account</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>ERP webhook: Update of account</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Notify the account manager</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Dataverse subscription 7f3c… (created by Julie Martin)</td><td>Peut &#234;tre d&#233;clench&#233; par les &#233;critures inconnues de Contoso.Plugins.Account.SyncToErp: Update of account</td></tr>
+<tr><td>Conditionnel</td><td>Key account alert</td><td>D&#233;pend du filtre revenue gt 1000000</td></tr>
+<tr><td>Conditionnel</td><td>Margin (new_margin)</td><td>Calcul&#233;e &#224; la lecture : jamais stock&#233;e, aucun &#233;v&#233;nement de pipeline.</td></tr>
+<tr><td>Ne se d&#233;clenche pas</td><td>Contoso.Plugins.Account.ShareWithTeam: Assign of account</td><td>Step Assign : ne s&#39;ex&#233;cute que si ownerid est dans la Target</td></tr>
+</table>
+<p class="muted">Boucle : task / Create est red&#233;clench&#233; avec les m&#234;mes colonnes ().</p>
+<p class="muted">Boucle : contact / Update est red&#233;clench&#233; avec les m&#234;mes colonnes (description).</p>
+<p class="muted">Boucle : task / Create est red&#233;clench&#233; avec les m&#234;mes colonnes ().</p>
+<p class="muted">Boucle : contact / Update est red&#233;clench&#233; avec les m&#234;mes colonnes (description).</p>
+<p class="muted">Boucle : account / Update est red&#233;clench&#233; avec les m&#234;mes colonnes (revenue, description).</p>
+<p class="muted">Boucle : task / Create est red&#233;clench&#233; avec les m&#234;mes colonnes ().</p>
+<p class="muted">Boucle : contact / Update est red&#233;clench&#233; avec les m&#234;mes colonnes (description).</p>
+<p class="muted">Hypoth&#232;se pessimiste : les &#233;critures de ces &#233;l&#233;ments sont inconnues et peuvent d&#233;clencher des &#233;l&#233;ments filtr&#233;s (affich&#233;s conditionnels). D&#233;clarez-les dans le fichier d&#39;annotations pour lever le doute : Contoso.Plugins.Account.SyncToErp: Update of account</p>
+<p class="muted">Les syst&#232;mes externes appel&#233;s par webhook / service endpoint peuvent r&#233;&#233;crire dans Dataverse (nouvelle op&#233;ration, hors de cette cha&#238;ne) ; d&#233;clarez leurs &#233;critures dans le fichier d&#39;annotations : ERP webhook: Update of account</p>
+</body></html>

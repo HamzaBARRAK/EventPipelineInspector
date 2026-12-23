@@ -1,0 +1,98 @@
+{
+  "Request": {
+    "Entity": "new_table3",
+    "Message": "Create",
+    "ChangedColumns": [],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "new_table3",
+      "Message": "Create",
+      "ChangedColumns": [],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "new_table3",
+        "Message": "Create",
+        "Columns": [],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:06c0359f33e2ad733cd584ad7f085665:Create",
+            "NodeName": "Contoso.Plugins.Step3_1",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table3",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message · adds ownerid to the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "ownerid"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:4bc8d4dac39882027a4bc93ef44ce728:Create",
+            "NodeName": "Contoso.Plugins.Step3_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 1,
+            "Entity": "new_table3",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message · adds telephone1 to the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "RealtimeWorkflow:826af3b46d7a7e7c4397f95f03ab61a9:Create",
+            "NodeName": "Contoso.Plugins.Step3_3",
+            "Kind": "RealtimeWorkflow",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 1,
+            "Entity": "new_table3",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Workflow triggered by this message · adds description to the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "description",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Step3_1, Contoso.Plugins.Step3_4"
+    ]
+  },
+  "Alerts": []
+}

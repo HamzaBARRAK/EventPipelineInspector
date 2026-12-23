@@ -1,0 +1,47 @@
+{
+  "Nodes": [
+    "PluginStep:06c0359f33e2ad733cd584ad7f085665:Create",
+    "PluginStep:4bc8d4dac39882027a4bc93ef44ce728:Create",
+    "RealtimeWorkflow:826af3b46d7a7e7c4397f95f03ab61a9:Create"
+  ],
+  "Alerts": [
+    {
+      "Code": "A11",
+      "Severity": "High",
+      "Title": "Write conflict",
+      "Reason": "Column telephone1 is written by: Contoso.Plugins.Step3_4, Contoso.Plugins.Step3_3.",
+      "Recommendation": "Group the logic or set the order explicitly.",
+      "NodeKeys": [
+        "PluginStep:4bc8d4dac39882027a4bc93ef44ce728:Create",
+        "RealtimeWorkflow:826af3b46d7a7e7c4397f95f03ab61a9:Create"
+      ],
+      "NodeIds": [
+        "4bc8d4da-c398-8202-7a4b-c93ef44ce728",
+        "826af3b4-6d7a-7e7c-4397-f95f03ab61a9"
+      ],
+      "Entity": "new_table3",
+      "Message": "Create",
+      "IgnoreKey": "A11:4bc8d4dac39882027a4bc93ef44ce728",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A03",
+      "Severity": "Medium",
+      "Title": "Duplicate rank",
+      "Reason": "Same rank in PreOperation (rank 1): Contoso.Plugins.Step3_4, Contoso.Plugins.Step3_3.",
+      "Recommendation": "Set distinct ranks for a deterministic order.",
+      "NodeKeys": [
+        "PluginStep:4bc8d4dac39882027a4bc93ef44ce728:Create",
+        "RealtimeWorkflow:826af3b46d7a7e7c4397f95f03ab61a9:Create"
+      ],
+      "NodeIds": [
+        "4bc8d4da-c398-8202-7a4b-c93ef44ce728",
+        "826af3b4-6d7a-7e7c-4397-f95f03ab61a9"
+      ],
+      "Entity": "new_table3",
+      "Message": "Create",
+      "IgnoreKey": "A03:4bc8d4dac39882027a4bc93ef44ce728",
+      "IsIgnored": false
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "Request": {
+    "Entity": "new_table2",
+    "Message": "Delete",
+    "ChangedColumns": [],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "new_table2",
+      "Message": "Delete",
+      "ChangedColumns": [],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "new_table2",
+        "Message": "Delete",
+        "Columns": [],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:39661ede234fc8b7f137320fa3695717:Delete",
+            "NodeName": "Contoso.Plugins.Step2_2",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 1,
+            "Entity": "new_table2",
+            "Message": "Delete",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:97eeef5a5b90d64f272740d95a402495:Delete",
+            "NodeName": "Contoso.Plugins.Step2_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 0,
+            "Entity": "new_table2",
+            "Message": "Delete",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "RealtimeWorkflow:4a29680fd4344ee5b25a47e11843b419:Delete",
+            "NodeName": "Contoso.Plugins.Step2_3",
+            "Kind": "RealtimeWorkflow",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "new_table2",
+            "Message": "Delete",
+            "Outcome": "Triggered",
+            "Reason": "Workflow triggered by this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "description",
+              "revenue"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:c62cc94a0495d7ead8e98f2fe55b3268:Delete",
+            "NodeName": "Contoso.Plugins.Step2_0",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 2,
+            "Entity": "new_table2",
+            "Message": "Delete",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "statuscode",
+              "ownerid"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "new_table3",
+        "Message": "Update",
+        "Columns": [
+          "name"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [
+          "PluginStep:39661ede234fc8b7f137320fa3695717:Delete",
+          "PluginStep:97eeef5a5b90d64f272740d95a402495:Delete"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:fbfa625397e0c9be9dbb0509e68fc833:Update",
+            "NodeName": "Contoso.Plugins.Step3_2",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 0,
+            "Entity": "new_table3",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "SetState step: runs only when statecode, statuscode is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "statuscode",
+              "ownerid",
+              "description",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "new_table2",
+        "Message": "Update",
+        "Columns": [
+          "description",
+          "name",
+          "ownerid",
+          "revenue",
+          "statuscode"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [
+          "PluginStep:97eeef5a5b90d64f272740d95a402495:Delete",
+          "RealtimeWorkflow:4a29680fd4344ee5b25a47e11843b419:Delete",
+          "PluginStep:c62cc94a0495d7ead8e98f2fe55b3268:Delete"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:fa2ac5e8db4cafdadd739ea5805eb983:Update",
+            "NodeName": "Contoso.Plugins.Step2_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 1,
+            "Entity": "new_table2",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: statuscode",
+            "MatchedColumns": [
+              "statuscode"
+            ],
+            "WrittenColumns": [
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:ac02147d302fdfe6b5fe7fc535ed868f:Update",
+            "NodeName": "Contoso.Plugins.Step2_1",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "new_table2",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: ownerid",
+            "MatchedColumns": [
+              "ownerid"
+            ],
+            "WrittenColumns": [
+              "ownerid",
+              "revenue",
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [
+      "PluginStep:ac02147d302fdfe6b5fe7fc535ed868f:Update"
+    ],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Loop: new_table3 / Update is triggered again with the same columns (name).",
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Step2_2, Contoso.Plugins.Step2_4, Contoso.Plugins.Step2_0, Contoso.Plugins.Step2_5, Contoso.Plugins.Step2_1"
+    ]
+  },
+  "Alerts": [
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "The simulation loops on: Contoso.Plugins.Step2_1.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "PluginStep:ac02147d302fdfe6b5fe7fc535ed868f:Update"
+      ],
+      "NodeIds": [],
+      "Entity": "new_table2",
+      "Message": "Delete",
+      "IgnoreKey": "A01",
+      "IsIgnored": false
+    }
+  ]
+}

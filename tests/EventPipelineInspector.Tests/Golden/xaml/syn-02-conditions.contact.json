@@ -1,0 +1,181 @@
+{
+  "Reads": [],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "customertypecode"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "GreaterThan"
+          },
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "Equal"
+          }
+        ]
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "account",
+      "Operation": "Assign",
+      "Columns": [
+        "ownerid"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "Null"
+          },
+          {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "And",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Unknown",
+                    "Values": [],
+                    "Children": [],
+                    "Text": "GreaterThan"
+                  },
+                  {
+                    "Kind": "Unknown",
+                    "Values": [],
+                    "Children": [],
+                    "Text": "Equal"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "account",
+      "Operation": "SetState",
+      "Columns": [
+        "statecode",
+        "statuscode"
+      ],
+      "Condition": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "True"
+          },
+          {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "Null"
+              }
+            ]
+          },
+          {
+            "Kind": "Not",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "And",
+                "Values": [],
+                "Children": [
+                  {
+                    "Kind": "Unknown",
+                    "Values": [],
+                    "Children": [],
+                    "Text": "GreaterThan"
+                  },
+                  {
+                    "Kind": "Unknown",
+                    "Values": [],
+                    "Children": [],
+                    "Text": "Equal"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "customertypecode"
+    ]
+  },
+  "Creates": {},
+  "ChildWorkflowCalls": [
+    {
+      "Item1": "11111111-2222-4333-8444-555555555555",
+      "Item2": "account",
+      "Item3": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "NotNull"
+          },
+          {
+            "Kind": "And",
+            "Values": [],
+            "Children": [
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "GreaterThan"
+              },
+              {
+                "Kind": "Unknown",
+                "Values": [],
+                "Children": [],
+                "Text": "Equal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "ChildWorkflows": [
+    "11111111-2222-4333-8444-555555555555"
+  ],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

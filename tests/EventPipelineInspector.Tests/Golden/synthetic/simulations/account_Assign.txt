@@ -1,0 +1,6 @@
+Pipeline account / Assign – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    1  Plugin – Contoso.Plugins.Step0_5  (Filtering: ownerid, description, revenue (via Update: ownerid))
+
+Simulation (): 1 elements triggered including 1 synchronous · estimated synchronous time 0 ms (1 without statistics)

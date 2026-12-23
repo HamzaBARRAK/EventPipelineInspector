@@ -1,0 +1,25 @@
+{
+  "Nodes": [
+    "PluginStep:0000000a000000000000000000000001:Retrieve",
+    "CalculatedColumn:a3f326e5444d5a6a2ee6357b61ed8302:Retrieve"
+  ],
+  "Alerts": [
+    {
+      "Code": "A12",
+      "Severity": "High",
+      "Title": "Plugin on read",
+      "Reason": "Contoso.Plugins.Account.MaskIban: Retrieve of account: synchronous step on Retrieve.",
+      "Recommendation": "Check the impact on every view and every form.",
+      "NodeKeys": [
+        "PluginStep:0000000a000000000000000000000001:Retrieve"
+      ],
+      "NodeIds": [
+        "0000000a-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Retrieve",
+      "IgnoreKey": "A12:0000000a000000000000000000000001",
+      "IsIgnored": false
+    }
+  ]
+}

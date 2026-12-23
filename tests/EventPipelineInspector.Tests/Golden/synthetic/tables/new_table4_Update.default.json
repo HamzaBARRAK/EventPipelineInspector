@@ -1,0 +1,118 @@
+{
+  "Nodes": [
+    "PluginStep:6b502fbbc1fdbaf002b83521a53a20c3:Update",
+    "PluginStep:265b8b0515b6fab5ca4206ded33e1987:Update",
+    "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update",
+    "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update"
+  ],
+  "Alerts": [
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "Contoso.Plugins.Step4_5 writes statuscode, which is part of its own trigger.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update"
+      ],
+      "NodeIds": [
+        "0417c6d4-bf6f-14da-59e1-5ebab27a9172"
+      ],
+      "Entity": "new_table4",
+      "Message": "Update",
+      "IgnoreKey": "A01:0417c6d4bf6f14da59e15ebab27a9172",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "Contoso.Plugins.Step4_3 writes description, telephone1, which is part of its own trigger.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update"
+      ],
+      "NodeIds": [
+        "f91778ff-3229-ab06-e14f-a625ae90f567"
+      ],
+      "Entity": "new_table4",
+      "Message": "Update",
+      "IgnoreKey": "A01:f91778ff3229ab06e14fa625ae90f567",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "Contoso.Plugins.Step4_5 and Contoso.Plugins.Step4_3 re-trigger each other (statuscode, telephone1, description).",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update",
+        "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update"
+      ],
+      "NodeIds": [
+        "0417c6d4-bf6f-14da-59e1-5ebab27a9172",
+        "f91778ff-3229-ab06-e14f-a625ae90f567"
+      ],
+      "Entity": "new_table4",
+      "Message": "Update",
+      "IgnoreKey": "A01:0417c6d4bf6f14da59e15ebab27a9172",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A11",
+      "Severity": "High",
+      "Title": "Write conflict",
+      "Reason": "Column description is written by: Contoso.Plugins.Step4_4, Contoso.Plugins.Step4_3.",
+      "Recommendation": "Group the logic or set the order explicitly.",
+      "NodeKeys": [
+        "PluginStep:6b502fbbc1fdbaf002b83521a53a20c3:Update",
+        "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update"
+      ],
+      "NodeIds": [
+        "6b502fbb-c1fd-baf0-02b8-3521a53a20c3",
+        "f91778ff-3229-ab06-e14f-a625ae90f567"
+      ],
+      "Entity": "new_table4",
+      "Message": "Update",
+      "IgnoreKey": "A11:6b502fbbc1fdbaf002b83521a53a20c3",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A11",
+      "Severity": "High",
+      "Title": "Write conflict",
+      "Reason": "Column telephone1 is written by: Contoso.Plugins.Step4_5, Contoso.Plugins.Step4_3.",
+      "Recommendation": "Group the logic or set the order explicitly.",
+      "NodeKeys": [
+        "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update",
+        "RealtimeWorkflow:f91778ff3229ab06e14fa625ae90f567:Update"
+      ],
+      "NodeIds": [
+        "0417c6d4-bf6f-14da-59e1-5ebab27a9172",
+        "f91778ff-3229-ab06-e14f-a625ae90f567"
+      ],
+      "Entity": "new_table4",
+      "Message": "Update",
+      "IgnoreKey": "A11:0417c6d4bf6f14da59e15ebab27a9172",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A06",
+      "Severity": "Medium",
+      "Title": "Async jobs kept",
+      "Reason": "Contoso.Plugins.Step4_5: asynchronous step without automatic deletion of successful jobs.",
+      "Recommendation": "Enable automatic deletion to limit the asyncoperation table.",
+      "NodeKeys": [
+        "PluginStep:0417c6d4bf6f14da59e15ebab27a9172:Update"
+      ],
+      "NodeIds": [
+        "0417c6d4-bf6f-14da-59e1-5ebab27a9172"
+      ],
+      "Entity": "new_table4",
+      "Message": "Update",
+      "IgnoreKey": "A06:0417c6d4bf6f14da59e15ebab27a9172",
+      "IsIgnored": false
+    }
+  ]
+}

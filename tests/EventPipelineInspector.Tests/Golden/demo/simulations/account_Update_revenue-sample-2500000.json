@@ -1,0 +1,670 @@
+{
+  "Request": {
+    "Entity": "account",
+    "Message": "Update",
+    "ChangedColumns": [
+      "revenue"
+    ],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {
+      "revenue": "2500000"
+    },
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "account",
+      "Message": "Update",
+      "ChangedColumns": [
+        "revenue"
+      ],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {
+        "revenue": "2500000"
+      },
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "account",
+        "Message": "Update",
+        "Columns": [
+          "revenue"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "BusinessRule:00000012000000000000000000000001:Update",
+            "NodeName": "Credit limit required",
+            "Kind": "BusinessRule",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Conditions on other columns",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "creditonhold"
+            ],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "PluginStep:00000001000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.ValidateVat: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "No filtered column modified",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "AssemblyScan",
+            "AverageDurationMs": 45.0
+          },
+          {
+            "NodeKey": "RealtimeWorkflow:00000002000000000000000000000001:Update",
+            "NodeName": "Recalculate segment",
+            "Kind": "RealtimeWorkflow",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: revenue · adds customertypecode to the Target",
+            "MatchedColumns": [
+              "revenue"
+            ],
+            "WrittenColumns": [
+              "customertypecode"
+            ],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "PluginStep:00000003000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.CalculateCreditLimit: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: revenue · adds creditlimit to the Target",
+            "MatchedColumns": [
+              "revenue"
+            ],
+            "WrittenColumns": [
+              "creditlimit"
+            ],
+            "WritesSource": "Annotation",
+            "AverageDurationMs": 3400.0
+          },
+          {
+            "NodeKey": "PluginStep:00000009000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.ShareWithTeam: Assign of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:00000004000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.SyncToErp: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown",
+            "AverageDurationMs": 850.0
+          },
+          {
+            "NodeKey": "PluginStep:00000005000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.RollupToParent: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 5,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: revenue",
+            "MatchedColumns": [
+              "revenue"
+            ],
+            "WrittenColumns": [
+              "revenue"
+            ],
+            "WritesSource": "Annotation"
+          },
+          {
+            "NodeKey": "Webhook:00000006000000000000000000000001:Update",
+            "NodeName": "ERP webhook: Update of account",
+            "Kind": "Webhook",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 10,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "No filtered column modified",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:00000007000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.AuditTrail: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: creditlimit, revenue",
+            "MatchedColumns": [
+              "creditlimit",
+              "revenue"
+            ],
+            "WrittenColumns": [],
+            "WritesSource": "Annotation"
+          },
+          {
+            "NodeKey": "BackgroundWorkflow:0000000d000000000000000000000001:Update",
+            "NodeName": "Notify the account manager",
+            "Kind": "BackgroundWorkflow",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Not in the trigger list",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "CloudFlow:00000011000000000000000000000001:Update",
+            "NodeName": "Dataverse subscription 7f3c… (created by Julie Martin)",
+            "Kind": "CloudFlow",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Message or columns not concerned",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "CloudFlow:00000010000000000000000000000001:Update",
+            "NodeName": "Key account alert",
+            "Kind": "CloudFlow",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: revenue · filter revenue gt 1000000 true for the sample values",
+            "MatchedColumns": [
+              "revenue"
+            ],
+            "WrittenColumns": [
+              "description"
+            ],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "CloudFlow:0000000f000000000000000000000001:Update",
+            "NodeName": "Teams synchronization",
+            "Kind": "CloudFlow",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "description"
+            ],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "CalculatedColumn:a3f326e5444d5a6a2ee6357b61ed8302:Update",
+            "NodeName": "Margin (new_margin)",
+            "Kind": "CalculatedColumn",
+            "Mode": "Informational",
+            "Stage": 40,
+            "Rank": 0,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "Calculated on read: never stored, no pipeline event.",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "new_margin"
+            ],
+            "WritesSource": "Definition"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "account",
+        "Message": "Update",
+        "Columns": [
+          "description",
+          "revenue"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [
+          "Contoso.Plugins.Account.SyncToErp: Update of account"
+        ],
+        "IsConditional": false,
+        "CausedBy": [
+          "PluginStep:00000004000000000000000000000001:Update",
+          "PluginStep:00000005000000000000000000000001:Update",
+          "CloudFlow:00000010000000000000000000000001:Update"
+        ],
+        "Items": [
+          {
+            "NodeKey": "BusinessRule:00000012000000000000000000000001:Update",
+            "NodeName": "Credit limit required",
+            "Kind": "BusinessRule",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 0,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account · may add creditonhold to the Target (condition)",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "creditonhold"
+            ],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "PluginStep:00000001000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.ValidateVat: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "AssemblyScan",
+            "AverageDurationMs": 45.0
+          },
+          {
+            "NodeKey": "RealtimeWorkflow:00000002000000000000000000000001:Update",
+            "NodeName": "Recalculate segment",
+            "Kind": "RealtimeWorkflow",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: revenue · adds customertypecode to the Target",
+            "MatchedColumns": [
+              "revenue"
+            ],
+            "WrittenColumns": [
+              "customertypecode"
+            ],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "PluginStep:00000003000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.CalculateCreditLimit: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: revenue · adds creditlimit to the Target",
+            "MatchedColumns": [
+              "revenue"
+            ],
+            "WrittenColumns": [
+              "creditlimit"
+            ],
+            "WritesSource": "Annotation",
+            "AverageDurationMs": 3400.0
+          },
+          {
+            "NodeKey": "PluginStep:00000009000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.ShareWithTeam: Assign of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:00000004000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.SyncToErp: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown",
+            "AverageDurationMs": 850.0
+          },
+          {
+            "NodeKey": "PluginStep:00000005000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.RollupToParent: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 5,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: revenue",
+            "MatchedColumns": [
+              "revenue"
+            ],
+            "WrittenColumns": [
+              "revenue"
+            ],
+            "WritesSource": "Annotation"
+          },
+          {
+            "NodeKey": "Webhook:00000006000000000000000000000001:Update",
+            "NodeName": "ERP webhook: Update of account",
+            "Kind": "Webhook",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 10,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:00000007000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Account.AuditTrail: Update of account",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: creditlimit, revenue",
+            "MatchedColumns": [
+              "creditlimit",
+              "revenue"
+            ],
+            "WrittenColumns": [],
+            "WritesSource": "Annotation"
+          },
+          {
+            "NodeKey": "BackgroundWorkflow:0000000d000000000000000000000001:Update",
+            "NodeName": "Notify the account manager",
+            "Kind": "BackgroundWorkflow",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "CloudFlow:00000011000000000000000000000001:Update",
+            "NodeName": "Dataverse subscription 7f3c… (created by Julie Martin)",
+            "Kind": "CloudFlow",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "May be triggered by the unknown writes of Contoso.Plugins.Account.SyncToErp: Update of account",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "CloudFlow:00000010000000000000000000000001:Update",
+            "NodeName": "Key account alert",
+            "Kind": "CloudFlow",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: revenue · filter revenue gt 1000000 true for the sample values",
+            "MatchedColumns": [
+              "revenue"
+            ],
+            "WrittenColumns": [
+              "description"
+            ],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "CloudFlow:0000000f000000000000000000000001:Update",
+            "NodeName": "Teams synchronization",
+            "Kind": "CloudFlow",
+            "Mode": "Async",
+            "Stage": 99,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "description"
+            ],
+            "WritesSource": "Definition"
+          },
+          {
+            "NodeKey": "CalculatedColumn:a3f326e5444d5a6a2ee6357b61ed8302:Update",
+            "NodeName": "Margin (new_margin)",
+            "Kind": "CalculatedColumn",
+            "Mode": "Informational",
+            "Stage": 40,
+            "Rank": 0,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Conditional",
+            "Reason": "Calculated on read: never stored, no pipeline event.",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "new_margin"
+            ],
+            "WritesSource": "Definition"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "task",
+        "Message": "Create",
+        "Columns": [],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [
+          "PluginStep:00000007000000000000000000000001:Update"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:00000015000000000000000000000001:Create",
+            "NodeName": "Contoso.Plugins.Task.AssignToQueue: Create of task",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "task",
+            "Message": "Create",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "AssemblyScan"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "contact",
+        "Message": "Update",
+        "Columns": [
+          "description"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [
+          "CloudFlow:0000000f000000000000000000000001:Update"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:00000016000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Contact.NotifyNewOwner: Assign of contact",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "contact",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "Assign step: runs only when ownerid is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [],
+            "WritesSource": "AssemblyScan"
+          },
+          {
+            "NodeKey": "PluginStep:00000014000000000000000000000001:Update",
+            "NodeName": "Contoso.Plugins.Contact.PropagateToAccount: Update of contact",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 1,
+            "Entity": "contact",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: description",
+            "MatchedColumns": [
+              "description"
+            ],
+            "WrittenColumns": [
+              "revenue"
+            ],
+            "WritesSource": "Annotation"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [
+      "PluginStep:00000005000000000000000000000001:Update",
+      "PluginStep:00000004000000000000000000000001:Update",
+      "CloudFlow:00000010000000000000000000000001:Update",
+      "PluginStep:00000014000000000000000000000001:Update",
+      "PluginStep:00000007000000000000000000000001:Update",
+      "CloudFlow:0000000f000000000000000000000001:Update"
+    ],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Loop: account / Update is triggered again with the same columns (revenue, description).",
+      "Loop: task / Create is triggered again with the same columns ().",
+      "Loop: contact / Update is triggered again with the same columns (description).",
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Account.SyncToErp: Update of account",
+      "External systems called by webhook / service endpoint may write back to Dataverse (new operation, outside this chain); declare their writes in the annotations file: ERP webhook: Update of account"
+    ]
+  },
+  "Alerts": [
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "The simulation loops on: Contoso.Plugins.Account.SyncToErp: Update of account, Contoso.Plugins.Account.RollupToParent: Update of account, Contoso.Plugins.Account.AuditTrail: Update of account, Key account alert, Teams synchronization, Contoso.Plugins.Contact.PropagateToAccount: Update of contact.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "PluginStep:00000005000000000000000000000001:Update",
+        "PluginStep:00000004000000000000000000000001:Update",
+        "CloudFlow:00000010000000000000000000000001:Update",
+        "PluginStep:00000014000000000000000000000001:Update",
+        "PluginStep:00000007000000000000000000000001:Update",
+        "CloudFlow:0000000f000000000000000000000001:Update"
+      ],
+      "NodeIds": [
+        "00000005-0000-0000-0000-000000000001",
+        "00000004-0000-0000-0000-000000000001",
+        "00000010-0000-0000-0000-000000000001",
+        "00000007-0000-0000-0000-000000000001",
+        "0000000f-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A01:00000005000000000000000000000001",
+      "IsIgnored": false
+    }
+  ]
+}

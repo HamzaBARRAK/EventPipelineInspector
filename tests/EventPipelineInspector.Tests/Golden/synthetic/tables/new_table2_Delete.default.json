@@ -1,0 +1,29 @@
+{
+  "Nodes": [
+    "PluginStep:39661ede234fc8b7f137320fa3695717:Delete",
+    "PluginStep:97eeef5a5b90d64f272740d95a402495:Delete",
+    "RealtimeWorkflow:4a29680fd4344ee5b25a47e11843b419:Delete",
+    "PluginStep:c62cc94a0495d7ead8e98f2fe55b3268:Delete"
+  ],
+  "Alerts": [
+    {
+      "Code": "A11",
+      "Severity": "High",
+      "Title": "Write conflict",
+      "Reason": "Column name is written by: Contoso.Plugins.Step2_4, Contoso.Plugins.Step2_0.",
+      "Recommendation": "Group the logic or set the order explicitly.",
+      "NodeKeys": [
+        "PluginStep:97eeef5a5b90d64f272740d95a402495:Delete",
+        "PluginStep:c62cc94a0495d7ead8e98f2fe55b3268:Delete"
+      ],
+      "NodeIds": [
+        "97eeef5a-5b90-d64f-2727-40d95a402495",
+        "c62cc94a-0495-d7ea-d8e9-8f2fe55b3268"
+      ],
+      "Entity": "new_table2",
+      "Message": "Delete",
+      "IgnoreKey": "A11:97eeef5a5b90d64f272740d95a402495",
+      "IsIgnored": false
+    }
+  ]
+}

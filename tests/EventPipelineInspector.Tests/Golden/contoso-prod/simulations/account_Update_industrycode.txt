@@ -1,0 +1,41 @@
+Pipeline account / Update – contoso-prod
+
+[Server-side declarative logic (entity-scope business rules)]
+    0  Business rule – Credit limit required  (Filtering: creditlimit, customertypecode)
+
+[PreOperation (20) – in the transaction]
+    1  Plugin – Contoso.Plugins.Account.ValidateVat: Update of account  (Filtering: vatnumber, name)
+    1  Real-time workflow – Recalculate segment  (Filtering: revenue)
+    2  Plugin – Contoso.Plugins.Account.CalculateCreditLimit: Update of account  (Filtering: revenue, numberofemployees)
+
+[PostOperation (40) – in the transaction]
+    1  Plugin – Contoso.Plugins.Account.ShareWithTeam: Assign of account  (Filtering: all columns (via Assign: ownerid))
+    3  Plugin – Contoso.Plugins.Account.SyncToErp: Update of account  (Filtering: all columns)
+    5  Plugin – Contoso.Plugins.Account.RollupToParent: Update of account  (Filtering: revenue)
+   10  Webhook – ERP webhook: Update of account  (Filtering: name, accountnumber)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    1  Plugin – Contoso.Plugins.Account.AuditTrail: Update of account  (Filtering: creditlimit, revenue)
+    1  Background workflow – Notify the account manager  (Filtering: ownerid)
+    1  Cloud flow – Dataverse subscription 7f3c… (created by Julie Martin)  (Filtering: telephone1)
+    1  Cloud flow – Key account alert  (Filtering: revenue [revenue gt 1000000])
+
+[Informational (calculated columns, rollups, duplicate detection, SLA, routing)]
+    0  Calculated column – Margin (new_margin)  (Filtering: –)
+
+[Client side (form JavaScript, form-scope business rules)]
+    0  Form script – Contoso.Account.onRevenueChange  (Filtering: revenue)
+
+Alerts:
+  A01 (Critical) Contoso.Plugins.Account.RollupToParent: Update of account writes revenue, which is part of its own trigger.
+  A02 (High) Contoso.Plugins.Account.SyncToErp: Update of account (PostOperation) runs on every Update, whatever the modified columns.
+  A04 (High) Contoso.Plugins.Account.CalculateCreditLimit: Update of account: average 3400 ms (threshold 2000 ms).
+  A05 (High) Contoso.Plugins.Account.SyncToErp: Update of account: 10 % failures (1500 / 15000).
+  A08 (High) ERP webhook: Update of account: synchronous call to Webhook https://erp.contoso.com/hooks/account inside the transaction.
+  A09 (High) Notify the account manager runs as Paul Durand, a disabled or deleted user.
+  A03 (Medium) Same rank in PreOperation (rank 1): Contoso.Plugins.Account.ValidateVat: Update of account, Recalculate segment.
+  A06 (Medium) Contoso.Plugins.Account.AuditTrail: Update of account: asynchronous step without automatic deletion of successful jobs.
+  A07 (Medium) Contoso.Plugins.Account.AuditTrail: Update of account: PostImage "post" contains every column.
+  A14 (Info) Notify the account manager: classic background workflow.
+
+Simulation (industrycode): 19 elements triggered including 13 synchronous · estimated synchronous time 9395 ms (3 without statistics)

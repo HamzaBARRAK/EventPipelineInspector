@@ -1,0 +1,44 @@
+{
+  "Nodes": [
+    "PluginStep:2d54c4f79b1757967435546699588630:SetState",
+    "PluginStep:2267b425a27c8d64732f37dd3f160f85:SetState"
+  ],
+  "Alerts": [
+    {
+      "Code": "A11",
+      "Severity": "High",
+      "Title": "Write conflict",
+      "Reason": "Column telephone1 is written by: Contoso.Plugins.Step0_4, Contoso.Plugins.Step0_1.",
+      "Recommendation": "Group the logic or set the order explicitly.",
+      "NodeKeys": [
+        "PluginStep:2d54c4f79b1757967435546699588630:SetState",
+        "PluginStep:2267b425a27c8d64732f37dd3f160f85:SetState"
+      ],
+      "NodeIds": [
+        "2d54c4f7-9b17-5796-7435-546699588630",
+        "2267b425-a27c-8d64-732f-37dd3f160f85"
+      ],
+      "Entity": "account",
+      "Message": "SetState",
+      "IgnoreKey": "A11:2d54c4f79b1757967435546699588630",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A06",
+      "Severity": "Medium",
+      "Title": "Async jobs kept",
+      "Reason": "Contoso.Plugins.Step0_1: asynchronous step without automatic deletion of successful jobs.",
+      "Recommendation": "Enable automatic deletion to limit the asyncoperation table.",
+      "NodeKeys": [
+        "PluginStep:2267b425a27c8d64732f37dd3f160f85:SetState"
+      ],
+      "NodeIds": [
+        "2267b425-a27c-8d64-732f-37dd3f160f85"
+      ],
+      "Entity": "account",
+      "Message": "SetState",
+      "IgnoreKey": "A06:2267b425a27c8d64732f37dd3f160f85",
+      "IsIgnored": false
+    }
+  ]
+}

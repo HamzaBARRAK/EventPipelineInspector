@@ -1,0 +1,122 @@
+{
+  "Reads": [
+    "revenue"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "SetState",
+      "Columns": [
+        "statecode",
+        "statuscode"
+      ],
+      "Condition": {
+        "Kind": "Compare",
+        "Column": "revenue",
+        "Operator": "GreaterEqual",
+        "Values": [
+          "1000000"
+        ],
+        "Children": []
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "account",
+      "Operation": "Assign",
+      "Columns": [
+        "ownerid"
+      ],
+      "Condition": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterEqual",
+            "Values": [
+              "1000000"
+            ],
+            "Children": []
+          }
+        ]
+      },
+      "UnknownColumns": false
+    },
+    {
+      "Entity": "task",
+      "Operation": "Create",
+      "Columns": [
+        "subject",
+        "regardingobjectid"
+      ],
+      "Condition": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterEqual",
+            "Values": [
+              "1000000"
+            ],
+            "Children": []
+          }
+        ]
+      },
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {},
+  "Creates": {
+    "task": [
+      "subject",
+      "regardingobjectid"
+    ]
+  },
+  "ChildWorkflowCalls": [
+    {
+      "Item1": "c0a1c2d3-0000-4000-8000-123456789abc",
+      "Item2": "contact",
+      "Item3": {
+        "Kind": "Not",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "revenue",
+            "Operator": "GreaterEqual",
+            "Values": [
+              "1000000"
+            ],
+            "Children": []
+          }
+        ]
+      }
+    }
+  ],
+  "ChildWorkflows": [
+    "c0a1c2d3-0000-4000-8000-123456789abc"
+  ],
+  "CustomActivityCalls": [
+    {
+      "Item1": "Contoso.Workflows.ComputeScore",
+      "Item2": {
+        "Kind": "Compare",
+        "Column": "revenue",
+        "Operator": "GreaterEqual",
+        "Values": [
+          "1000000"
+        ],
+        "Children": []
+      }
+    }
+  ],
+  "CustomActivities": [
+    "Contoso.Workflows.ComputeScore"
+  ],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

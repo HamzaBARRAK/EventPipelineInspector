@@ -1,0 +1,19 @@
+Pipeline new_table4 / Update – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    2  Plugin – Contoso.Plugins.Step4_4  (Filtering: statuscode)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    0  Plugin – Contoso.Plugins.Step4_1  (Filtering: description, revenue, telephone1 (via Assign: ownerid))
+    0  Plugin – Contoso.Plugins.Step4_5  (Filtering: statuscode, ownerid, description)
+    2  Real-time workflow – Contoso.Plugins.Step4_3  (Filtering: all columns)
+
+Alerts:
+  A01 (Critical) Contoso.Plugins.Step4_5 writes statuscode, which is part of its own trigger.
+  A01 (Critical) Contoso.Plugins.Step4_3 writes description, telephone1, which is part of its own trigger.
+  A01 (Critical) Contoso.Plugins.Step4_5 and Contoso.Plugins.Step4_3 re-trigger each other (statuscode, telephone1, description).
+  A11 (High) Column description is written by: Contoso.Plugins.Step4_4, Contoso.Plugins.Step4_3.
+  A11 (High) Column telephone1 is written by: Contoso.Plugins.Step4_5, Contoso.Plugins.Step4_3.
+  A06 (Medium) Contoso.Plugins.Step4_5: asynchronous step without automatic deletion of successful jobs.
+
+Simulation (description, ownerid, statuscode): 12 elements triggered including 5 synchronous · estimated synchronous time 0 ms (5 without statistics)

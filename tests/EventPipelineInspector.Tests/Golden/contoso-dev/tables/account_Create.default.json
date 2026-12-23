@@ -1,0 +1,44 @@
+{
+  "Nodes": [
+    "PluginStep:0000000b000000000000000000000001:Create",
+    "PluginStep:0000000c000000000000000000000001:Create",
+    "BackgroundWorkflow:0000000e000000000000000000000001:Create",
+    "CalculatedColumn:a3f326e5444d5a6a2ee6357b61ed8302:Create"
+  ],
+  "Alerts": [
+    {
+      "Code": "A09",
+      "Severity": "High",
+      "Title": "Invalid impersonation",
+      "Reason": "Notify the account manager runs as Paul Durand, a disabled or deleted user.",
+      "Recommendation": "Replace with an active application user.",
+      "NodeKeys": [
+        "BackgroundWorkflow:0000000e000000000000000000000001:Create"
+      ],
+      "NodeIds": [
+        "0000000e-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Create",
+      "IgnoreKey": "A09:0000000e000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A14",
+      "Severity": "Info",
+      "Title": "Classic workflow",
+      "Reason": "Notify the account manager: classic background workflow.",
+      "Recommendation": "Consider a migration to Power Automate or an asynchronous plugin.",
+      "NodeKeys": [
+        "BackgroundWorkflow:0000000e000000000000000000000001:Create"
+      ],
+      "NodeIds": [
+        "0000000e-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Create",
+      "IgnoreKey": "A14:0000000e000000000000000000000001",
+      "IsIgnored": false
+    }
+  ]
+}

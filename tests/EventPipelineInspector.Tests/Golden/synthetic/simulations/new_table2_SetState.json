@@ -1,0 +1,66 @@
+{
+  "Request": {
+    "Entity": "new_table2",
+    "Message": "SetState",
+    "ChangedColumns": [],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "new_table2",
+      "Message": "SetState",
+      "ChangedColumns": [],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "new_table2",
+        "Message": "SetState",
+        "Columns": [
+          "statecode",
+          "statuscode"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:fa2ac5e8db4cafdadd739ea5805eb983:SetState",
+            "NodeName": "Contoso.Plugins.Step2_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 1,
+            "Entity": "new_table2",
+            "Message": "SetState",
+            "Outcome": "Triggered",
+            "Reason": "Filtering does not apply to this message · adds name to the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Step2_5"
+    ]
+  },
+  "Alerts": []
+}

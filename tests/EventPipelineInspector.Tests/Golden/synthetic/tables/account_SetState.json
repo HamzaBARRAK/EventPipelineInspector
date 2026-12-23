@@ -1,0 +1,219 @@
+{
+  "Format": "EventPipelineInspector/1",
+  "Graphs": [
+    {
+      "EnvironmentName": "Synthetic",
+      "OrganizationId": "f604634b-6295-68e1-ff41-99ea1fb201b0",
+      "Entity": "account",
+      "Message": "SetState",
+      "GeneratedOn": "<date>",
+      "ToolVersion": "0.0.0.0",
+      "Nodes": [
+        {
+          "Id": "2d54c4f7-9b17-5796-7435-546699588630",
+          "Kind": "PluginStep",
+          "Name": "Contoso.Plugins.Step0_4",
+          "Entity": "account",
+          "Message": "SetState",
+          "Stage": 10,
+          "RegisteredStage": 20,
+          "Mode": "Sync",
+          "Rank": 1,
+          "FilteringAttributes": [
+            "description"
+          ],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [
+            "telephone1"
+          ],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Contoso.Plugins.Step4",
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "fcdee304-d4da-c5a2-5680-8de8570db1e5",
+          "Kind": "PluginStep",
+          "Name": "Microsoft.Dynamics.Generic1",
+          "Entity": "*",
+          "Message": "SetState",
+          "Stage": 40,
+          "RegisteredStage": 0,
+          "Mode": "Sync",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": true,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Microsoft.Dynamics.Generic",
+          "AsyncAutoDelete": false,
+          "ViaMessage": "Update",
+          "ImplicitTriggerColumns": [
+            "statecode",
+            "statuscode"
+          ],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "22e079ec-68b5-dfb6-73c5-3c01c0853511",
+          "Kind": "PluginStep",
+          "Name": "Microsoft.Dynamics.Generic4",
+          "Entity": "*",
+          "Message": "SetState",
+          "Stage": 40,
+          "RegisteredStage": 0,
+          "Mode": "Sync",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": true,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Microsoft.Dynamics.Generic",
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "2267b425-a27c-8d64-732f-37dd3f160f85",
+          "Kind": "PluginStep",
+          "Name": "Contoso.Plugins.Step0_1",
+          "Entity": "account",
+          "Message": "SetState",
+          "Stage": 10,
+          "RegisteredStage": 20,
+          "Mode": "Async",
+          "Rank": 2,
+          "FilteringAttributes": [
+            "description",
+            "revenue"
+          ],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [
+            "name",
+            "telephone1"
+          ],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Contoso.Plugins.Step1",
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        }
+      ],
+      "Columns": [],
+      "Warnings": [
+        "Assign and SetState requests also run the Update steps (ownerid / statecode in the Target); they are shown with the \"via Update\" mention."
+      ]
+    }
+  ],
+  "Alerts": [
+    {
+      "Code": "A11",
+      "Severity": "High",
+      "Title": "Write conflict",
+      "Reason": "Column telephone1 is written by: Contoso.Plugins.Step0_4, Contoso.Plugins.Step0_1.",
+      "Recommendation": "Group the logic or set the order explicitly.",
+      "NodeKeys": [
+        "PluginStep:2d54c4f79b1757967435546699588630:SetState",
+        "PluginStep:2267b425a27c8d64732f37dd3f160f85:SetState"
+      ],
+      "NodeIds": [
+        "2d54c4f7-9b17-5796-7435-546699588630",
+        "2267b425-a27c-8d64-732f-37dd3f160f85"
+      ],
+      "Entity": "account",
+      "Message": "SetState",
+      "IgnoreKey": "A11:2d54c4f79b1757967435546699588630",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A06",
+      "Severity": "Medium",
+      "Title": "Async jobs kept",
+      "Reason": "Contoso.Plugins.Step0_1: asynchronous step without automatic deletion of successful jobs.",
+      "Recommendation": "Enable automatic deletion to limit the asyncoperation table.",
+      "NodeKeys": [
+        "PluginStep:2267b425a27c8d64732f37dd3f160f85:SetState"
+      ],
+      "NodeIds": [
+        "2267b425-a27c-8d64-732f-37dd3f160f85"
+      ],
+      "Entity": "account",
+      "Message": "SetState",
+      "IgnoreKey": "A06:2267b425a27c8d64732f37dd3f160f85",
+      "IsIgnored": false
+    }
+  ]
+}

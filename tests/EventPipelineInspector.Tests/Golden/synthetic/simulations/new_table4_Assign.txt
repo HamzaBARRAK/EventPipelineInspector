@@ -1,0 +1,11 @@
+Pipeline new_table4 / Assign – Synthetic
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    0  Plugin – Contoso.Plugins.Step4_1  (Filtering: description, revenue, telephone1)
+    0  Plugin – Contoso.Plugins.Step4_5  (Filtering: statuscode, ownerid, description (via Update: ownerid))
+    2  Real-time workflow – Contoso.Plugins.Step4_3  (Filtering: –)
+
+Alerts:
+  A06 (Medium) Contoso.Plugins.Step4_1: asynchronous step without automatic deletion of successful jobs.
+
+Simulation (): 14 elements triggered including 5 synchronous · estimated synchronous time 0 ms (5 without statistics)

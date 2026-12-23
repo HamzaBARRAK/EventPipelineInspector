@@ -1,0 +1,457 @@
+{
+  "Format": "EventPipelineInspector/1",
+  "Graphs": [
+    {
+      "EnvironmentName": "contoso-prod",
+      "EnvironmentUrl": "https://contoso-prod.crm4.dynamics.com",
+      "OrganizationId": "99999999-2222-3333-4444-555555555555",
+      "Entity": "account",
+      "EntityDisplayName": "Account",
+      "Message": "Assign",
+      "GeneratedOn": "<date>",
+      "ToolVersion": "0.0.0.0",
+      "Nodes": [
+        {
+          "Id": "00000012-0000-0000-0000-000000000001",
+          "Kind": "BusinessRule",
+          "Name": "Credit limit required",
+          "Entity": "account",
+          "Message": "Assign",
+          "Stage": 20,
+          "RegisteredStage": 20,
+          "Mode": "Sync",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "RunAs": "Calling user",
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [
+            "creditonhold"
+          ],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Definition",
+          "Reads": [
+            "creditlimit",
+            "customertypecode"
+          ],
+          "AsyncAutoDelete": false,
+          "ViaMessage": "Update",
+          "ImplicitTriggerColumns": [
+            "ownerid"
+          ],
+          "TriggerAttributes": [],
+          "Scope": "Entity",
+          "OutsideSolution": false,
+          "Detail": "Exact position in the server pipeline to be confirmed (hypothesis: before PreOperation plugins)."
+        },
+        {
+          "Id": "00000009-0000-0000-0000-000000000001",
+          "Kind": "PluginStep",
+          "Name": "Contoso.Plugins.Account.ShareWithTeam: Assign of account",
+          "Entity": "account",
+          "Message": "Assign",
+          "Stage": 40,
+          "RegisteredStage": 40,
+          "Mode": "Sync",
+          "Rank": 1,
+          "FilteringAttributes": [],
+          "Images": [],
+          "RunAs": "Calling user",
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Contoso.Plugins.Account.ShareWithTeam",
+          "PluginTypeId": "000001fd-0000-0000-0000-000000000001",
+          "AssemblyName": "Contoso.Plugins",
+          "AssemblyVersion": "1.4.0.0",
+          "IsolationMode": "Sandbox",
+          "AsyncAutoDelete": true,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "00000004-0000-0000-0000-000000000001",
+          "Kind": "PluginStep",
+          "Name": "Contoso.Plugins.Account.SyncToErp: Update of account",
+          "Entity": "account",
+          "Message": "Assign",
+          "Stage": 40,
+          "RegisteredStage": 40,
+          "Mode": "Sync",
+          "Rank": 3,
+          "FilteringAttributes": [],
+          "Images": [],
+          "RunAs": "Calling user",
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [],
+          "TypeName": "Contoso.Plugins.Account.SyncToErp",
+          "PluginTypeId": "000001f8-0000-0000-0000-000000000001",
+          "AssemblyName": "Contoso.Plugins",
+          "AssemblyVersion": "1.4.0.0",
+          "IsolationMode": "Sandbox",
+          "AsyncAutoDelete": true,
+          "Statistics": {
+            "AverageExecuteTimeMs": 850.0,
+            "ExecuteCount": 15000,
+            "FailureCount": 1500,
+            "CrashCount": 0
+          },
+          "ViaMessage": "Update",
+          "ImplicitTriggerColumns": [
+            "ownerid"
+          ],
+          "TriggerAttributes": [],
+          "OutsideSolution": false
+        },
+        {
+          "Id": "0000000d-0000-0000-0000-000000000001",
+          "Kind": "BackgroundWorkflow",
+          "Name": "Notify the account manager",
+          "Entity": "account",
+          "Message": "Assign",
+          "Stage": 99,
+          "RegisteredStage": 40,
+          "Mode": "Async",
+          "Rank": 1,
+          "FilteringAttributes": [
+            "ownerid"
+          ],
+          "Images": [],
+          "RunAs": "Paul Durand",
+          "ImpersonatingUserId": "000002bc-0000-0000-0000-000000000001",
+          "RunAsUserIsValid": false,
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Definition",
+          "Reads": [],
+          "AsyncAutoDelete": false,
+          "WorkflowCategory": 0,
+          "ViaMessage": "Update",
+          "ImplicitTriggerColumns": [
+            "ownerid"
+          ],
+          "TriggerAttributes": [
+            "ownerid"
+          ],
+          "WorkflowId": "0000000d-0000-0000-0000-000000000001",
+          "OutsideSolution": false
+        },
+        {
+          "Id": "a3f326e5-444d-5a6a-2ee6-357b61ed8302",
+          "Kind": "CalculatedColumn",
+          "Name": "Margin (new_margin)",
+          "Entity": "account",
+          "Message": "Assign",
+          "Stage": 40,
+          "RegisteredStage": 0,
+          "Mode": "Informational",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [
+            "new_margin"
+          ],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Definition",
+          "Reads": [],
+          "AsyncAutoDelete": false,
+          "ImplicitTriggerColumns": [],
+          "TriggerAttributes": [],
+          "OutsideSolution": false,
+          "Detail": "Calculated on read: never stored, no pipeline event."
+        },
+        {
+          "Id": "00000013-0000-0000-0000-000000000001",
+          "Kind": "FormScript",
+          "Name": "Contoso.Account.onRevenueChange",
+          "Entity": "account",
+          "Message": "Assign",
+          "Stage": 0,
+          "RegisteredStage": 0,
+          "Mode": "Client",
+          "Rank": 0,
+          "FilteringAttributes": [],
+          "Images": [],
+          "RunAs": "Calling user",
+          "State": "Active",
+          "IsManaged": false,
+          "IsHidden": false,
+          "IsMicrosoft": false,
+          "Solutions": [],
+          "SolutionIds": [],
+          "ManagedSolutions": [],
+          "HasUnmanagedLayer": false,
+          "Writes": [],
+          "WritesOtherTables": {},
+          "CreatesRecords": [],
+          "DeletesRecords": [],
+          "WriteGroups": [],
+          "TriggerConditions": [],
+          "CustomActivities": [],
+          "HasDepthGuard": false,
+          "ComparesPreImage": false,
+          "WritesSource": "Unknown",
+          "Reads": [
+            "revenue"
+          ],
+          "TypeName": "contoso_/js/account.js",
+          "AsyncAutoDelete": false,
+          "ViaMessage": "Update",
+          "ImplicitTriggerColumns": [
+            "ownerid"
+          ],
+          "TriggerAttributes": [],
+          "OutsideSolution": false,
+          "ClientEvent": "onchange (revenue)"
+        }
+      ],
+      "Columns": [
+        {
+          "LogicalName": "accountnumber",
+          "DisplayName": "Account Number",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "creditlimit",
+          "DisplayName": "Credit Limit",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "creditonhold",
+          "DisplayName": "Credit Hold",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "customertypecode",
+          "DisplayName": "Relationship Type",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "description",
+          "DisplayName": "Description",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "industrycode",
+          "DisplayName": "Industry",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "name",
+          "DisplayName": "Account Name",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "new_costs",
+          "DisplayName": "Costs",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "new_margin",
+          "DisplayName": "Margin",
+          "SourceType": 1,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "numberofemployees",
+          "DisplayName": "Employees",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "ownerid",
+          "DisplayName": "Owner",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "revenue",
+          "DisplayName": "Annual Revenue",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "statecode",
+          "DisplayName": "Status",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "statuscode",
+          "DisplayName": "Status Reason",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "telephone1",
+          "DisplayName": "Main Phone",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        },
+        {
+          "LogicalName": "vatnumber",
+          "DisplayName": "VAT number",
+          "SourceType": 0,
+          "IsValidForUpdate": true,
+          "IsValidForCreate": false,
+          "IsCustom": false
+        }
+      ],
+      "Warnings": [
+        "Assign and SetState requests also run the Update steps (ownerid / statecode in the Target); they are shown with the \"via Update\" mention."
+      ]
+    }
+  ],
+  "Alerts": [
+    {
+      "Code": "A05",
+      "Severity": "High",
+      "Title": "High failure rate",
+      "Reason": "Contoso.Plugins.Account.SyncToErp: Update of account: 10 % failures (1500 / 15000).",
+      "Recommendation": "Check the Plugin Trace Log.",
+      "NodeKeys": [
+        "PluginStep:00000004000000000000000000000001:Assign"
+      ],
+      "NodeIds": [
+        "00000004-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Assign",
+      "IgnoreKey": "A05:00000004000000000000000000000001",
+      "IsIgnored": false
+    },
+    {
+      "Code": "A09",
+      "Severity": "High",
+      "Title": "Invalid impersonation",
+      "Reason": "Notify the account manager runs as Paul Durand, a disabled or deleted user.",
+      "Recommendation": "Replace with an active application user.",
+      "NodeKeys": [
+        "BackgroundWorkflow:0000000d000000000000000000000001:Assign"
+      ],
+      "NodeIds": [
+        "0000000d-0000-0000-0000-000000000001"
+      ],
+      "Entity": "account",
+      "Message": "Assign",
+      "IgnoreKey": "A09:0000000d000000000000000000000001",
+      "IsIgnored": false
+    }
+  ]
+}

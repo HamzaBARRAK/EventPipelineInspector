@@ -1,0 +1,18 @@
+Pipeline account / Create – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    0  Plugin – Microsoft.Dynamics.Step0_7  (Filtering: –)
+
+[PreOperation (20) – in the transaction]
+    0  Plugin – Contoso.Plugins.Step0_2  (Filtering: statuscode)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic0  (Filtering: –)
+    0  Plugin – Microsoft.Dynamics.Generic5  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    0  Plugin – Contoso.Plugins.Step0_0  (Filtering: name, telephone1)
+
+Alerts:
+  A03 (Medium) Same rank in PostOperation (rank 0): Microsoft.Dynamics.Generic0, Microsoft.Dynamics.Generic5.
+  A06 (Medium) Contoso.Plugins.Step0_0: asynchronous step without automatic deletion of successful jobs.

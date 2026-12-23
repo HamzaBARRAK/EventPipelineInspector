@@ -1,0 +1,312 @@
+{
+  "Request": {
+    "Entity": "account",
+    "Message": "Update",
+    "ChangedColumns": [
+      "description"
+    ],
+    "CallerSendsAllColumns": false,
+    "SampleValues": {},
+    "FollowOtherTables": true,
+    "AssumeUnknownWrites": true,
+    "MaxWaves": 8
+  },
+  "Result": {
+    "Request": {
+      "Entity": "account",
+      "Message": "Update",
+      "ChangedColumns": [
+        "description"
+      ],
+      "CallerSendsAllColumns": false,
+      "SampleValues": {},
+      "FollowOtherTables": true,
+      "AssumeUnknownWrites": true,
+      "MaxWaves": 8
+    },
+    "Waves": [
+      {
+        "Number": 1,
+        "Entity": "account",
+        "Message": "Update",
+        "Columns": [
+          "description"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:2d54c4f79b1757967435546699588630:Update",
+            "NodeName": "Contoso.Plugins.Step0_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "SetState step: runs only when statecode, statuscode is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:aa427f09a03396e50ae9f782bcfe2e99:Update",
+            "NodeName": "Contoso.Plugins.Step0_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: description · adds statuscode, revenue, telephone1 to the Target",
+            "MatchedColumns": [
+              "description"
+            ],
+            "WrittenColumns": [
+              "statuscode",
+              "description",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update",
+            "NodeName": "Contoso.Plugins.Step0_3",
+            "Kind": "RealtimeWorkflow",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 0,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "ownerid",
+              "description",
+              "telephone1",
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:2267b425a27c8d64732f37dd3f160f85:Update",
+            "NodeName": "Contoso.Plugins.Step0_1",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: statuscode",
+            "MatchedColumns": [
+              "statuscode"
+            ],
+            "WrittenColumns": [
+              "name",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "account",
+        "Message": "Update",
+        "Columns": [
+          "description",
+          "name",
+          "ownerid",
+          "telephone1"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [
+          "Contoso.Plugins.Step0_1"
+        ],
+        "IsConditional": false,
+        "CausedBy": [
+          "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update",
+          "PluginStep:2267b425a27c8d64732f37dd3f160f85:Update"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:2d54c4f79b1757967435546699588630:Update",
+            "NodeName": "Contoso.Plugins.Step0_4",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "SetState step: runs only when statecode, statuscode is in the Target",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:aa427f09a03396e50ae9f782bcfe2e99:Update",
+            "NodeName": "Contoso.Plugins.Step0_5",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 1,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: ownerid, description · adds statuscode, revenue to the Target",
+            "MatchedColumns": [
+              "ownerid",
+              "description"
+            ],
+            "WrittenColumns": [
+              "statuscode",
+              "description",
+              "revenue",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update",
+            "NodeName": "Contoso.Plugins.Step0_3",
+            "Kind": "RealtimeWorkflow",
+            "Mode": "Sync",
+            "Stage": 40,
+            "Rank": 0,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "No filtering: every column",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "ownerid",
+              "description",
+              "telephone1",
+              "name"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:2267b425a27c8d64732f37dd3f160f85:Update",
+            "NodeName": "Contoso.Plugins.Step0_1",
+            "Kind": "PluginStep",
+            "Mode": "Async",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "account",
+            "Message": "Update",
+            "Outcome": "Triggered",
+            "Reason": "Modified columns: statuscode",
+            "MatchedColumns": [
+              "statuscode"
+            ],
+            "WrittenColumns": [
+              "name",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      },
+      {
+        "Number": 2,
+        "Entity": "new_table1",
+        "Message": "Update",
+        "Columns": [
+          "name"
+        ],
+        "ConditionalColumns": [],
+        "UnknownWritesBy": [],
+        "IsConditional": false,
+        "CausedBy": [
+          "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update"
+        ],
+        "Items": [
+          {
+            "NodeKey": "PluginStep:3a9f374c557963d48007ddde4a5d9bc5:Update",
+            "NodeName": "Contoso.Plugins.Step1_1",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 10,
+            "Rank": 2,
+            "Entity": "new_table1",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "No filtered column modified",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "ownerid",
+              "revenue"
+            ],
+            "WritesSource": "Unknown"
+          },
+          {
+            "NodeKey": "PluginStep:0d6773da917ef906482bb626a694ee37:Update",
+            "NodeName": "Contoso.Plugins.Step1_0",
+            "Kind": "PluginStep",
+            "Mode": "Sync",
+            "Stage": 20,
+            "Rank": 2,
+            "Entity": "new_table1",
+            "Message": "Update",
+            "Outcome": "NotTriggered",
+            "Reason": "No filtered column modified",
+            "MatchedColumns": [],
+            "WrittenColumns": [
+              "name",
+              "statuscode",
+              "telephone1"
+            ],
+            "WritesSource": "Unknown"
+          }
+        ]
+      }
+    ],
+    "DepthLimitReached": false,
+    "LoopNodeKeys": [
+      "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update",
+      "PluginStep:2267b425a27c8d64732f37dd3f160f85:Update"
+    ],
+    "GuardedLoopNodeKeys": [],
+    "LoopIsConditional": false,
+    "Notes": [
+      "Loop: account / Update is triggered again with the same columns (ownerid, description, telephone1, name).",
+      "Loop: new_table1 / Update is triggered again with the same columns (name).",
+      "Pessimistic hypothesis: the writes of these elements are unknown and may trigger filtered elements (shown as conditional). Declare them in the annotations file to remove the doubt: Contoso.Plugins.Step0_5, Contoso.Plugins.Step0_1"
+    ]
+  },
+  "Alerts": [
+    {
+      "Code": "A01",
+      "Severity": "Critical",
+      "Title": "Potential loop",
+      "Reason": "The simulation loops on: Contoso.Plugins.Step0_3, Contoso.Plugins.Step0_1.",
+      "Recommendation": "Add filtering attributes, test context.Depth, compare with the PreImage before writing.",
+      "NodeKeys": [
+        "RealtimeWorkflow:f7d89151ac3dfd9ed1290c1842004497:Update",
+        "PluginStep:2267b425a27c8d64732f37dd3f160f85:Update"
+      ],
+      "NodeIds": [
+        "f7d89151-ac3d-fd9e-d129-0c1842004497",
+        "2267b425-a27c-8d64-732f-37dd3f160f85"
+      ],
+      "Entity": "account",
+      "Message": "Update",
+      "IgnoreKey": "A01:f7d89151ac3dfd9ed1290c1842004497",
+      "IsIgnored": false
+    }
+  ]
+}

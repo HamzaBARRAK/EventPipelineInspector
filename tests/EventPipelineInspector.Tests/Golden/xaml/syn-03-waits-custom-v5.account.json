@@ -1,0 +1,57 @@
+{
+  "Reads": [
+    "createdon",
+    "revenue",
+    "numberofemployees",
+    "statecode"
+  ],
+  "WriteGroups": [
+    {
+      "Entity": "account",
+      "Operation": "Update",
+      "Columns": [
+        "description"
+      ],
+      "UnknownColumns": false
+    }
+  ],
+  "Updates": {
+    "account": [
+      "description"
+    ]
+  },
+  "Creates": {},
+  "ChildWorkflowCalls": [],
+  "ChildWorkflows": [],
+  "CustomActivityCalls": [
+    {
+      "Item1": "Legacy.Tools.ArchiveRecord",
+      "Item2": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Compare",
+            "Column": "statecode",
+            "Operator": "Equal",
+            "Values": [
+              "1"
+            ],
+            "Children": []
+          },
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "wait"
+          }
+        ]
+      }
+    }
+  ],
+  "CustomActivities": [
+    "Legacy.Tools.ArchiveRecord"
+  ],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}

@@ -1,0 +1,14 @@
+Pipeline new_table3 / Create – Synthetic
+
+[PreValidation (10) – outside the transaction for a top-level call]
+    2  Plugin – Contoso.Plugins.Step3_1  (Filtering: revenue, telephone1)
+
+[PreOperation (20) – in the transaction]
+    1  Plugin – Contoso.Plugins.Step3_4  (Filtering: –)
+    1  Real-time workflow – Contoso.Plugins.Step3_3  (Filtering: –)
+
+Alerts:
+  A11 (High) Column telephone1 is written by: Contoso.Plugins.Step3_4, Contoso.Plugins.Step3_3.
+  A03 (Medium) Same rank in PreOperation (rank 1): Contoso.Plugins.Step3_4, Contoso.Plugins.Step3_3.
+
+Simulation (): 3 elements triggered including 3 synchronous · estimated synchronous time 0 ms (2 without statistics)

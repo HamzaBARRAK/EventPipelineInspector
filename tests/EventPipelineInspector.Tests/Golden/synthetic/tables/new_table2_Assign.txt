@@ -1,0 +1,14 @@
+Pipeline new_table2 / Assign – Synthetic
+
+[PreOperation (20) – in the transaction]
+    0  Plugin – Contoso.Plugins.Step2_1  (Filtering: ownerid, description)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic1  (Filtering: – (via Update: ownerid))
+    0  Plugin – Microsoft.Dynamics.Generic3  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    0  Plugin – Microsoft.Dynamics.Step2_7  (Filtering: name, ownerid)
+
+Alerts:
+  A06 (Medium) Microsoft.Dynamics.Step2_7: asynchronous step without automatic deletion of successful jobs.

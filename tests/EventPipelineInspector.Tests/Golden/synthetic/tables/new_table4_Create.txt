@@ -1,0 +1,17 @@
+Pipeline new_table4 / Create – Synthetic
+
+[PreOperation (20) – in the transaction]
+    2  Plugin – Contoso.Plugins.Step4_0  (Filtering: name, statuscode, telephone1)
+
+[PostOperation (40) – in the transaction]
+    0  Plugin – Microsoft.Dynamics.Generic0  (Filtering: –)
+    0  Plugin – Microsoft.Dynamics.Generic5  (Filtering: –)
+
+[Asynchronous – runs after the commit, order not guaranteed]
+    0  Plugin – Microsoft.Dynamics.Step4_6  (Filtering: statuscode, ownerid, revenue)
+    1  Plugin – Contoso.Plugins.Step4_2  (Filtering: revenue)
+
+Alerts:
+  A03 (Medium) Same rank in PostOperation (rank 0): Microsoft.Dynamics.Generic0, Microsoft.Dynamics.Generic5.
+  A06 (Medium) Microsoft.Dynamics.Step4_6: asynchronous step without automatic deletion of successful jobs.
+  A06 (Medium) Contoso.Plugins.Step4_2: asynchronous step without automatic deletion of successful jobs.

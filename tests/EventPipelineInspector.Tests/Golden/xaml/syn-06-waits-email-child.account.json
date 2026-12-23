@@ -1,0 +1,40 @@
+{
+  "Reads": [
+    "createdon",
+    "primarycontactid"
+  ],
+  "WriteGroups": [],
+  "Updates": {},
+  "Creates": {},
+  "ChildWorkflowCalls": [
+    {
+      "Item1": "66666666-6666-4666-8666-666666666666",
+      "Item2": "account",
+      "Item3": {
+        "Kind": "And",
+        "Values": [],
+        "Children": [
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "WaitTimeoutStep2_condition"
+          },
+          {
+            "Kind": "Unknown",
+            "Values": [],
+            "Children": [],
+            "Text": "wait"
+          }
+        ]
+      }
+    }
+  ],
+  "ChildWorkflows": [
+    "66666666-6666-4666-8666-666666666666"
+  ],
+  "CustomActivityCalls": [],
+  "CustomActivities": [],
+  "BusinessRuleSets": [],
+  "ParseFailed": false
+}
