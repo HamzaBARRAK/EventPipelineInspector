@@ -19,7 +19,7 @@ SDK, the Web API or files, and passes plain records. The package then provides:
   `EventPipelineInspector/1`.
 
 Target: .NET Standard 2.0. Dependencies: `Newtonsoft.Json` (13.0.1 or later) and `HamzaBarrak.Xrm.Workflow.Core`
-(1.2026.12.24 or later), which reads the XAML of classic workflows, business rules and calculated columns. No dependency on the Dataverse SDK, XrmToolBox or ClosedXML.
+(1.2026.12.25 or later), which reads the XAML of classic workflows, business rules and calculated columns. No dependency on the Dataverse SDK, XrmToolBox or ClosedXML.
 
 ## Example
 
@@ -68,7 +68,7 @@ PipelineDocument document = JsonExporter.Read(File.ReadAllText("environment.json
 EventGraphBuilder.ApplyOrigins(snapshot.Nodes, node => IsOurs(node) ? NodeOrigin.Customer : (NodeOrigin?)null);
 
 // Fingerprint of the analysis, to store with the audit: same fingerprint = same core version, rules and settings.
-string fingerprint = new RuleEngine().Fingerprint(settings);    // "1.2026.12.23-3f9a0c1b2d4e5f60"
+string fingerprint = new RuleEngine().Fingerprint(settings);    // "1.2026.12.25-3f9a0c1b2d4e5f60"
 string core = EventGraphBuilder.CoreVersion;                     // version of the core, even when merged into another tool
 
 // Every table and message, "the caller sends every column": the loops (A01) of the whole environment, limited in duration.

@@ -19,7 +19,7 @@ namespace EventPipelineInspector.Core.Engine
         /// <summary>Version of the assembly that contains the core: the host's version once the core is merged into it.</summary>
         public static string ToolVersion => typeof(EventGraphBuilder).Assembly.GetName().Version.ToString();
 
-        /// <summary>Version of the core package ("1.2026.12.23"), fixed at build time: it does not depend on the host assembly.</summary>
+        /// <summary>Version of the core package ("1.2026.12.25"), fixed at build time: it does not depend on the host assembly.</summary>
         public static string CoreVersion => PackageVersion;
 
         internal static IEnumerable<T> Discover<T>(Assembly[] extraAssemblies)

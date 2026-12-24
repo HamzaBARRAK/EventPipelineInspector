@@ -6,7 +6,7 @@
     <Company>Hamza BARRAK</Company>
     <Product>Event Pipeline Inspector</Product>
     <Copyright>Copyright © 2026 Hamza BARRAK</Copyright>
-    <Version>1.2026.12.23</Version>
+    <Version>1.2026.12.25</Version>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CS1591;NU1701</NoWarn>
   </PropertyGroup>

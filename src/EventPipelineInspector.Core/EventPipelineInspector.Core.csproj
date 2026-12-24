@@ -31,7 +31,7 @@
   <ItemGroup>
     <!-- Minimum versions: the host (XrmToolBox, Audit 360...) may provide newer ones. -->
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
-    <PackageReference Include="HamzaBarrak.Xrm.Workflow.Core" Version="1.2026.12.24" />
+    <PackageReference Include="HamzaBarrak.Xrm.Workflow.Core" Version="1.2026.12.25" />
   </ItemGroup>
   <!-- Frozen public API: PublicAPI.Shipped.txt lists it, and the build fails on any undeclared addition (RS0016) or any
        removal (RS0017). Additions go to PublicAPI.Unshipped.txt, then to Shipped when the package is published. -->

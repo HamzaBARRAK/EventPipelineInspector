@@ -1,9 +1,10 @@
 # Changelog
 
-Versions are dated (`1.YYYY.M.D`). The XrmToolBox tool (`HamzaBarrak.XrmToolBox.EventPipelineInspector`) and the core package
-(`HamzaBarrak.EventPipelineInspector.Core`) share the same version.
+Versions are dated (`1.YYYY.M.D`). The XrmToolBox tool (`HamzaBarrak.XrmToolBox.EventPipelineInspector`), the core package
+(`HamzaBarrak.EventPipelineInspector.Core`) and the assembly scanner (`HamzaBarrak.EventPipelineInspector.AssemblyScanner`) share
+the same version.
 
-## Unreleased
+## 1.2026.12.25
 
 ### Reading of business rules, calculated columns and waits
 
@@ -27,7 +28,7 @@ Changes of the packages for other tools, with no change in what the tool shows:
 
 #### Core package (`HamzaBarrak.EventPipelineInspector.Core`)
 
-- Depends on `HamzaBarrak.Xrm.Workflow.Core` 1.2026.12.24 or later (minimum version).
+- Depends on `HamzaBarrak.Xrm.Workflow.Core` 1.2026.12.25 or later (minimum version; same code as 1.2026.12.24).
 - **Smaller public API.** `WorkflowXamlAnalyzer`, `XamlAnalysis` and `WorkflowNodes.WriteGroups` are internal: the reading
   of a XAML alone belongs to Xrm.Workflow.Core, and `WorkflowNodes.Build` does the whole conversion. In `Sources.Columns`,
   only `Split` stays public.
