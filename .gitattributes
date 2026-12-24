@@ -1,2 +1,2 @@
-tests/**/Golden/** -text
+tests/**/Golden/** -text linguist-generated
 tests/**/Data/** -text
