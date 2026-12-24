@@ -32,6 +32,13 @@ namespace EventPipelineInspector.Core.Model
         public int? Wave { get; set; }
 
         /// <summary>
+        /// Facts of the alert readable by a program, independent of the language: keys of <see cref="AlertFacts"/>, values
+        /// "true" / "false" or invariant numbers. Empty for the rules that give none. Not part of the document format.
+        /// </summary>
+        [JsonIgnore]
+        public Dictionary<string, string> Facts { get; set; } = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        /// <summary>
         /// Stable key of the alert for an environment: code + first node id. It is the key of the ignored alerts (settings file):
         /// it does not depend on the reasons, the conditions or the language, so a change of the analysis keeps ignored alerts ignored.
         /// </summary>
@@ -40,5 +47,23 @@ namespace EventPipelineInspector.Core.Model
         public bool IsIgnored { get; set; }
 
         public override string ToString() => $"{Code} ({Severity}) {Reason}";
+    }
+
+    /// <summary>Stable keys of <see cref="Alert.Facts"/>. Keys are only added, never renamed.</summary>
+    public static class AlertFacts
+    {
+        /// <summary>A01: every element of the loop tests context.Depth or compares with the PreImage ("true" / "false").</summary>
+        public const string Guarded = "guarded";
+
+        /// <summary>A01: the loop only happens through writes made under a condition ("true" / "false").</summary>
+        public const string Conditional = "conditional";
+
+        /// <summary>A01 of a simulation: wave where the loop was found (invariant integer). Absent for the alerts of a graph.</summary>
+        public const string Wave = "wave";
+
+        /// <summary>A01 of a simulation: the chain reached the maximum number of waves ("true" / "false"). Absent for the alerts of a graph.</summary>
+        public const string DepthLimitReached = "depthLimitReached";
+
+        internal static string Of(bool value) => value ? "true" : "false";
     }
 }

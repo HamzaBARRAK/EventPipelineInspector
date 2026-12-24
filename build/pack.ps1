@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
-  Builds Event Pipeline Inspector, runs the tests and produces the two NuGet packages in artifacts\ (nothing is published):
-  HamzaBarrak.XrmToolBox.EventPipelineInspector (the XrmToolBox tool) and HamzaBarrak.EventPipelineInspector.Core (the core).
+  Builds Event Pipeline Inspector, runs the tests and produces the NuGet packages in artifacts\ (nothing is published):
+  HamzaBarrak.XrmToolBox.EventPipelineInspector (the XrmToolBox tool), HamzaBarrak.EventPipelineInspector.Core (the core)
+  and HamzaBarrak.EventPipelineInspector.AssemblyScanner (the assembly scanner).
 .PARAMETER Deploy
   Also copies the plugin into the local XrmToolBox Plugins folder (XrmToolBox must be closed).
 #>
@@ -25,10 +26,10 @@ if (-not $SkipTests) {
     if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
 }
 
-# Plugins\EventPipelineInspector.dll (merged: Core, Dataverse, Export.Excel, Xrm.Workflow.Core) + Plugins\EventPipelineInspector\<dependencies>
+# Plugins\EventPipelineInspector.dll (merged: Core, Dataverse, AssemblyScanner, Export.Excel, Xrm.Workflow.Core) + Plugins\EventPipelineInspector\<dependencies>
 # Assemblies shared with XrmToolBox (SDK, Newtonsoft) are never shipped: their types must be the host's.
 $shared = @("Microsoft.Xrm.Sdk", "Microsoft.Crm.Sdk.Proxy", "Newtonsoft.Json", "System.ServiceModel.Http", "System.ServiceModel.Primitives")
-$merged = @("EventPipelineInspector", "EventPipelineInspector.Core", "EventPipelineInspector.Dataverse", "EventPipelineInspector.Export.Excel", "Xrm.Workflow.Core")
+$merged = @("EventPipelineInspector", "EventPipelineInspector.Core", "EventPipelineInspector.Dataverse", "EventPipelineInspector.AssemblyScanner", "EventPipelineInspector.Export.Excel", "Xrm.Workflow.Core")
 $bin = Join-Path $root "src\EventPipelineInspector.XTB\bin\Release\net48"
 if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
 $plugins = New-Item -ItemType Directory -Force (Join-Path $staging "Plugins")
@@ -56,6 +57,8 @@ if ($LASTEXITCODE -ne 0) { throw "Pack failed" }
 # Core package (no XrmToolBox tag), built above with the same version.
 dotnet pack "$root\src\EventPipelineInspector.Core\EventPipelineInspector.Core.csproj" -c Release --no-build -nologo -p:Version=$xtbVersion -o $artifacts
 if ($LASTEXITCODE -ne 0) { throw "Core pack failed" }
+dotnet pack "$root\src\EventPipelineInspector.AssemblyScanner\EventPipelineInspector.AssemblyScanner.csproj" -c Release --no-build -nologo -p:Version=$xtbVersion -o $artifacts
+if ($LASTEXITCODE -ne 0) { throw "AssemblyScanner pack failed" }
 
 if ($Deploy) {
     $target = Join-Path $env:APPDATA "MscrmTools\XrmToolBox\Plugins"

@@ -52,12 +52,16 @@ namespace EventPipelineInspector.Core.Rules
         /// </summary>
         private static Alert Adjust(Alert alert, params EventNode[] nodes)
         {
-            if (nodes.All(n => n.HasDepthGuard || n.ComparesPreImage))
+            var guarded = nodes.All(n => n.HasDepthGuard || n.ComparesPreImage);
+            var conditional = nodes.All(n => n.WriteGroups.Count > 0 && n.WriteGroups.Where(g => g.Columns.Any(c => Triggers(n, c))).All(g => g.Condition != null));
+            alert.Facts[AlertFacts.Guarded] = AlertFacts.Of(guarded);
+            alert.Facts[AlertFacts.Conditional] = AlertFacts.Of(conditional);
+            if (guarded)
             {
                 alert.Severity = Severity.Medium;
                 alert.Reason += " " + Localization.L.T("A01.Guarded");
             }
-            else if (nodes.All(n => n.WriteGroups.Count > 0 && n.WriteGroups.Where(g => g.Columns.Any(c => Triggers(n, c))).All(g => g.Condition != null)))
+            else if (conditional)
             {
                 alert.Severity = Severity.High;
                 alert.Reason += " " + Localization.L.T("A01.Conditional");

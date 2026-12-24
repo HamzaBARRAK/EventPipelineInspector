@@ -6,15 +6,16 @@ using System.Xml.Linq;
 using EventPipelineInspector.Core.Model;
 using EventPipelineInspector.Core.Parsing;
 
-namespace EventPipelineInspector.Tests
+namespace EventPipelineInspector.Compare
 {
     /// <summary>
+    /// Former XAML reader of the tool (up to 1.2026.12.23), frozen: no longer used by the tool, which reads every definition
+    /// with Xrm.Workflow.Core. Kept here as the reference of the comparison tool and of the tests (<see cref="XamlReading"/>).
     /// Static reading of workflow XAML. Workflows and business rules use the same activities:
     /// GetEntityProperty (read), SetEntityProperty (assign a column of an entity variable), UpdateEntity / CreateEntity (persist),
     /// EvaluateCondition / EvaluateLogicalCondition (conditions) and ConditionBranch (Then / Else).
     /// </summary>
-    /// <remarks>Frozen copy of the XAML reader of version 1.2026.12.18: reference of the equivalence tests, not shipped.</remarks>
-    public static class LegacyWorkflowXamlParser
+    internal static class FormerXamlReader
     {
         private static readonly Regex GuidRegex = new Regex(@"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", RegexOptions.Compiled);
         private static readonly Regex InputEntityRegex = new Regex(@"InputEntities\(\s*""([^""]+)""\s*\)", RegexOptions.Compiled);

@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Reads plugin assemblies without loading them (System.Reflection.Metadata): string literals, columns written, loop guards.
+       Its own package, so a tool can scan assemblies without the core. No dependency on the Dataverse SDK. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>EventPipelineInspector.Scanning</RootNamespace>
+    <AssemblyName>EventPipelineInspector.AssemblyScanner</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <!-- NuGet package. Its public API is a contract: changes are additions only. Built by build/pack.ps1. -->
+  <PropertyGroup>
+    <PackageId>HamzaBarrak.EventPipelineInspector.AssemblyScanner</PackageId>
+    <Title>Event Pipeline Inspector Assembly Scanner</Title>
+    <PackageDescription>Reads Dataverse plugin assemblies without loading them (System.Reflection.Metadata): the string literals of each plugin type, the columns assigned on Entity objects (late-bound and early-bound), the IOrganizationService calls, and the usual loop guards (context.Depth, PreEntityImages). Also extracts the assemblies of a plugin package. Heuristic used by Event Pipeline Inspector. No dependency on the Dataverse SDK.</PackageDescription>
+    <PackageTags>Dataverse Dynamics365 Dynamics CRM PowerPlatform Plugin Assembly Scanner Metadata Audit</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/HamzaBARRAK/EventPipelineInspector</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/HamzaBARRAK/EventPipelineInspector</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>See https://github.com/HamzaBARRAK/EventPipelineInspector/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\CHANGELOG.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\build\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Minimum version, the one shipped with the XrmToolBox tool. -->
+    <PackageReference Include="System.Reflection.Metadata" Version="8.0.0" />
+  </ItemGroup>
+  <!-- Frozen public API: PublicAPI.Shipped.txt lists it, and the build fails on any undeclared addition (RS0016) or any
+       removal (RS0017). Additions go to PublicAPI.Unshipped.txt, then to Shipped when the package is published. -->
+  <PropertyGroup>
+    <WarningsAsErrors>$(WarningsAsErrors);RS0016;RS0017</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="3.3.4" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="EventPipelineInspector.Tests" />
+  </ItemGroup>
+</Project>

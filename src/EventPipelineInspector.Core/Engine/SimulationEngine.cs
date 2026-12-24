@@ -27,7 +27,11 @@ namespace EventPipelineInspector.Core.Engine
             this.relationshipProvider = relationshipProvider ?? (_ => Enumerable.Empty<RelationshipCascade>());
         }
 
-        public SimulationResult Simulate(SimulationRequest request)
+        public SimulationResult Simulate(SimulationRequest request) => Simulate(request, null);
+
+        /// <param name="timeUp">Checked before each table of a wave: when it returns true, the simulation stops and
+        /// <see cref="SimulationResult.TimeLimitReached"/> is set (sweep limited in duration).</param>
+        internal SimulationResult Simulate(SimulationRequest request, Func<bool> timeUp)
         {
             var result = new SimulationResult { Request = request };
             var maxWaves = Math.Max(1, request.MaxWaves);
@@ -58,6 +62,11 @@ namespace EventPipelineInspector.Core.Engine
                 var next = new Dictionary<string, PendingWave>(StringComparer.OrdinalIgnoreCase);
                 foreach (var pending in current)
                 {
+                    if (timeUp != null && timeUp())
+                    {
+                        result.TimeLimitReached = true;
+                        break;
+                    }
                     if (!seen.Add(pending.Signature))
                     {
                         // Same table, message and columns again: the chain loops.
@@ -94,6 +103,7 @@ namespace EventPipelineInspector.Core.Engine
                     if (request.FollowOtherTables) Cascades(pending, next, result);
                     result.Waves.Add(wave);
                 }
+                if (result.TimeLimitReached) break;
                 current = next.Values.ToList();
             }
 

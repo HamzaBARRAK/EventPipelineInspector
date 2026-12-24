@@ -1,8 +1,18 @@
-# Xrm.Workflow.Core: what Event Pipeline Inspector still reads itself
+# Xrm.Workflow.Core: what Event Pipeline Inspector read itself (closed)
 
-Event Pipeline Inspector reads classic workflows with
-[Xrm.Workflow.Core](https://github.com/HamzaBARRAK/XrmWorkflowCore) 1.2026.12.23. A few XAML definitions are not yet
-read by the library. For those, the tool still uses its former reader (`ProvisionalXamlReader`, internal and provisional).
+**Status: closed.** Every case below is read by Xrm.Workflow.Core 1.2026.12.24: business rules and calculated columns
+(`SetFieldValueStep`, `ImplicitUpdateStep`, `XamlParseResult.FieldsRead`), the date of nested waits and the other branches
+of a wait (`WaitStep.OtherBranches`). The tool reads every definition with the library only and no longer has a reader of
+its own. The former reader is kept, frozen, in the comparison tool (`tools/EventPipelineInspector.Compare/FormerXamlReader.cs`)
+as the reference of the tests (`XamlAdapterTests`: nothing it gave is lost, every difference is an accepted correction).
+
+The rest of this document is the specification written for the library, kept as the record of these cases.
+
+---
+
+Event Pipeline Inspector read classic workflows with
+[Xrm.Workflow.Core](https://github.com/HamzaBARRAK/XrmWorkflowCore) 1.2026.12.23. A few XAML definitions were not yet
+read by the library. For those, the tool still used its former reader (`ProvisionalXamlReader`, internal and provisional).
 This document lists those cases, so that a later version of the library can read them and the tool can drop its own
 reader.
 
@@ -133,7 +143,7 @@ of the primary record) are lost.
 It remains to confirm whether the classic designer can produce this shape, with parallel wait branches. If it can, the
 steps of every branch should be kept.
 
-## How the tool uses the library meanwhile
+## How the tool used the library meanwhile (up to 1.2026.12.23)
 
 - **Classic workflows.** The analysis comes from the library. Anything the former reader gave and the library does not
   (cases 2, 4, 5 and 6) is kept from the former reader, and each case is recorded and tested

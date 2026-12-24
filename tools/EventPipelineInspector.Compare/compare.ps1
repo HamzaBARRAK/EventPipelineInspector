@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Compares Event Pipeline Inspector before (1.2026.12.18) and after (branch xrmworkflowcore) on a Dataverse environment.
+  Compares Event Pipeline Inspector before (published 1.2026.12.23) and after (branch core-phase2) on a Dataverse environment.
   Strictly read only: every request goes through a guard that refuses anything else than a read.
 .EXAMPLE
   .\compare.ps1 -Url https://contoso.crm4.dynamics.com

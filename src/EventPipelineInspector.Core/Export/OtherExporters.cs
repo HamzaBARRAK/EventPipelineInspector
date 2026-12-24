@@ -256,5 +256,24 @@ table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1p
 
         /// <summary>Full environment (snapshot export): enables offline analysis and comparison of every table.</summary>
         public EnvironmentSnapshot Snapshot { get; set; }
+
+        /// <summary>
+        /// Document of a part of a graph: the nodes of <paramref name="nodeKeys"/>, in the order of the graph (unknown keys are
+        /// ignored), and the alerts whose nodes are all in this part (an alert without node is left out). The graph and the
+        /// alerts are not modified.
+        /// </summary>
+        public static PipelineDocument FromSubgraph(EventGraph graph, IEnumerable<string> nodeKeys, IEnumerable<Alert> alerts)
+        {
+            if (graph == null) throw new ArgumentNullException(nameof(graph));
+            var keys = new HashSet<string>(nodeKeys ?? Enumerable.Empty<string>(), StringComparer.Ordinal);
+            var part = graph.WithNodes(graph.Nodes.Where(n => keys.Contains(n.Key)));
+            part.Warnings = graph.Warnings.ToList();
+            var kept = new HashSet<string>(part.Nodes.Select(n => n.Key), StringComparer.Ordinal);
+            return new PipelineDocument
+            {
+                Graphs = { part },
+                Alerts = (alerts ?? Enumerable.Empty<Alert>()).Where(a => a.NodeKeys.Count > 0 && a.NodeKeys.All(kept.Contains)).ToList()
+            };
+        }
     }
 }

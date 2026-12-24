@@ -1,0 +1,1406 @@
+abstract EventPipelineInspector.Core.Rules.AlertRuleBase.Code.get -> string
+abstract EventPipelineInspector.Core.Rules.AlertRuleBase.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+abstract EventPipelineInspector.Core.Rules.AlertRuleBase.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+const EventPipelineInspector.Core.Model.AlertFacts.Conditional = "conditional" -> string
+const EventPipelineInspector.Core.Model.AlertFacts.DepthLimitReached = "depthLimitReached" -> string
+const EventPipelineInspector.Core.Model.AlertFacts.Guarded = "guarded" -> string
+const EventPipelineInspector.Core.Model.AlertFacts.Wave = "wave" -> string
+const EventPipelineInspector.Core.Model.Stages.Async = 99 -> int
+const EventPipelineInspector.Core.Model.Stages.MainOperation = 30 -> int
+const EventPipelineInspector.Core.Model.Stages.PostOperation = 40 -> int
+const EventPipelineInspector.Core.Model.Stages.PreOperation = 20 -> int
+const EventPipelineInspector.Core.Model.Stages.PreValidation = 10 -> int
+const EventPipelineInspector.Core.Sources.BusinessRuleNodes.ProcessTriggerScopeEntity = 2 -> int
+const EventPipelineInspector.Core.Sources.BusinessRuleNodes.ProcessTriggerScopeForm = 1 -> int
+const EventPipelineInspector.Core.Sources.PluginStepNodes.SyncWorkflowPluginType = "Microsoft.Crm.ObjectModel.SyncWorkflowExecutionPlugin" -> string
+const EventPipelineInspector.Core.Sources.WorkflowNodes.CategoryBusinessRule = 2 -> int
+const EventPipelineInspector.Core.Sources.WorkflowNodes.CategoryCloudFlow = 5 -> int
+const EventPipelineInspector.Core.Sources.WorkflowNodes.CategoryWorkflow = 0 -> int
+EventPipelineInspector.Core.Comparison.ComparisonDifference
+EventPipelineInspector.Core.Comparison.ComparisonDifference.ComparisonDifference() -> void
+EventPipelineInspector.Core.Comparison.ComparisonDifference.ElementKind.get -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Comparison.ComparisonDifference.ElementKind.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonDifference.Entity.get -> string
+EventPipelineInspector.Core.Comparison.ComparisonDifference.Entity.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonDifference.Kind.get -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.ComparisonDifference.Kind.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonDifference.Message.get -> string
+EventPipelineInspector.Core.Comparison.ComparisonDifference.Message.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonDifference.Name.get -> string
+EventPipelineInspector.Core.Comparison.ComparisonDifference.Name.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonDifference.SourceValue.get -> string
+EventPipelineInspector.Core.Comparison.ComparisonDifference.SourceValue.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonDifference.TargetValue.get -> string
+EventPipelineInspector.Core.Comparison.ComparisonDifference.TargetValue.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonResult
+EventPipelineInspector.Core.Comparison.ComparisonResult.Compared.get -> int
+EventPipelineInspector.Core.Comparison.ComparisonResult.Compared.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonResult.ComparisonResult() -> void
+EventPipelineInspector.Core.Comparison.ComparisonResult.Differences.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Comparison.ComparisonDifference>
+EventPipelineInspector.Core.Comparison.ComparisonResult.Differences.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonResult.SourceName.get -> string
+EventPipelineInspector.Core.Comparison.ComparisonResult.SourceName.set -> void
+EventPipelineInspector.Core.Comparison.ComparisonResult.TargetName.get -> string
+EventPipelineInspector.Core.Comparison.ComparisonResult.TargetName.set -> void
+EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.Filtering = 5 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.Images = 7 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.Mode = 4 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.OnlyInSource = 0 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.OnlyInTarget = 1 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.Rank = 2 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.RunAs = 8 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.Stage = 3 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.State = 6 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.DifferenceKind.Version = 9 -> EventPipelineInspector.Core.Comparison.DifferenceKind
+EventPipelineInspector.Core.Comparison.EnvironmentComparer
+EventPipelineInspector.Core.Engine.AllColumnsSweep
+EventPipelineInspector.Core.Engine.DemoEnvironment
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.CachedColumnsOf(string entity) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.ColumnInfo>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Columns.get -> System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<EventPipelineInspector.Core.Model.ColumnInfo>>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Columns.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.ColumnsOf(string entity) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.ColumnInfo>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Entities.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.EntityInfo>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Entities.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Entity(string logicalName) -> EventPipelineInspector.Core.Model.EntityInfo
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.EnvironmentId.get -> string
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.EnvironmentId.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.EnvironmentName.get -> string
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.EnvironmentName.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.EnvironmentSnapshot() -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.EnvironmentUrl.get -> string
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.EnvironmentUrl.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.HasColumns(string entity) -> bool
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.IsSystemAdministrator.get -> bool
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.IsSystemAdministrator.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.LoadedOn.get -> System.DateTime
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.LoadedOn.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Log.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.QueryLogEntry>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Log.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.MessagesOf(string entity) -> System.Collections.Generic.IEnumerable<string>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Metadata.get -> EventPipelineInspector.Core.Engine.IMetadataSource
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Metadata.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Nodes.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.EventNode>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Nodes.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.NodesOf(string entity) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.OrganizationId.get -> System.Guid
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.OrganizationId.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.OrganizationVersion.get -> string
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.OrganizationVersion.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Relationships.get -> System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<EventPipelineInspector.Core.Model.RelationshipCascade>>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Relationships.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.RelationshipsOf(string entity, bool allowNetwork) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.RelationshipCascade>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Solutions.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.SolutionInfo>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Solutions.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.TablesWithMessages(System.Func<EventPipelineInspector.Core.Model.EventNode, bool> visible) -> System.Collections.Generic.IEnumerable<(string Entity, System.Collections.Generic.IEnumerable<string> Messages)>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.ToolVersion.get -> string
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.ToolVersion.set -> void
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Warnings.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Engine.EnvironmentSnapshot.Warnings.set -> void
+EventPipelineInspector.Core.Engine.EventGraphBuilder
+EventPipelineInspector.Core.Engine.EventGraphBuilder.BuildGraph(EventPipelineInspector.Core.Engine.EnvironmentSnapshot snapshot, string entity, string message, EventPipelineInspector.Core.Model.PipelineQuery filters) -> EventPipelineInspector.Core.Model.EventGraph
+EventPipelineInspector.Core.Engine.EventGraphBuilder.EventGraphBuilder() -> void
+EventPipelineInspector.Core.Engine.IMetadataSource
+EventPipelineInspector.Core.Engine.IMetadataSource.Columns(string entity, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.ColumnInfo>
+EventPipelineInspector.Core.Engine.IMetadataSource.Relationships(string entity, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.RelationshipCascade>
+EventPipelineInspector.Core.Engine.NavigationMessage
+EventPipelineInspector.Core.Engine.NavigationMessage.Count.get -> int
+EventPipelineInspector.Core.Engine.NavigationMessage.Count.set -> void
+EventPipelineInspector.Core.Engine.NavigationMessage.MaxSeverity.get -> EventPipelineInspector.Core.Model.Severity?
+EventPipelineInspector.Core.Engine.NavigationMessage.MaxSeverity.set -> void
+EventPipelineInspector.Core.Engine.NavigationMessage.Message.get -> string
+EventPipelineInspector.Core.Engine.NavigationMessage.Message.set -> void
+EventPipelineInspector.Core.Engine.NavigationMessage.NavigationMessage() -> void
+EventPipelineInspector.Core.Engine.NavigationSummary
+EventPipelineInspector.Core.Engine.NavigationTable
+EventPipelineInspector.Core.Engine.NavigationTable.Entity.get -> string
+EventPipelineInspector.Core.Engine.NavigationTable.Entity.set -> void
+EventPipelineInspector.Core.Engine.NavigationTable.MaxSeverity.get -> EventPipelineInspector.Core.Model.Severity?
+EventPipelineInspector.Core.Engine.NavigationTable.Messages.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Engine.NavigationMessage>
+EventPipelineInspector.Core.Engine.NavigationTable.NavigationTable() -> void
+EventPipelineInspector.Core.Engine.NavigationTable.Total.get -> int
+EventPipelineInspector.Core.Engine.PipelineOrderer
+EventPipelineInspector.Core.Engine.PluginWritesResolver
+EventPipelineInspector.Core.Engine.SimulationEngine
+EventPipelineInspector.Core.Engine.SimulationEngine.Simulate(EventPipelineInspector.Core.Model.SimulationRequest request) -> EventPipelineInspector.Core.Model.SimulationResult
+EventPipelineInspector.Core.Engine.SimulationEngine.SimulationEngine(System.Func<string, string, EventPipelineInspector.Core.Model.EventGraph> graphProvider, System.Func<string, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.RelationshipCascade>> relationshipProvider = null) -> void
+EventPipelineInspector.Core.Engine.SweepEntry
+EventPipelineInspector.Core.Engine.SweepEntry.Alerts.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.Alert>
+EventPipelineInspector.Core.Engine.SweepEntry.Alerts.set -> void
+EventPipelineInspector.Core.Engine.SweepEntry.DepthLimitReached.get -> bool
+EventPipelineInspector.Core.Engine.SweepEntry.DepthLimitReached.set -> void
+EventPipelineInspector.Core.Engine.SweepEntry.Entity.get -> string
+EventPipelineInspector.Core.Engine.SweepEntry.Entity.set -> void
+EventPipelineInspector.Core.Engine.SweepEntry.LoopNodeKeys.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Engine.SweepEntry.LoopNodeKeys.set -> void
+EventPipelineInspector.Core.Engine.SweepEntry.Message.get -> string
+EventPipelineInspector.Core.Engine.SweepEntry.Message.set -> void
+EventPipelineInspector.Core.Engine.SweepEntry.Result.get -> EventPipelineInspector.Core.Model.SimulationResult
+EventPipelineInspector.Core.Engine.SweepEntry.Result.set -> void
+EventPipelineInspector.Core.Engine.SweepEntry.SweepEntry() -> void
+EventPipelineInspector.Core.Engine.SweepEntry.TimeLimitReached.get -> bool
+EventPipelineInspector.Core.Engine.SweepEntry.TimeLimitReached.set -> void
+EventPipelineInspector.Core.Engine.SweepEntry.Triggered.get -> int
+EventPipelineInspector.Core.Engine.SweepEntry.Triggered.set -> void
+EventPipelineInspector.Core.Engine.SweepEntry.Waves.get -> int
+EventPipelineInspector.Core.Engine.SweepEntry.Waves.set -> void
+EventPipelineInspector.Core.Engine.SweepOptions
+EventPipelineInspector.Core.Engine.SweepOptions.AssumeUnknownWrites.get -> bool
+EventPipelineInspector.Core.Engine.SweepOptions.AssumeUnknownWrites.set -> void
+EventPipelineInspector.Core.Engine.SweepOptions.Filters.get -> EventPipelineInspector.Core.Model.PipelineQuery
+EventPipelineInspector.Core.Engine.SweepOptions.Filters.set -> void
+EventPipelineInspector.Core.Engine.SweepOptions.FollowOtherTables.get -> bool
+EventPipelineInspector.Core.Engine.SweepOptions.FollowOtherTables.set -> void
+EventPipelineInspector.Core.Engine.SweepOptions.KeepResults.get -> bool
+EventPipelineInspector.Core.Engine.SweepOptions.KeepResults.set -> void
+EventPipelineInspector.Core.Engine.SweepOptions.MaxDuration.get -> System.TimeSpan?
+EventPipelineInspector.Core.Engine.SweepOptions.MaxDuration.set -> void
+EventPipelineInspector.Core.Engine.SweepOptions.MaxDurationPerSimulation.get -> System.TimeSpan?
+EventPipelineInspector.Core.Engine.SweepOptions.MaxDurationPerSimulation.set -> void
+EventPipelineInspector.Core.Engine.SweepOptions.MaxWaves.get -> int
+EventPipelineInspector.Core.Engine.SweepOptions.MaxWaves.set -> void
+EventPipelineInspector.Core.Engine.SweepOptions.Messages.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Engine.SweepOptions.Messages.set -> void
+EventPipelineInspector.Core.Engine.SweepOptions.SweepOptions() -> void
+EventPipelineInspector.Core.Engine.SweepResult
+EventPipelineInspector.Core.Engine.SweepResult.Completed.get -> bool
+EventPipelineInspector.Core.Engine.SweepResult.Elapsed.get -> System.TimeSpan
+EventPipelineInspector.Core.Engine.SweepResult.Elapsed.set -> void
+EventPipelineInspector.Core.Engine.SweepResult.Entries.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Engine.SweepEntry>
+EventPipelineInspector.Core.Engine.SweepResult.Entries.set -> void
+EventPipelineInspector.Core.Engine.SweepResult.Skipped.get -> int
+EventPipelineInspector.Core.Engine.SweepResult.Skipped.set -> void
+EventPipelineInspector.Core.Engine.SweepResult.SweepResult() -> void
+EventPipelineInspector.Core.Export.ExportHelper
+EventPipelineInspector.Core.Export.HtmlExporter
+EventPipelineInspector.Core.Export.HtmlExporter.DisplayName.get -> string
+EventPipelineInspector.Core.Export.HtmlExporter.Export(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IReadOnlyList<EventPipelineInspector.Core.Model.Alert> alerts, EventPipelineInspector.Core.Model.SimulationResult simulation, System.IO.Stream output) -> void
+EventPipelineInspector.Core.Export.HtmlExporter.FileExtension.get -> string
+EventPipelineInspector.Core.Export.HtmlExporter.Format.get -> string
+EventPipelineInspector.Core.Export.HtmlExporter.HtmlExporter() -> void
+EventPipelineInspector.Core.Export.IExporter
+EventPipelineInspector.Core.Export.IExporter.DisplayName.get -> string
+EventPipelineInspector.Core.Export.IExporter.Export(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IReadOnlyList<EventPipelineInspector.Core.Model.Alert> alerts, EventPipelineInspector.Core.Model.SimulationResult simulation, System.IO.Stream output) -> void
+EventPipelineInspector.Core.Export.IExporter.FileExtension.get -> string
+EventPipelineInspector.Core.Export.IExporter.Format.get -> string
+EventPipelineInspector.Core.Export.JsonExporter
+EventPipelineInspector.Core.Export.JsonExporter.DisplayName.get -> string
+EventPipelineInspector.Core.Export.JsonExporter.Export(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IReadOnlyList<EventPipelineInspector.Core.Model.Alert> alerts, EventPipelineInspector.Core.Model.SimulationResult simulation, System.IO.Stream output) -> void
+EventPipelineInspector.Core.Export.JsonExporter.FileExtension.get -> string
+EventPipelineInspector.Core.Export.JsonExporter.Format.get -> string
+EventPipelineInspector.Core.Export.JsonExporter.JsonExporter() -> void
+EventPipelineInspector.Core.Export.MarkdownExporter
+EventPipelineInspector.Core.Export.MarkdownExporter.Build(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IReadOnlyList<EventPipelineInspector.Core.Model.Alert> alerts, EventPipelineInspector.Core.Model.SimulationResult simulation, bool includeMermaid = false) -> string
+EventPipelineInspector.Core.Export.MarkdownExporter.DisplayName.get -> string
+EventPipelineInspector.Core.Export.MarkdownExporter.Export(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IReadOnlyList<EventPipelineInspector.Core.Model.Alert> alerts, EventPipelineInspector.Core.Model.SimulationResult simulation, System.IO.Stream output) -> void
+EventPipelineInspector.Core.Export.MarkdownExporter.FileExtension.get -> string
+EventPipelineInspector.Core.Export.MarkdownExporter.Format.get -> string
+EventPipelineInspector.Core.Export.MarkdownExporter.MarkdownExporter() -> void
+EventPipelineInspector.Core.Export.MermaidExporter
+EventPipelineInspector.Core.Export.MermaidExporter.DisplayName.get -> string
+EventPipelineInspector.Core.Export.MermaidExporter.Export(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IReadOnlyList<EventPipelineInspector.Core.Model.Alert> alerts, EventPipelineInspector.Core.Model.SimulationResult simulation, System.IO.Stream output) -> void
+EventPipelineInspector.Core.Export.MermaidExporter.FileExtension.get -> string
+EventPipelineInspector.Core.Export.MermaidExporter.Format.get -> string
+EventPipelineInspector.Core.Export.MermaidExporter.MermaidExporter() -> void
+EventPipelineInspector.Core.Export.MultiTableExporter
+EventPipelineInspector.Core.Export.MultiTableExporter.Export(EventPipelineInspector.Core.Engine.EnvironmentSnapshot snapshot, System.Collections.Generic.IEnumerable<string> entities, EventPipelineInspector.Core.Model.PipelineQuery filters, EventPipelineInspector.Core.Settings.RuleSettings settings, EventPipelineInspector.Core.Export.IExporter exporter, string folder, System.IProgress<int> progress, System.Threading.CancellationToken ct) -> System.Collections.Generic.List<EventPipelineInspector.Core.Export.TableExportSummary>
+EventPipelineInspector.Core.Export.MultiTableExporter.MultiTableExporter() -> void
+EventPipelineInspector.Core.Export.PipelineDocument
+EventPipelineInspector.Core.Export.PipelineDocument.Alerts.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.Alert>
+EventPipelineInspector.Core.Export.PipelineDocument.Alerts.set -> void
+EventPipelineInspector.Core.Export.PipelineDocument.Format.get -> string
+EventPipelineInspector.Core.Export.PipelineDocument.Format.set -> void
+EventPipelineInspector.Core.Export.PipelineDocument.Graphs.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.EventGraph>
+EventPipelineInspector.Core.Export.PipelineDocument.Graphs.set -> void
+EventPipelineInspector.Core.Export.PipelineDocument.PipelineDocument() -> void
+EventPipelineInspector.Core.Export.PipelineDocument.Simulation.get -> EventPipelineInspector.Core.Model.SimulationResult
+EventPipelineInspector.Core.Export.PipelineDocument.Simulation.set -> void
+EventPipelineInspector.Core.Export.PipelineDocument.Snapshot.get -> EventPipelineInspector.Core.Engine.EnvironmentSnapshot
+EventPipelineInspector.Core.Export.PipelineDocument.Snapshot.set -> void
+EventPipelineInspector.Core.Export.TableExportSummary
+EventPipelineInspector.Core.Export.TableExportSummary.Critical.get -> int
+EventPipelineInspector.Core.Export.TableExportSummary.Critical.set -> void
+EventPipelineInspector.Core.Export.TableExportSummary.Elements.get -> int
+EventPipelineInspector.Core.Export.TableExportSummary.Elements.set -> void
+EventPipelineInspector.Core.Export.TableExportSummary.Entity.get -> string
+EventPipelineInspector.Core.Export.TableExportSummary.Entity.set -> void
+EventPipelineInspector.Core.Export.TableExportSummary.File.get -> string
+EventPipelineInspector.Core.Export.TableExportSummary.File.set -> void
+EventPipelineInspector.Core.Export.TableExportSummary.High.get -> int
+EventPipelineInspector.Core.Export.TableExportSummary.High.set -> void
+EventPipelineInspector.Core.Export.TableExportSummary.Info.get -> int
+EventPipelineInspector.Core.Export.TableExportSummary.Info.set -> void
+EventPipelineInspector.Core.Export.TableExportSummary.Medium.get -> int
+EventPipelineInspector.Core.Export.TableExportSummary.Medium.set -> void
+EventPipelineInspector.Core.Export.TableExportSummary.Message.get -> string
+EventPipelineInspector.Core.Export.TableExportSummary.Message.set -> void
+EventPipelineInspector.Core.Export.TableExportSummary.TableExportSummary() -> void
+EventPipelineInspector.Core.Export.TextSummaryExporter
+EventPipelineInspector.Core.Export.TextSummaryExporter.DisplayName.get -> string
+EventPipelineInspector.Core.Export.TextSummaryExporter.Export(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IReadOnlyList<EventPipelineInspector.Core.Model.Alert> alerts, EventPipelineInspector.Core.Model.SimulationResult simulation, System.IO.Stream output) -> void
+EventPipelineInspector.Core.Export.TextSummaryExporter.FileExtension.get -> string
+EventPipelineInspector.Core.Export.TextSummaryExporter.Format.get -> string
+EventPipelineInspector.Core.Export.TextSummaryExporter.TextSummaryExporter() -> void
+EventPipelineInspector.Core.Localization.L
+EventPipelineInspector.Core.Model.Alert
+EventPipelineInspector.Core.Model.Alert.Alert() -> void
+EventPipelineInspector.Core.Model.Alert.Code.get -> string
+EventPipelineInspector.Core.Model.Alert.Code.set -> void
+EventPipelineInspector.Core.Model.Alert.Columns.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.Alert.Columns.set -> void
+EventPipelineInspector.Core.Model.Alert.Entity.get -> string
+EventPipelineInspector.Core.Model.Alert.Entity.set -> void
+EventPipelineInspector.Core.Model.Alert.Facts.get -> System.Collections.Generic.Dictionary<string, string>
+EventPipelineInspector.Core.Model.Alert.Facts.set -> void
+EventPipelineInspector.Core.Model.Alert.IgnoreKey.get -> string
+EventPipelineInspector.Core.Model.Alert.IsIgnored.get -> bool
+EventPipelineInspector.Core.Model.Alert.IsIgnored.set -> void
+EventPipelineInspector.Core.Model.Alert.Message.get -> string
+EventPipelineInspector.Core.Model.Alert.Message.set -> void
+EventPipelineInspector.Core.Model.Alert.NodeIds.get -> System.Collections.Generic.List<System.Guid>
+EventPipelineInspector.Core.Model.Alert.NodeIds.set -> void
+EventPipelineInspector.Core.Model.Alert.NodeKeys.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.Alert.NodeKeys.set -> void
+EventPipelineInspector.Core.Model.Alert.Reason.get -> string
+EventPipelineInspector.Core.Model.Alert.Reason.set -> void
+EventPipelineInspector.Core.Model.Alert.Recommendation.get -> string
+EventPipelineInspector.Core.Model.Alert.Recommendation.set -> void
+EventPipelineInspector.Core.Model.Alert.Severity.get -> EventPipelineInspector.Core.Model.Severity
+EventPipelineInspector.Core.Model.Alert.Severity.set -> void
+EventPipelineInspector.Core.Model.Alert.Title.get -> string
+EventPipelineInspector.Core.Model.Alert.Title.set -> void
+EventPipelineInspector.Core.Model.Alert.Wave.get -> int?
+EventPipelineInspector.Core.Model.Alert.Wave.set -> void
+EventPipelineInspector.Core.Model.AlertFacts
+EventPipelineInspector.Core.Model.ColumnInfo
+EventPipelineInspector.Core.Model.ColumnInfo.AttributeType.get -> string
+EventPipelineInspector.Core.Model.ColumnInfo.AttributeType.set -> void
+EventPipelineInspector.Core.Model.ColumnInfo.ColumnInfo() -> void
+EventPipelineInspector.Core.Model.ColumnInfo.DisplayName.get -> string
+EventPipelineInspector.Core.Model.ColumnInfo.DisplayName.set -> void
+EventPipelineInspector.Core.Model.ColumnInfo.FormulaDefinition.get -> string
+EventPipelineInspector.Core.Model.ColumnInfo.FormulaDefinition.set -> void
+EventPipelineInspector.Core.Model.ColumnInfo.IsCustom.get -> bool
+EventPipelineInspector.Core.Model.ColumnInfo.IsCustom.set -> void
+EventPipelineInspector.Core.Model.ColumnInfo.IsValidForCreate.get -> bool
+EventPipelineInspector.Core.Model.ColumnInfo.IsValidForCreate.set -> void
+EventPipelineInspector.Core.Model.ColumnInfo.IsValidForUpdate.get -> bool
+EventPipelineInspector.Core.Model.ColumnInfo.IsValidForUpdate.set -> void
+EventPipelineInspector.Core.Model.ColumnInfo.LogicalName.get -> string
+EventPipelineInspector.Core.Model.ColumnInfo.LogicalName.set -> void
+EventPipelineInspector.Core.Model.ColumnInfo.SourceType.get -> int
+EventPipelineInspector.Core.Model.ColumnInfo.SourceType.set -> void
+EventPipelineInspector.Core.Model.ConditionKind
+EventPipelineInspector.Core.Model.ConditionKind.And = 1 -> EventPipelineInspector.Core.Model.ConditionKind
+EventPipelineInspector.Core.Model.ConditionKind.Compare = 0 -> EventPipelineInspector.Core.Model.ConditionKind
+EventPipelineInspector.Core.Model.ConditionKind.Not = 3 -> EventPipelineInspector.Core.Model.ConditionKind
+EventPipelineInspector.Core.Model.ConditionKind.Or = 2 -> EventPipelineInspector.Core.Model.ConditionKind
+EventPipelineInspector.Core.Model.ConditionKind.Unknown = 4 -> EventPipelineInspector.Core.Model.ConditionKind
+EventPipelineInspector.Core.Model.ConditionNode
+EventPipelineInspector.Core.Model.ConditionNode.Children.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.ConditionNode>
+EventPipelineInspector.Core.Model.ConditionNode.Children.set -> void
+EventPipelineInspector.Core.Model.ConditionNode.Column.get -> string
+EventPipelineInspector.Core.Model.ConditionNode.Column.set -> void
+EventPipelineInspector.Core.Model.ConditionNode.ColumnsUsed.get -> System.Collections.Generic.IEnumerable<string>
+EventPipelineInspector.Core.Model.ConditionNode.ConditionNode() -> void
+EventPipelineInspector.Core.Model.ConditionNode.Evaluate(System.Collections.Generic.IDictionary<string, object> samples) -> bool?
+EventPipelineInspector.Core.Model.ConditionNode.Kind.get -> EventPipelineInspector.Core.Model.ConditionKind
+EventPipelineInspector.Core.Model.ConditionNode.Kind.set -> void
+EventPipelineInspector.Core.Model.ConditionNode.Operator.get -> string
+EventPipelineInspector.Core.Model.ConditionNode.Operator.set -> void
+EventPipelineInspector.Core.Model.ConditionNode.Text.get -> string
+EventPipelineInspector.Core.Model.ConditionNode.Text.set -> void
+EventPipelineInspector.Core.Model.ConditionNode.Values.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.ConditionNode.Values.set -> void
+EventPipelineInspector.Core.Model.EntityInfo
+EventPipelineInspector.Core.Model.EntityInfo.DisplayName.get -> string
+EventPipelineInspector.Core.Model.EntityInfo.DisplayName.set -> void
+EventPipelineInspector.Core.Model.EntityInfo.EntityInfo() -> void
+EventPipelineInspector.Core.Model.EntityInfo.EntitySetName.get -> string
+EventPipelineInspector.Core.Model.EntityInfo.EntitySetName.set -> void
+EventPipelineInspector.Core.Model.EntityInfo.IsCustom.get -> bool
+EventPipelineInspector.Core.Model.EntityInfo.IsCustom.set -> void
+EventPipelineInspector.Core.Model.EntityInfo.LogicalName.get -> string
+EventPipelineInspector.Core.Model.EntityInfo.LogicalName.set -> void
+EventPipelineInspector.Core.Model.EntityInfo.ObjectTypeCode.get -> int
+EventPipelineInspector.Core.Model.EntityInfo.ObjectTypeCode.set -> void
+EventPipelineInspector.Core.Model.EventGraph
+EventPipelineInspector.Core.Model.EventGraph.AsyncNodes.get -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+EventPipelineInspector.Core.Model.EventGraph.Column(string logicalName) -> EventPipelineInspector.Core.Model.ColumnInfo
+EventPipelineInspector.Core.Model.EventGraph.Columns.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.ColumnInfo>
+EventPipelineInspector.Core.Model.EventGraph.Columns.set -> void
+EventPipelineInspector.Core.Model.EventGraph.Entity.get -> string
+EventPipelineInspector.Core.Model.EventGraph.Entity.set -> void
+EventPipelineInspector.Core.Model.EventGraph.EntityDisplayName.get -> string
+EventPipelineInspector.Core.Model.EventGraph.EntityDisplayName.set -> void
+EventPipelineInspector.Core.Model.EventGraph.EnvironmentName.get -> string
+EventPipelineInspector.Core.Model.EventGraph.EnvironmentName.set -> void
+EventPipelineInspector.Core.Model.EventGraph.EnvironmentUrl.get -> string
+EventPipelineInspector.Core.Model.EventGraph.EnvironmentUrl.set -> void
+EventPipelineInspector.Core.Model.EventGraph.EventGraph() -> void
+EventPipelineInspector.Core.Model.EventGraph.Find(string key) -> EventPipelineInspector.Core.Model.EventNode
+EventPipelineInspector.Core.Model.EventGraph.GeneratedOn.get -> System.DateTime
+EventPipelineInspector.Core.Model.EventGraph.GeneratedOn.set -> void
+EventPipelineInspector.Core.Model.EventGraph.InLane(EventPipelineInspector.Core.Model.Lane lane) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+EventPipelineInspector.Core.Model.EventGraph.Message.get -> string
+EventPipelineInspector.Core.Model.EventGraph.Message.set -> void
+EventPipelineInspector.Core.Model.EventGraph.Nodes.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.EventNode>
+EventPipelineInspector.Core.Model.EventGraph.Nodes.set -> void
+EventPipelineInspector.Core.Model.EventGraph.OrganizationId.get -> System.Guid
+EventPipelineInspector.Core.Model.EventGraph.OrganizationId.set -> void
+EventPipelineInspector.Core.Model.EventGraph.ServerNodes.get -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+EventPipelineInspector.Core.Model.EventGraph.SyncNodes.get -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+EventPipelineInspector.Core.Model.EventGraph.ToolVersion.get -> string
+EventPipelineInspector.Core.Model.EventGraph.ToolVersion.set -> void
+EventPipelineInspector.Core.Model.EventGraph.Warnings.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventGraph.Warnings.set -> void
+EventPipelineInspector.Core.Model.EventGraph.WithNodes(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes) -> EventPipelineInspector.Core.Model.EventGraph
+EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.BackgroundWorkflow = 2 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.BusinessRule = 4 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.CalculatedColumn = 8 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.CloudFlow = 3 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.CustomApiMain = 7 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.DuplicateDetectionRule = 10 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.FormScript = 13 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.PluginStep = 0 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.RealtimeWorkflow = 1 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.RollupColumn = 9 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.RoutingRule = 12 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.ServiceEndpoint = 6 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.Sla = 11 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventKind.Webhook = 5 -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventNode
+EventPipelineInspector.Core.Model.EventNode.AssemblyId.get -> System.Guid?
+EventPipelineInspector.Core.Model.EventNode.AssemblyId.set -> void
+EventPipelineInspector.Core.Model.EventNode.AssemblyName.get -> string
+EventPipelineInspector.Core.Model.EventNode.AssemblyName.set -> void
+EventPipelineInspector.Core.Model.EventNode.AssemblySource.get -> string
+EventPipelineInspector.Core.Model.EventNode.AssemblySource.set -> void
+EventPipelineInspector.Core.Model.EventNode.AssemblyVersion.get -> string
+EventPipelineInspector.Core.Model.EventNode.AssemblyVersion.set -> void
+EventPipelineInspector.Core.Model.EventNode.AsyncAutoDelete.get -> bool
+EventPipelineInspector.Core.Model.EventNode.AsyncAutoDelete.set -> void
+EventPipelineInspector.Core.Model.EventNode.ClientEvent.get -> string
+EventPipelineInspector.Core.Model.EventNode.ClientEvent.set -> void
+EventPipelineInspector.Core.Model.EventNode.CloneFor(string message) -> EventPipelineInspector.Core.Model.EventNode
+EventPipelineInspector.Core.Model.EventNode.ComparesPreImage.get -> bool
+EventPipelineInspector.Core.Model.EventNode.ComparesPreImage.set -> void
+EventPipelineInspector.Core.Model.EventNode.Configuration.get -> string
+EventPipelineInspector.Core.Model.EventNode.Configuration.set -> void
+EventPipelineInspector.Core.Model.EventNode.CreatesRecords.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.CreatesRecords.set -> void
+EventPipelineInspector.Core.Model.EventNode.CustomActivities.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.CustomActivities.set -> void
+EventPipelineInspector.Core.Model.EventNode.DeletesRecords.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.DeletesRecords.set -> void
+EventPipelineInspector.Core.Model.EventNode.Description.get -> string
+EventPipelineInspector.Core.Model.EventNode.Description.set -> void
+EventPipelineInspector.Core.Model.EventNode.Detail.get -> string
+EventPipelineInspector.Core.Model.EventNode.Detail.set -> void
+EventPipelineInspector.Core.Model.EventNode.EffectiveWriteGroups() -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.WriteGroup>
+EventPipelineInspector.Core.Model.EventNode.Entity.get -> string
+EventPipelineInspector.Core.Model.EventNode.Entity.set -> void
+EventPipelineInspector.Core.Model.EventNode.EventNode() -> void
+EventPipelineInspector.Core.Model.EventNode.FilterExpression.get -> string
+EventPipelineInspector.Core.Model.EventNode.FilterExpression.set -> void
+EventPipelineInspector.Core.Model.EventNode.FilteringAttributes.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.FilteringAttributes.set -> void
+EventPipelineInspector.Core.Model.EventNode.HasDepthGuard.get -> bool
+EventPipelineInspector.Core.Model.EventNode.HasDepthGuard.set -> void
+EventPipelineInspector.Core.Model.EventNode.HasFilter.get -> bool
+EventPipelineInspector.Core.Model.EventNode.HasUnknownWrites.get -> bool
+EventPipelineInspector.Core.Model.EventNode.HasUnmanagedLayer.get -> bool
+EventPipelineInspector.Core.Model.EventNode.HasUnmanagedLayer.set -> void
+EventPipelineInspector.Core.Model.EventNode.Id.get -> System.Guid
+EventPipelineInspector.Core.Model.EventNode.Id.set -> void
+EventPipelineInspector.Core.Model.EventNode.Images.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.ImageInfo>
+EventPipelineInspector.Core.Model.EventNode.Images.set -> void
+EventPipelineInspector.Core.Model.EventNode.ImpersonatingUserId.get -> System.Guid?
+EventPipelineInspector.Core.Model.EventNode.ImpersonatingUserId.set -> void
+EventPipelineInspector.Core.Model.EventNode.ImplicitTriggerColumns.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.ImplicitTriggerColumns.set -> void
+EventPipelineInspector.Core.Model.EventNode.IsHidden.get -> bool
+EventPipelineInspector.Core.Model.EventNode.IsHidden.set -> void
+EventPipelineInspector.Core.Model.EventNode.IsManaged.get -> bool
+EventPipelineInspector.Core.Model.EventNode.IsManaged.set -> void
+EventPipelineInspector.Core.Model.EventNode.IsMicrosoft.get -> bool
+EventPipelineInspector.Core.Model.EventNode.IsMicrosoft.set -> void
+EventPipelineInspector.Core.Model.EventNode.IsolationMode.get -> string
+EventPipelineInspector.Core.Model.EventNode.IsolationMode.set -> void
+EventPipelineInspector.Core.Model.EventNode.IsTransactional.get -> bool
+EventPipelineInspector.Core.Model.EventNode.Key.get -> string
+EventPipelineInspector.Core.Model.EventNode.Kind.get -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.EventNode.Kind.set -> void
+EventPipelineInspector.Core.Model.EventNode.KindLabel.get -> string
+EventPipelineInspector.Core.Model.EventNode.Lane.get -> EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.EventNode.ManagedSolutions.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.ManagedSolutions.set -> void
+EventPipelineInspector.Core.Model.EventNode.Message.get -> string
+EventPipelineInspector.Core.Model.EventNode.Message.set -> void
+EventPipelineInspector.Core.Model.EventNode.Mode.get -> EventPipelineInspector.Core.Model.ExecutionMode
+EventPipelineInspector.Core.Model.EventNode.Mode.set -> void
+EventPipelineInspector.Core.Model.EventNode.Name.get -> string
+EventPipelineInspector.Core.Model.EventNode.Name.set -> void
+EventPipelineInspector.Core.Model.EventNode.Origin.get -> EventPipelineInspector.Core.Model.NodeOrigin?
+EventPipelineInspector.Core.Model.EventNode.Origin.set -> void
+EventPipelineInspector.Core.Model.EventNode.OutsideSolution.get -> bool
+EventPipelineInspector.Core.Model.EventNode.OutsideSolution.set -> void
+EventPipelineInspector.Core.Model.EventNode.PackageName.get -> string
+EventPipelineInspector.Core.Model.EventNode.PackageName.set -> void
+EventPipelineInspector.Core.Model.EventNode.PluginTypeId.get -> System.Guid?
+EventPipelineInspector.Core.Model.EventNode.PluginTypeId.set -> void
+EventPipelineInspector.Core.Model.EventNode.Rank.get -> int
+EventPipelineInspector.Core.Model.EventNode.Rank.set -> void
+EventPipelineInspector.Core.Model.EventNode.Reads.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.Reads.set -> void
+EventPipelineInspector.Core.Model.EventNode.RegisteredStage.get -> int
+EventPipelineInspector.Core.Model.EventNode.RegisteredStage.set -> void
+EventPipelineInspector.Core.Model.EventNode.RunAs.get -> string
+EventPipelineInspector.Core.Model.EventNode.RunAs.set -> void
+EventPipelineInspector.Core.Model.EventNode.RunAsUserIsValid.get -> bool?
+EventPipelineInspector.Core.Model.EventNode.RunAsUserIsValid.set -> void
+EventPipelineInspector.Core.Model.EventNode.Scope.get -> string
+EventPipelineInspector.Core.Model.EventNode.Scope.set -> void
+EventPipelineInspector.Core.Model.EventNode.ScopeCode.get -> int?
+EventPipelineInspector.Core.Model.EventNode.ScopeCode.set -> void
+EventPipelineInspector.Core.Model.EventNode.ServiceEndpoint.get -> EventPipelineInspector.Core.Model.ServiceEndpointInfo
+EventPipelineInspector.Core.Model.EventNode.ServiceEndpoint.set -> void
+EventPipelineInspector.Core.Model.EventNode.SolutionIds.get -> System.Collections.Generic.List<System.Guid>
+EventPipelineInspector.Core.Model.EventNode.SolutionIds.set -> void
+EventPipelineInspector.Core.Model.EventNode.Solutions.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.Solutions.set -> void
+EventPipelineInspector.Core.Model.EventNode.Stage.get -> int
+EventPipelineInspector.Core.Model.EventNode.Stage.set -> void
+EventPipelineInspector.Core.Model.EventNode.State.get -> EventPipelineInspector.Core.Model.NodeState
+EventPipelineInspector.Core.Model.EventNode.State.set -> void
+EventPipelineInspector.Core.Model.EventNode.Statistics.get -> EventPipelineInspector.Core.Model.ExecutionStatistics
+EventPipelineInspector.Core.Model.EventNode.Statistics.set -> void
+EventPipelineInspector.Core.Model.EventNode.SubscriptionConfirmed.get -> bool?
+EventPipelineInspector.Core.Model.EventNode.SubscriptionConfirmed.set -> void
+EventPipelineInspector.Core.Model.EventNode.SupportedDeployment.get -> string
+EventPipelineInspector.Core.Model.EventNode.SupportedDeployment.set -> void
+EventPipelineInspector.Core.Model.EventNode.TriggerAttributes.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.TriggerAttributes.set -> void
+EventPipelineInspector.Core.Model.EventNode.TriggerCondition.get -> EventPipelineInspector.Core.Model.ConditionNode
+EventPipelineInspector.Core.Model.EventNode.TriggerCondition.set -> void
+EventPipelineInspector.Core.Model.EventNode.TriggerConditions.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.TriggerConditions.set -> void
+EventPipelineInspector.Core.Model.EventNode.TypeName.get -> string
+EventPipelineInspector.Core.Model.EventNode.TypeName.set -> void
+EventPipelineInspector.Core.Model.EventNode.ViaMessage.get -> string
+EventPipelineInspector.Core.Model.EventNode.ViaMessage.set -> void
+EventPipelineInspector.Core.Model.EventNode.WorkflowCategory.get -> int?
+EventPipelineInspector.Core.Model.EventNode.WorkflowCategory.set -> void
+EventPipelineInspector.Core.Model.EventNode.WorkflowId.get -> System.Guid?
+EventPipelineInspector.Core.Model.EventNode.WorkflowId.set -> void
+EventPipelineInspector.Core.Model.EventNode.WriteGroups.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.WriteGroup>
+EventPipelineInspector.Core.Model.EventNode.WriteGroups.set -> void
+EventPipelineInspector.Core.Model.EventNode.Writes.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.EventNode.Writes.set -> void
+EventPipelineInspector.Core.Model.EventNode.WritesInSameOperation.get -> bool
+EventPipelineInspector.Core.Model.EventNode.WritesOtherTables.get -> System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>>
+EventPipelineInspector.Core.Model.EventNode.WritesOtherTables.set -> void
+EventPipelineInspector.Core.Model.EventNode.WritesSource.get -> EventPipelineInspector.Core.Model.WritesSource
+EventPipelineInspector.Core.Model.EventNode.WritesSource.set -> void
+EventPipelineInspector.Core.Model.ExecutionMode
+EventPipelineInspector.Core.Model.ExecutionMode.Async = 1 -> EventPipelineInspector.Core.Model.ExecutionMode
+EventPipelineInspector.Core.Model.ExecutionMode.Client = 3 -> EventPipelineInspector.Core.Model.ExecutionMode
+EventPipelineInspector.Core.Model.ExecutionMode.Informational = 2 -> EventPipelineInspector.Core.Model.ExecutionMode
+EventPipelineInspector.Core.Model.ExecutionMode.Sync = 0 -> EventPipelineInspector.Core.Model.ExecutionMode
+EventPipelineInspector.Core.Model.ExecutionStatistics
+EventPipelineInspector.Core.Model.ExecutionStatistics.AverageExecuteTimeMs.get -> double
+EventPipelineInspector.Core.Model.ExecutionStatistics.AverageExecuteTimeMs.set -> void
+EventPipelineInspector.Core.Model.ExecutionStatistics.CrashCount.get -> int
+EventPipelineInspector.Core.Model.ExecutionStatistics.CrashCount.set -> void
+EventPipelineInspector.Core.Model.ExecutionStatistics.ExecuteCount.get -> int
+EventPipelineInspector.Core.Model.ExecutionStatistics.ExecuteCount.set -> void
+EventPipelineInspector.Core.Model.ExecutionStatistics.ExecutionStatistics() -> void
+EventPipelineInspector.Core.Model.ExecutionStatistics.FailureCount.get -> int
+EventPipelineInspector.Core.Model.ExecutionStatistics.FailureCount.set -> void
+EventPipelineInspector.Core.Model.ExecutionStatistics.FailureRate.get -> double
+EventPipelineInspector.Core.Model.ImageInfo
+EventPipelineInspector.Core.Model.ImageInfo.Alias.get -> string
+EventPipelineInspector.Core.Model.ImageInfo.Alias.set -> void
+EventPipelineInspector.Core.Model.ImageInfo.Attributes.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.ImageInfo.Attributes.set -> void
+EventPipelineInspector.Core.Model.ImageInfo.ImageInfo() -> void
+EventPipelineInspector.Core.Model.ImageInfo.MessagePropertyName.get -> string
+EventPipelineInspector.Core.Model.ImageInfo.MessagePropertyName.set -> void
+EventPipelineInspector.Core.Model.ImageInfo.Type.get -> EventPipelineInspector.Core.Model.ImageType
+EventPipelineInspector.Core.Model.ImageInfo.Type.set -> void
+EventPipelineInspector.Core.Model.ImageType
+EventPipelineInspector.Core.Model.ImageType.Both = 2 -> EventPipelineInspector.Core.Model.ImageType
+EventPipelineInspector.Core.Model.ImageType.PostImage = 1 -> EventPipelineInspector.Core.Model.ImageType
+EventPipelineInspector.Core.Model.ImageType.PreImage = 0 -> EventPipelineInspector.Core.Model.ImageType
+EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.Lane.Async = 99 -> EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.Lane.Client = 120 -> EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.Lane.Declarative = 100 -> EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.Lane.Informational = 110 -> EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.Lane.MainOperation = 30 -> EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.Lane.PostOperation = 40 -> EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.Lane.PreOperation = 20 -> EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.Lane.PreValidation = 10 -> EventPipelineInspector.Core.Model.Lane
+EventPipelineInspector.Core.Model.NodeOrigin
+EventPipelineInspector.Core.Model.NodeOrigin.Customer = 0 -> EventPipelineInspector.Core.Model.NodeOrigin
+EventPipelineInspector.Core.Model.NodeOrigin.Microsoft = 1 -> EventPipelineInspector.Core.Model.NodeOrigin
+EventPipelineInspector.Core.Model.NodeOrigin.ThirdParty = 2 -> EventPipelineInspector.Core.Model.NodeOrigin
+EventPipelineInspector.Core.Model.NodeState
+EventPipelineInspector.Core.Model.NodeState.Active = 0 -> EventPipelineInspector.Core.Model.NodeState
+EventPipelineInspector.Core.Model.NodeState.Disabled = 1 -> EventPipelineInspector.Core.Model.NodeState
+EventPipelineInspector.Core.Model.ObservedExecution
+EventPipelineInspector.Core.Model.ObservedExecution.Children.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.ObservedExecution>
+EventPipelineInspector.Core.Model.ObservedExecution.Children.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.CorrelationId.get -> System.Guid
+EventPipelineInspector.Core.Model.ObservedExecution.CorrelationId.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.Depth.get -> int
+EventPipelineInspector.Core.Model.ObservedExecution.Depth.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.DurationMs.get -> int
+EventPipelineInspector.Core.Model.ObservedExecution.DurationMs.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.ExceptionDetails.get -> string
+EventPipelineInspector.Core.Model.ObservedExecution.ExceptionDetails.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.Failed.get -> bool
+EventPipelineInspector.Core.Model.ObservedExecution.Id.get -> System.Guid
+EventPipelineInspector.Core.Model.ObservedExecution.Id.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.MessageBlock.get -> string
+EventPipelineInspector.Core.Model.ObservedExecution.MessageBlock.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.MessageName.get -> string
+EventPipelineInspector.Core.Model.ObservedExecution.MessageName.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.Mode.get -> int
+EventPipelineInspector.Core.Model.ObservedExecution.Mode.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.ObservedExecution() -> void
+EventPipelineInspector.Core.Model.ObservedExecution.OperationType.get -> int
+EventPipelineInspector.Core.Model.ObservedExecution.OperationType.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.PrimaryEntity.get -> string
+EventPipelineInspector.Core.Model.ObservedExecution.PrimaryEntity.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.RequestId.get -> System.Guid?
+EventPipelineInspector.Core.Model.ObservedExecution.RequestId.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.StartTime.get -> System.DateTime?
+EventPipelineInspector.Core.Model.ObservedExecution.StartTime.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.StepId.get -> System.Guid?
+EventPipelineInspector.Core.Model.ObservedExecution.StepId.set -> void
+EventPipelineInspector.Core.Model.ObservedExecution.TypeName.get -> string
+EventPipelineInspector.Core.Model.ObservedExecution.TypeName.set -> void
+EventPipelineInspector.Core.Model.ObservedOperation
+EventPipelineInspector.Core.Model.ObservedOperation.CorrelationId.get -> System.Guid
+EventPipelineInspector.Core.Model.ObservedOperation.CorrelationId.set -> void
+EventPipelineInspector.Core.Model.ObservedOperation.ExecutionCount.get -> int
+EventPipelineInspector.Core.Model.ObservedOperation.ExecutionCount.set -> void
+EventPipelineInspector.Core.Model.ObservedOperation.Flatten() -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.ObservedExecution>
+EventPipelineInspector.Core.Model.ObservedOperation.HasFailure.get -> bool
+EventPipelineInspector.Core.Model.ObservedOperation.HasFailure.set -> void
+EventPipelineInspector.Core.Model.ObservedOperation.MaxDepth.get -> int
+EventPipelineInspector.Core.Model.ObservedOperation.MaxDepth.set -> void
+EventPipelineInspector.Core.Model.ObservedOperation.ObservedOperation() -> void
+EventPipelineInspector.Core.Model.ObservedOperation.Roots.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.ObservedExecution>
+EventPipelineInspector.Core.Model.ObservedOperation.Roots.set -> void
+EventPipelineInspector.Core.Model.ObservedOperation.StartTime.get -> System.DateTime?
+EventPipelineInspector.Core.Model.ObservedOperation.StartTime.set -> void
+EventPipelineInspector.Core.Model.ObservedOperation.TotalDurationMs.get -> int
+EventPipelineInspector.Core.Model.ObservedOperation.TotalDurationMs.set -> void
+EventPipelineInspector.Core.Model.PipelineQuery
+EventPipelineInspector.Core.Model.PipelineQuery.Entity.get -> string
+EventPipelineInspector.Core.Model.PipelineQuery.Entity.set -> void
+EventPipelineInspector.Core.Model.PipelineQuery.IncludeClientScripts.get -> bool
+EventPipelineInspector.Core.Model.PipelineQuery.IncludeClientScripts.set -> void
+EventPipelineInspector.Core.Model.PipelineQuery.IncludeDisabled.get -> bool
+EventPipelineInspector.Core.Model.PipelineQuery.IncludeDisabled.set -> void
+EventPipelineInspector.Core.Model.PipelineQuery.IncludeInformational.get -> bool
+EventPipelineInspector.Core.Model.PipelineQuery.IncludeInformational.set -> void
+EventPipelineInspector.Core.Model.PipelineQuery.IncludeMicrosoft.get -> bool
+EventPipelineInspector.Core.Model.PipelineQuery.IncludeMicrosoft.set -> void
+EventPipelineInspector.Core.Model.PipelineQuery.Message.get -> string
+EventPipelineInspector.Core.Model.PipelineQuery.Message.set -> void
+EventPipelineInspector.Core.Model.PipelineQuery.PipelineQuery() -> void
+EventPipelineInspector.Core.Model.PipelineQuery.RestrictToSolution.get -> bool
+EventPipelineInspector.Core.Model.PipelineQuery.RestrictToSolution.set -> void
+EventPipelineInspector.Core.Model.PipelineQuery.SolutionId.get -> System.Guid?
+EventPipelineInspector.Core.Model.PipelineQuery.SolutionId.set -> void
+EventPipelineInspector.Core.Model.QueryLogEntry
+EventPipelineInspector.Core.Model.QueryLogEntry.Description.get -> string
+EventPipelineInspector.Core.Model.QueryLogEntry.Description.set -> void
+EventPipelineInspector.Core.Model.QueryLogEntry.DurationMs.get -> long
+EventPipelineInspector.Core.Model.QueryLogEntry.DurationMs.set -> void
+EventPipelineInspector.Core.Model.QueryLogEntry.Error.get -> string
+EventPipelineInspector.Core.Model.QueryLogEntry.Error.set -> void
+EventPipelineInspector.Core.Model.QueryLogEntry.QueryLogEntry() -> void
+EventPipelineInspector.Core.Model.QueryLogEntry.Rows.get -> int
+EventPipelineInspector.Core.Model.QueryLogEntry.Rows.set -> void
+EventPipelineInspector.Core.Model.QueryLogEntry.Source.get -> string
+EventPipelineInspector.Core.Model.QueryLogEntry.Source.set -> void
+EventPipelineInspector.Core.Model.QueryLogEntry.Time.get -> System.DateTime
+EventPipelineInspector.Core.Model.QueryLogEntry.Time.set -> void
+EventPipelineInspector.Core.Model.RelationshipCascade
+EventPipelineInspector.Core.Model.RelationshipCascade.Assign.get -> string
+EventPipelineInspector.Core.Model.RelationshipCascade.Assign.set -> void
+EventPipelineInspector.Core.Model.RelationshipCascade.CascadesAssign.get -> bool
+EventPipelineInspector.Core.Model.RelationshipCascade.CascadesDelete.get -> bool
+EventPipelineInspector.Core.Model.RelationshipCascade.Delete.get -> string
+EventPipelineInspector.Core.Model.RelationshipCascade.Delete.set -> void
+EventPipelineInspector.Core.Model.RelationshipCascade.ReferencedEntity.get -> string
+EventPipelineInspector.Core.Model.RelationshipCascade.ReferencedEntity.set -> void
+EventPipelineInspector.Core.Model.RelationshipCascade.ReferencingAttribute.get -> string
+EventPipelineInspector.Core.Model.RelationshipCascade.ReferencingAttribute.set -> void
+EventPipelineInspector.Core.Model.RelationshipCascade.ReferencingEntity.get -> string
+EventPipelineInspector.Core.Model.RelationshipCascade.ReferencingEntity.set -> void
+EventPipelineInspector.Core.Model.RelationshipCascade.RelationshipCascade() -> void
+EventPipelineInspector.Core.Model.RelationshipCascade.RemovesLinkOnDelete.get -> bool
+EventPipelineInspector.Core.Model.RelationshipCascade.RestrictsDelete.get -> bool
+EventPipelineInspector.Core.Model.RelationshipCascade.SchemaName.get -> string
+EventPipelineInspector.Core.Model.RelationshipCascade.SchemaName.set -> void
+EventPipelineInspector.Core.Model.ServiceEndpointInfo
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.Contract.get -> string
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.Contract.set -> void
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.Id.get -> System.Guid
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.Id.set -> void
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.MessageFormat.get -> string
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.MessageFormat.set -> void
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.Name.get -> string
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.Name.set -> void
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.ServiceEndpointInfo() -> void
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.Url.get -> string
+EventPipelineInspector.Core.Model.ServiceEndpointInfo.Url.set -> void
+EventPipelineInspector.Core.Model.Severity
+EventPipelineInspector.Core.Model.Severity.Critical = 3 -> EventPipelineInspector.Core.Model.Severity
+EventPipelineInspector.Core.Model.Severity.High = 2 -> EventPipelineInspector.Core.Model.Severity
+EventPipelineInspector.Core.Model.Severity.Info = 0 -> EventPipelineInspector.Core.Model.Severity
+EventPipelineInspector.Core.Model.Severity.Medium = 1 -> EventPipelineInspector.Core.Model.Severity
+EventPipelineInspector.Core.Model.SimulationItem
+EventPipelineInspector.Core.Model.SimulationItem.AverageDurationMs.get -> double?
+EventPipelineInspector.Core.Model.SimulationItem.AverageDurationMs.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.Entity.get -> string
+EventPipelineInspector.Core.Model.SimulationItem.Entity.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.Kind.get -> EventPipelineInspector.Core.Model.EventKind
+EventPipelineInspector.Core.Model.SimulationItem.Kind.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.MatchedColumns.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationItem.MatchedColumns.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.Message.get -> string
+EventPipelineInspector.Core.Model.SimulationItem.Message.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.Mode.get -> EventPipelineInspector.Core.Model.ExecutionMode
+EventPipelineInspector.Core.Model.SimulationItem.Mode.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.NodeKey.get -> string
+EventPipelineInspector.Core.Model.SimulationItem.NodeKey.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.NodeName.get -> string
+EventPipelineInspector.Core.Model.SimulationItem.NodeName.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.Outcome.get -> EventPipelineInspector.Core.Model.SimulationOutcome
+EventPipelineInspector.Core.Model.SimulationItem.Outcome.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.Rank.get -> int
+EventPipelineInspector.Core.Model.SimulationItem.Rank.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.Reason.get -> string
+EventPipelineInspector.Core.Model.SimulationItem.Reason.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.SimulationItem() -> void
+EventPipelineInspector.Core.Model.SimulationItem.Stage.get -> int
+EventPipelineInspector.Core.Model.SimulationItem.Stage.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.WritesSource.get -> EventPipelineInspector.Core.Model.WritesSource
+EventPipelineInspector.Core.Model.SimulationItem.WritesSource.set -> void
+EventPipelineInspector.Core.Model.SimulationItem.WrittenColumns.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationItem.WrittenColumns.set -> void
+EventPipelineInspector.Core.Model.SimulationOutcome
+EventPipelineInspector.Core.Model.SimulationOutcome.Conditional = 1 -> EventPipelineInspector.Core.Model.SimulationOutcome
+EventPipelineInspector.Core.Model.SimulationOutcome.NotTriggered = 2 -> EventPipelineInspector.Core.Model.SimulationOutcome
+EventPipelineInspector.Core.Model.SimulationOutcome.Triggered = 0 -> EventPipelineInspector.Core.Model.SimulationOutcome
+EventPipelineInspector.Core.Model.SimulationRequest
+EventPipelineInspector.Core.Model.SimulationRequest.AssumeUnknownWrites.get -> bool
+EventPipelineInspector.Core.Model.SimulationRequest.AssumeUnknownWrites.set -> void
+EventPipelineInspector.Core.Model.SimulationRequest.CallerSendsAllColumns.get -> bool
+EventPipelineInspector.Core.Model.SimulationRequest.CallerSendsAllColumns.set -> void
+EventPipelineInspector.Core.Model.SimulationRequest.ChangedColumns.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationRequest.ChangedColumns.set -> void
+EventPipelineInspector.Core.Model.SimulationRequest.Entity.get -> string
+EventPipelineInspector.Core.Model.SimulationRequest.Entity.set -> void
+EventPipelineInspector.Core.Model.SimulationRequest.FollowOtherTables.get -> bool
+EventPipelineInspector.Core.Model.SimulationRequest.FollowOtherTables.set -> void
+EventPipelineInspector.Core.Model.SimulationRequest.MaxWaves.get -> int
+EventPipelineInspector.Core.Model.SimulationRequest.MaxWaves.set -> void
+EventPipelineInspector.Core.Model.SimulationRequest.Message.get -> string
+EventPipelineInspector.Core.Model.SimulationRequest.Message.set -> void
+EventPipelineInspector.Core.Model.SimulationRequest.SampleValues.get -> System.Collections.Generic.Dictionary<string, object>
+EventPipelineInspector.Core.Model.SimulationRequest.SampleValues.set -> void
+EventPipelineInspector.Core.Model.SimulationRequest.SimulationRequest() -> void
+EventPipelineInspector.Core.Model.SimulationResult
+EventPipelineInspector.Core.Model.SimulationResult.AllTriggered.get -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.SimulationItem>
+EventPipelineInspector.Core.Model.SimulationResult.DepthLimitReached.get -> bool
+EventPipelineInspector.Core.Model.SimulationResult.DepthLimitReached.set -> void
+EventPipelineInspector.Core.Model.SimulationResult.EstimatedSyncDurationMs.get -> double
+EventPipelineInspector.Core.Model.SimulationResult.GuardedLoopNodeKeys.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationResult.GuardedLoopNodeKeys.set -> void
+EventPipelineInspector.Core.Model.SimulationResult.LoopColumns.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationResult.LoopColumns.set -> void
+EventPipelineInspector.Core.Model.SimulationResult.LoopDetectedAtWave.get -> int?
+EventPipelineInspector.Core.Model.SimulationResult.LoopDetectedAtWave.set -> void
+EventPipelineInspector.Core.Model.SimulationResult.LoopIsConditional.get -> bool
+EventPipelineInspector.Core.Model.SimulationResult.LoopIsConditional.set -> void
+EventPipelineInspector.Core.Model.SimulationResult.LoopNodeKeys.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationResult.LoopNodeKeys.set -> void
+EventPipelineInspector.Core.Model.SimulationResult.Notes.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationResult.Notes.set -> void
+EventPipelineInspector.Core.Model.SimulationResult.OutcomeOf(string nodeKey) -> EventPipelineInspector.Core.Model.SimulationOutcome?
+EventPipelineInspector.Core.Model.SimulationResult.Request.get -> EventPipelineInspector.Core.Model.SimulationRequest
+EventPipelineInspector.Core.Model.SimulationResult.Request.set -> void
+EventPipelineInspector.Core.Model.SimulationResult.SimulationResult() -> void
+EventPipelineInspector.Core.Model.SimulationResult.SyncTriggeredCount.get -> int
+EventPipelineInspector.Core.Model.SimulationResult.TriggeredCount.get -> int
+EventPipelineInspector.Core.Model.SimulationResult.UnknownDurationCount.get -> int
+EventPipelineInspector.Core.Model.SimulationResult.Waves.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.SimulationWave>
+EventPipelineInspector.Core.Model.SimulationResult.Waves.set -> void
+EventPipelineInspector.Core.Model.SimulationWave
+EventPipelineInspector.Core.Model.SimulationWave.Cascade.get -> string
+EventPipelineInspector.Core.Model.SimulationWave.Cascade.set -> void
+EventPipelineInspector.Core.Model.SimulationWave.CausedBy.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationWave.CausedBy.set -> void
+EventPipelineInspector.Core.Model.SimulationWave.Columns.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationWave.Columns.set -> void
+EventPipelineInspector.Core.Model.SimulationWave.ConditionalColumns.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationWave.ConditionalColumns.set -> void
+EventPipelineInspector.Core.Model.SimulationWave.Entity.get -> string
+EventPipelineInspector.Core.Model.SimulationWave.Entity.set -> void
+EventPipelineInspector.Core.Model.SimulationWave.IsConditional.get -> bool
+EventPipelineInspector.Core.Model.SimulationWave.IsConditional.set -> void
+EventPipelineInspector.Core.Model.SimulationWave.Items.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.SimulationItem>
+EventPipelineInspector.Core.Model.SimulationWave.Items.set -> void
+EventPipelineInspector.Core.Model.SimulationWave.Message.get -> string
+EventPipelineInspector.Core.Model.SimulationWave.Message.set -> void
+EventPipelineInspector.Core.Model.SimulationWave.Number.get -> int
+EventPipelineInspector.Core.Model.SimulationWave.Number.set -> void
+EventPipelineInspector.Core.Model.SimulationWave.SimulationWave() -> void
+EventPipelineInspector.Core.Model.SimulationWave.Triggered.get -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.SimulationItem>
+EventPipelineInspector.Core.Model.SimulationWave.UnknownWritesBy.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.SimulationWave.UnknownWritesBy.set -> void
+EventPipelineInspector.Core.Model.SolutionInfo
+EventPipelineInspector.Core.Model.SolutionInfo.FriendlyName.get -> string
+EventPipelineInspector.Core.Model.SolutionInfo.FriendlyName.set -> void
+EventPipelineInspector.Core.Model.SolutionInfo.Id.get -> System.Guid
+EventPipelineInspector.Core.Model.SolutionInfo.Id.set -> void
+EventPipelineInspector.Core.Model.SolutionInfo.IsManaged.get -> bool
+EventPipelineInspector.Core.Model.SolutionInfo.IsManaged.set -> void
+EventPipelineInspector.Core.Model.SolutionInfo.SolutionInfo() -> void
+EventPipelineInspector.Core.Model.SolutionInfo.UniqueName.get -> string
+EventPipelineInspector.Core.Model.SolutionInfo.UniqueName.set -> void
+EventPipelineInspector.Core.Model.SolutionInfo.Version.get -> string
+EventPipelineInspector.Core.Model.SolutionInfo.Version.set -> void
+EventPipelineInspector.Core.Model.Stages
+EventPipelineInspector.Core.Model.WriteGroup
+EventPipelineInspector.Core.Model.WriteGroup.Columns.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Model.WriteGroup.Columns.set -> void
+EventPipelineInspector.Core.Model.WriteGroup.Condition.get -> EventPipelineInspector.Core.Model.ConditionNode
+EventPipelineInspector.Core.Model.WriteGroup.Condition.set -> void
+EventPipelineInspector.Core.Model.WriteGroup.Entity.get -> string
+EventPipelineInspector.Core.Model.WriteGroup.Entity.set -> void
+EventPipelineInspector.Core.Model.WriteGroup.Operation.get -> string
+EventPipelineInspector.Core.Model.WriteGroup.Operation.set -> void
+EventPipelineInspector.Core.Model.WriteGroup.UnknownColumns.get -> bool
+EventPipelineInspector.Core.Model.WriteGroup.UnknownColumns.set -> void
+EventPipelineInspector.Core.Model.WriteGroup.Via.get -> string
+EventPipelineInspector.Core.Model.WriteGroup.Via.set -> void
+EventPipelineInspector.Core.Model.WriteGroup.WriteGroup() -> void
+EventPipelineInspector.Core.Model.WritesSource
+EventPipelineInspector.Core.Model.WritesSource.Annotation = 2 -> EventPipelineInspector.Core.Model.WritesSource
+EventPipelineInspector.Core.Model.WritesSource.AssemblyScan = 3 -> EventPipelineInspector.Core.Model.WritesSource
+EventPipelineInspector.Core.Model.WritesSource.Definition = 1 -> EventPipelineInspector.Core.Model.WritesSource
+EventPipelineInspector.Core.Model.WritesSource.Unknown = 0 -> EventPipelineInspector.Core.Model.WritesSource
+EventPipelineInspector.Core.Parsing.FlowClientDataParser
+EventPipelineInspector.Core.Parsing.FlowDefinition
+EventPipelineInspector.Core.Parsing.FlowDefinition.FlowDefinition() -> void
+EventPipelineInspector.Core.Parsing.FlowDefinition.ParseFailed.get -> bool
+EventPipelineInspector.Core.Parsing.FlowDefinition.ParseFailed.set -> void
+EventPipelineInspector.Core.Parsing.FlowDefinition.Triggers.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Parsing.FlowTrigger>
+EventPipelineInspector.Core.Parsing.FlowDefinition.Writes.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Parsing.FlowWrite>
+EventPipelineInspector.Core.Parsing.FlowExpressionParser
+EventPipelineInspector.Core.Parsing.FlowTrigger
+EventPipelineInspector.Core.Parsing.FlowTrigger.EntityName.get -> string
+EventPipelineInspector.Core.Parsing.FlowTrigger.EntityName.set -> void
+EventPipelineInspector.Core.Parsing.FlowTrigger.FilterExpression.get -> string
+EventPipelineInspector.Core.Parsing.FlowTrigger.FilterExpression.set -> void
+EventPipelineInspector.Core.Parsing.FlowTrigger.FilteringAttributes.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Parsing.FlowTrigger.FilteringAttributes.set -> void
+EventPipelineInspector.Core.Parsing.FlowTrigger.FlowTrigger() -> void
+EventPipelineInspector.Core.Parsing.FlowTrigger.MessageCode.get -> int
+EventPipelineInspector.Core.Parsing.FlowTrigger.MessageCode.set -> void
+EventPipelineInspector.Core.Parsing.FlowTrigger.Name.get -> string
+EventPipelineInspector.Core.Parsing.FlowTrigger.Name.set -> void
+EventPipelineInspector.Core.Parsing.FlowTrigger.RunAs.get -> int?
+EventPipelineInspector.Core.Parsing.FlowTrigger.RunAs.set -> void
+EventPipelineInspector.Core.Parsing.FlowTrigger.Scope.get -> int
+EventPipelineInspector.Core.Parsing.FlowTrigger.Scope.set -> void
+EventPipelineInspector.Core.Parsing.FlowTrigger.TriggerCondition.get -> EventPipelineInspector.Core.Model.ConditionNode
+EventPipelineInspector.Core.Parsing.FlowTrigger.TriggerConditions.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Parsing.FlowTrigger.TriggerConditions.set -> void
+EventPipelineInspector.Core.Parsing.FlowWrite
+EventPipelineInspector.Core.Parsing.FlowWrite.Columns.get -> System.Collections.Generic.HashSet<string>
+EventPipelineInspector.Core.Parsing.FlowWrite.Columns.set -> void
+EventPipelineInspector.Core.Parsing.FlowWrite.Condition.get -> EventPipelineInspector.Core.Model.ConditionNode
+EventPipelineInspector.Core.Parsing.FlowWrite.Condition.set -> void
+EventPipelineInspector.Core.Parsing.FlowWrite.EntityName.get -> string
+EventPipelineInspector.Core.Parsing.FlowWrite.EntityName.set -> void
+EventPipelineInspector.Core.Parsing.FlowWrite.FlowWrite() -> void
+EventPipelineInspector.Core.Parsing.FlowWrite.Operation.get -> string
+EventPipelineInspector.Core.Parsing.FlowWrite.Operation.set -> void
+EventPipelineInspector.Core.Parsing.ODataFilterEvaluator
+EventPipelineInspector.Core.Rules.A01LoopRule
+EventPipelineInspector.Core.Rules.A01LoopRule.A01LoopRule() -> void
+EventPipelineInspector.Core.Rules.A02UnfilteredUpdateRule
+EventPipelineInspector.Core.Rules.A02UnfilteredUpdateRule.A02UnfilteredUpdateRule() -> void
+EventPipelineInspector.Core.Rules.A03DuplicateRankRule
+EventPipelineInspector.Core.Rules.A03DuplicateRankRule.A03DuplicateRankRule() -> void
+EventPipelineInspector.Core.Rules.A04SlowPluginRule
+EventPipelineInspector.Core.Rules.A04SlowPluginRule.A04SlowPluginRule() -> void
+EventPipelineInspector.Core.Rules.A05FailureRateRule
+EventPipelineInspector.Core.Rules.A05FailureRateRule.A05FailureRateRule() -> void
+EventPipelineInspector.Core.Rules.A06AsyncAutoDeleteRule
+EventPipelineInspector.Core.Rules.A06AsyncAutoDeleteRule.A06AsyncAutoDeleteRule() -> void
+EventPipelineInspector.Core.Rules.A07FullImageRule
+EventPipelineInspector.Core.Rules.A07FullImageRule.A07FullImageRule() -> void
+EventPipelineInspector.Core.Rules.A08SyncExternalCallRule
+EventPipelineInspector.Core.Rules.A08SyncExternalCallRule.A08SyncExternalCallRule() -> void
+EventPipelineInspector.Core.Rules.A09InvalidImpersonationRule
+EventPipelineInspector.Core.Rules.A09InvalidImpersonationRule.A09InvalidImpersonationRule() -> void
+EventPipelineInspector.Core.Rules.A10WideFlowRule
+EventPipelineInspector.Core.Rules.A10WideFlowRule.A10WideFlowRule() -> void
+EventPipelineInspector.Core.Rules.A11WriteConflictRule
+EventPipelineInspector.Core.Rules.A11WriteConflictRule.A11WriteConflictRule() -> void
+EventPipelineInspector.Core.Rules.A12RetrievePluginRule
+EventPipelineInspector.Core.Rules.A12RetrievePluginRule.A12RetrievePluginRule() -> void
+EventPipelineInspector.Core.Rules.A13UnmanagedLayerRule
+EventPipelineInspector.Core.Rules.A13UnmanagedLayerRule.A13UnmanagedLayerRule() -> void
+EventPipelineInspector.Core.Rules.A14ClassicWorkflowRule
+EventPipelineInspector.Core.Rules.A14ClassicWorkflowRule.A14ClassicWorkflowRule() -> void
+EventPipelineInspector.Core.Rules.A15InactiveRule
+EventPipelineInspector.Core.Rules.A15InactiveRule.A15InactiveRule() -> void
+EventPipelineInspector.Core.Rules.AlertRuleBase
+EventPipelineInspector.Core.Rules.AlertRuleBase.AlertRuleBase() -> void
+EventPipelineInspector.Core.Rules.AlertRuleBase.Create(EventPipelineInspector.Core.Model.EventGraph graph, string reason, params EventPipelineInspector.Core.Model.EventNode[] nodes) -> EventPipelineInspector.Core.Model.Alert
+EventPipelineInspector.Core.Rules.AlertRuleBase.Recommendation.get -> string
+EventPipelineInspector.Core.Rules.AlertRuleBase.Title.get -> string
+EventPipelineInspector.Core.Rules.IAlertRule
+EventPipelineInspector.Core.Rules.IAlertRule.Code.get -> string
+EventPipelineInspector.Core.Rules.IAlertRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+EventPipelineInspector.Core.Rules.IAlertRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+EventPipelineInspector.Core.Rules.RuleEngine
+EventPipelineInspector.Core.Rules.RuleEngine.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.Alert>
+EventPipelineInspector.Core.Rules.RuleEngine.EvaluateSimulation(EventPipelineInspector.Core.Model.SimulationResult simulation, EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.Alert>
+EventPipelineInspector.Core.Rules.RuleEngine.Fingerprint(EventPipelineInspector.Core.Settings.RuleSettings settings) -> string
+EventPipelineInspector.Core.Rules.RuleEngine.RuleEngine(params System.Reflection.Assembly[] extraAssemblies) -> void
+EventPipelineInspector.Core.Rules.RuleEngine.Rules.get -> System.Collections.Generic.List<EventPipelineInspector.Core.Rules.IAlertRule>
+EventPipelineInspector.Core.Settings.PluginAnnotation
+EventPipelineInspector.Core.Settings.PluginAnnotation.Creates.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Settings.PluginAnnotation.Creates.set -> void
+EventPipelineInspector.Core.Settings.PluginAnnotation.Deletes.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Settings.PluginAnnotation.Deletes.set -> void
+EventPipelineInspector.Core.Settings.PluginAnnotation.Guards.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Settings.PluginAnnotation.Guards.set -> void
+EventPipelineInspector.Core.Settings.PluginAnnotation.Notes.get -> string
+EventPipelineInspector.Core.Settings.PluginAnnotation.Notes.set -> void
+EventPipelineInspector.Core.Settings.PluginAnnotation.PluginAnnotation() -> void
+EventPipelineInspector.Core.Settings.PluginAnnotation.Writes.get -> System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>>
+EventPipelineInspector.Core.Settings.PluginAnnotation.Writes.set -> void
+EventPipelineInspector.Core.Settings.PluginAnnotations
+EventPipelineInspector.Core.Settings.PluginAnnotations.PluginAnnotations() -> void
+EventPipelineInspector.Core.Settings.PluginAnnotations.Save(string path) -> void
+EventPipelineInspector.Core.Settings.RuleSettings
+EventPipelineInspector.Core.Settings.RuleSettings.AnnotationsPath.get -> string
+EventPipelineInspector.Core.Settings.RuleSettings.AnnotationsPath.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.AssumeUnknownWrites.get -> bool
+EventPipelineInspector.Core.Settings.RuleSettings.AssumeUnknownWrites.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.CheckComponentLayers.get -> bool
+EventPipelineInspector.Core.Settings.RuleSettings.CheckComponentLayers.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.DisabledRules.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Settings.RuleSettings.DisabledRules.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.FailureRateThreshold.get -> double
+EventPipelineInspector.Core.Settings.RuleSettings.FailureRateThreshold.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.HasIgnoredPrefix(string name) -> bool
+EventPipelineInspector.Core.Settings.RuleSettings.Ignore(System.Guid organizationId, string ignoreKey) -> void
+EventPipelineInspector.Core.Settings.RuleSettings.IgnoredAlerts.get -> System.Collections.Generic.Dictionary<System.Guid, System.Collections.Generic.List<string>>
+EventPipelineInspector.Core.Settings.RuleSettings.IgnoredAlerts.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.IgnoredPrefixes.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Settings.RuleSettings.IgnoredPrefixes.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.IsDisabled(string code) -> bool
+EventPipelineInspector.Core.Settings.RuleSettings.IsIgnored(System.Guid organizationId, string ignoreKey) -> bool
+EventPipelineInspector.Core.Settings.RuleSettings.Language.get -> string
+EventPipelineInspector.Core.Settings.RuleSettings.Language.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.LastSelection.get -> System.Collections.Generic.Dictionary<System.Guid, string[]>
+EventPipelineInspector.Core.Settings.RuleSettings.LastSelection.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.MaxSimulationWaves.get -> int
+EventPipelineInspector.Core.Settings.RuleSettings.MaxSimulationWaves.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.MinimumExecutionsForFailureRate.get -> int
+EventPipelineInspector.Core.Settings.RuleSettings.MinimumExecutionsForFailureRate.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.RuleSettings() -> void
+EventPipelineInspector.Core.Settings.RuleSettings.Save(string path) -> void
+EventPipelineInspector.Core.Settings.RuleSettings.ScanAssemblies.get -> bool
+EventPipelineInspector.Core.Settings.RuleSettings.ScanAssemblies.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.SeverityOverrides.get -> System.Collections.Generic.Dictionary<string, EventPipelineInspector.Core.Model.Severity>
+EventPipelineInspector.Core.Settings.RuleSettings.SeverityOverrides.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.SlowPluginThresholdMs.get -> int
+EventPipelineInspector.Core.Settings.RuleSettings.SlowPluginThresholdMs.set -> void
+EventPipelineInspector.Core.Settings.RuleSettings.Unignore(System.Guid organizationId, string ignoreKey) -> void
+EventPipelineInspector.Core.Sources.BusinessRuleNodes
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.AttributeValues.get -> System.Collections.Generic.List<string>
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.AttributeValues.set -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.CallbackRegistrationRecord() -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.CreatedByName.get -> string
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.CreatedByName.set -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.EntityName.get -> string
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.EntityName.set -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.FilterExpression.get -> string
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.FilterExpression.set -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.FilteringAttributes.get -> string
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.FilteringAttributes.set -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.Message.get -> int?
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.Message.set -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.Name.get -> string
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.Name.set -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.RunAs.get -> int?
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.RunAs.set -> void
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.Scope.get -> int?
+EventPipelineInspector.Core.Sources.CallbackRegistrationRecord.Scope.set -> void
+EventPipelineInspector.Core.Sources.CloudFlowNodes
+EventPipelineInspector.Core.Sources.Columns
+EventPipelineInspector.Core.Sources.CustomApiNodes
+EventPipelineInspector.Core.Sources.CustomApiRecord
+EventPipelineInspector.Core.Sources.CustomApiRecord.AllowedCustomProcessingStepType.get -> string
+EventPipelineInspector.Core.Sources.CustomApiRecord.AllowedCustomProcessingStepType.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.BindingType.get -> string
+EventPipelineInspector.Core.Sources.CustomApiRecord.BindingType.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.BoundEntityLogicalName.get -> string
+EventPipelineInspector.Core.Sources.CustomApiRecord.BoundEntityLogicalName.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.CustomApiRecord() -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.Description.get -> string
+EventPipelineInspector.Core.Sources.CustomApiRecord.Description.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.DisplayName.get -> string
+EventPipelineInspector.Core.Sources.CustomApiRecord.DisplayName.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.ExecutePrivilegeName.get -> string
+EventPipelineInspector.Core.Sources.CustomApiRecord.ExecutePrivilegeName.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.CustomApiRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.IsFunction.get -> bool
+EventPipelineInspector.Core.Sources.CustomApiRecord.IsFunction.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.IsManaged.get -> bool
+EventPipelineInspector.Core.Sources.CustomApiRecord.IsManaged.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.PluginType.get -> EventPipelineInspector.Core.Sources.RecordRef
+EventPipelineInspector.Core.Sources.CustomApiRecord.PluginType.set -> void
+EventPipelineInspector.Core.Sources.CustomApiRecord.UniqueName.get -> string
+EventPipelineInspector.Core.Sources.CustomApiRecord.UniqueName.set -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleConditionRecord
+EventPipelineInspector.Core.Sources.DuplicateRuleConditionRecord.BaseAttributeName.get -> string
+EventPipelineInspector.Core.Sources.DuplicateRuleConditionRecord.BaseAttributeName.set -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleConditionRecord.DuplicateRuleConditionRecord() -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleConditionRecord.RuleId.get -> System.Guid
+EventPipelineInspector.Core.Sources.DuplicateRuleConditionRecord.RuleId.set -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.BaseEntityName.get -> string
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.BaseEntityName.set -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.Description.get -> string
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.Description.set -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.DuplicateRuleRecord() -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.IsManaged.get -> bool
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.IsManaged.set -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.MatchingEntityName.get -> string
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.MatchingEntityName.set -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.Name.get -> string
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.Name.set -> void
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.StateCode.get -> int?
+EventPipelineInspector.Core.Sources.DuplicateRuleRecord.StateCode.set -> void
+EventPipelineInspector.Core.Sources.Enrichment
+EventPipelineInspector.Core.Sources.InformationalNodes
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.IsolationMode.get -> string
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.IsolationMode.set -> void
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.Name.get -> string
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.Name.set -> void
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.Package.get -> EventPipelineInspector.Core.Sources.RecordRef
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.Package.set -> void
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.PluginAssemblyRecord() -> void
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.SourceType.get -> string
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.SourceType.set -> void
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.Version.get -> string
+EventPipelineInspector.Core.Sources.PluginAssemblyRecord.Version.set -> void
+EventPipelineInspector.Core.Sources.PluginPackageRecord
+EventPipelineInspector.Core.Sources.PluginPackageRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.PluginPackageRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.PluginPackageRecord.PluginPackageRecord() -> void
+EventPipelineInspector.Core.Sources.PluginPackageRecord.UniqueName.get -> string
+EventPipelineInspector.Core.Sources.PluginPackageRecord.UniqueName.set -> void
+EventPipelineInspector.Core.Sources.PluginPackageRecord.Version.get -> string
+EventPipelineInspector.Core.Sources.PluginPackageRecord.Version.set -> void
+EventPipelineInspector.Core.Sources.PluginStepNodes
+EventPipelineInspector.Core.Sources.PluginStepRecord
+EventPipelineInspector.Core.Sources.PluginStepRecord.AsyncAutoDelete.get -> bool
+EventPipelineInspector.Core.Sources.PluginStepRecord.AsyncAutoDelete.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.Configuration.get -> string
+EventPipelineInspector.Core.Sources.PluginStepRecord.Configuration.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.Description.get -> string
+EventPipelineInspector.Core.Sources.PluginStepRecord.Description.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.EventHandler.get -> EventPipelineInspector.Core.Sources.RecordRef
+EventPipelineInspector.Core.Sources.PluginStepRecord.EventHandler.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.FilteringAttributes.get -> string
+EventPipelineInspector.Core.Sources.PluginStepRecord.FilteringAttributes.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.PluginStepRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.ImpersonatingUser.get -> EventPipelineInspector.Core.Sources.RecordRef
+EventPipelineInspector.Core.Sources.PluginStepRecord.ImpersonatingUser.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.IsHidden.get -> bool
+EventPipelineInspector.Core.Sources.PluginStepRecord.IsHidden.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.IsManaged.get -> bool
+EventPipelineInspector.Core.Sources.PluginStepRecord.IsManaged.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.MessageName.get -> string
+EventPipelineInspector.Core.Sources.PluginStepRecord.MessageName.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.Mode.get -> int?
+EventPipelineInspector.Core.Sources.PluginStepRecord.Mode.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.Name.get -> string
+EventPipelineInspector.Core.Sources.PluginStepRecord.Name.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.PluginStepRecord() -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.PluginType.get -> EventPipelineInspector.Core.Sources.RecordRef
+EventPipelineInspector.Core.Sources.PluginStepRecord.PluginType.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.PrimaryEntity.get -> string
+EventPipelineInspector.Core.Sources.PluginStepRecord.PrimaryEntity.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.Rank.get -> int?
+EventPipelineInspector.Core.Sources.PluginStepRecord.Rank.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.Stage.get -> int?
+EventPipelineInspector.Core.Sources.PluginStepRecord.Stage.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.StateCode.get -> int?
+EventPipelineInspector.Core.Sources.PluginStepRecord.StateCode.set -> void
+EventPipelineInspector.Core.Sources.PluginStepRecord.SupportedDeployment.get -> string
+EventPipelineInspector.Core.Sources.PluginStepRecord.SupportedDeployment.set -> void
+EventPipelineInspector.Core.Sources.PluginTypeRecord
+EventPipelineInspector.Core.Sources.PluginTypeRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.PluginTypeRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.PluginTypeRecord.PluginAssembly.get -> EventPipelineInspector.Core.Sources.RecordRef
+EventPipelineInspector.Core.Sources.PluginTypeRecord.PluginAssembly.set -> void
+EventPipelineInspector.Core.Sources.PluginTypeRecord.PluginTypeRecord() -> void
+EventPipelineInspector.Core.Sources.PluginTypeRecord.TypeName.get -> string
+EventPipelineInspector.Core.Sources.PluginTypeRecord.TypeName.set -> void
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.AverageExecuteTimeMs.get -> int?
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.AverageExecuteTimeMs.set -> void
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.CrashCount.get -> int?
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.CrashCount.set -> void
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.ExecuteCount.get -> int?
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.ExecuteCount.set -> void
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.FailureCount.get -> int?
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.FailureCount.set -> void
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.PluginTypeId.get -> System.Guid
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.PluginTypeId.set -> void
+EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord.PluginTypeStatisticRecord() -> void
+EventPipelineInspector.Core.Sources.ProcessTriggerRecord
+EventPipelineInspector.Core.Sources.ProcessTriggerRecord.Form.get -> EventPipelineInspector.Core.Sources.RecordRef
+EventPipelineInspector.Core.Sources.ProcessTriggerRecord.Form.set -> void
+EventPipelineInspector.Core.Sources.ProcessTriggerRecord.ProcessId.get -> System.Guid
+EventPipelineInspector.Core.Sources.ProcessTriggerRecord.ProcessId.set -> void
+EventPipelineInspector.Core.Sources.ProcessTriggerRecord.ProcessTriggerRecord() -> void
+EventPipelineInspector.Core.Sources.ProcessTriggerRecord.Scope.get -> int?
+EventPipelineInspector.Core.Sources.ProcessTriggerRecord.Scope.set -> void
+EventPipelineInspector.Core.Sources.RecordRef
+EventPipelineInspector.Core.Sources.RecordRef.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.RecordRef.Id.set -> void
+EventPipelineInspector.Core.Sources.RecordRef.LogicalName.get -> string
+EventPipelineInspector.Core.Sources.RecordRef.LogicalName.set -> void
+EventPipelineInspector.Core.Sources.RecordRef.Name.get -> string
+EventPipelineInspector.Core.Sources.RecordRef.Name.set -> void
+EventPipelineInspector.Core.Sources.RecordRef.RecordRef() -> void
+EventPipelineInspector.Core.Sources.RoutingRuleRecord
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.Description.get -> string
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.Description.set -> void
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.IsManaged.get -> bool
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.IsManaged.set -> void
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.Name.get -> string
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.Name.set -> void
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.RoutingRuleRecord() -> void
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.StateCode.get -> int?
+EventPipelineInspector.Core.Sources.RoutingRuleRecord.StateCode.set -> void
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Contract.get -> string
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Contract.set -> void
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.ContractCode.get -> int?
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.ContractCode.set -> void
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.MessageFormat.get -> string
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.MessageFormat.set -> void
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Name.get -> string
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Name.set -> void
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.NamespaceAddress.get -> string
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.NamespaceAddress.set -> void
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Path.get -> string
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Path.set -> void
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.ServiceEndpointRecord() -> void
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Url.get -> string
+EventPipelineInspector.Core.Sources.ServiceEndpointRecord.Url.set -> void
+EventPipelineInspector.Core.Sources.SlaRecord
+EventPipelineInspector.Core.Sources.SlaRecord.ApplicableFrom.get -> string
+EventPipelineInspector.Core.Sources.SlaRecord.ApplicableFrom.set -> void
+EventPipelineInspector.Core.Sources.SlaRecord.Description.get -> string
+EventPipelineInspector.Core.Sources.SlaRecord.Description.set -> void
+EventPipelineInspector.Core.Sources.SlaRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.SlaRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.SlaRecord.IsDefault.get -> bool
+EventPipelineInspector.Core.Sources.SlaRecord.IsDefault.set -> void
+EventPipelineInspector.Core.Sources.SlaRecord.IsManaged.get -> bool
+EventPipelineInspector.Core.Sources.SlaRecord.IsManaged.set -> void
+EventPipelineInspector.Core.Sources.SlaRecord.Name.get -> string
+EventPipelineInspector.Core.Sources.SlaRecord.Name.set -> void
+EventPipelineInspector.Core.Sources.SlaRecord.PrimaryEntityOtc.get -> int?
+EventPipelineInspector.Core.Sources.SlaRecord.PrimaryEntityOtc.set -> void
+EventPipelineInspector.Core.Sources.SlaRecord.SlaRecord() -> void
+EventPipelineInspector.Core.Sources.SlaRecord.SlaVersion.get -> string
+EventPipelineInspector.Core.Sources.SlaRecord.SlaVersion.set -> void
+EventPipelineInspector.Core.Sources.SlaRecord.StateCode.get -> int?
+EventPipelineInspector.Core.Sources.SlaRecord.StateCode.set -> void
+EventPipelineInspector.Core.Sources.SolutionComponentRecord
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.ObjectId.get -> System.Guid
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.ObjectId.set -> void
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.SolutionComponentRecord() -> void
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.SolutionFriendlyName.get -> string
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.SolutionFriendlyName.set -> void
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.SolutionId.get -> System.Guid
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.SolutionId.set -> void
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.SolutionIsManaged.get -> bool
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.SolutionIsManaged.set -> void
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.SolutionUniqueName.get -> string
+EventPipelineInspector.Core.Sources.SolutionComponentRecord.SolutionUniqueName.set -> void
+EventPipelineInspector.Core.Sources.StepImageRecord
+EventPipelineInspector.Core.Sources.StepImageRecord.Attributes.get -> string
+EventPipelineInspector.Core.Sources.StepImageRecord.Attributes.set -> void
+EventPipelineInspector.Core.Sources.StepImageRecord.EntityAlias.get -> string
+EventPipelineInspector.Core.Sources.StepImageRecord.EntityAlias.set -> void
+EventPipelineInspector.Core.Sources.StepImageRecord.ImageType.get -> int?
+EventPipelineInspector.Core.Sources.StepImageRecord.ImageType.set -> void
+EventPipelineInspector.Core.Sources.StepImageRecord.MessagePropertyName.get -> string
+EventPipelineInspector.Core.Sources.StepImageRecord.MessagePropertyName.set -> void
+EventPipelineInspector.Core.Sources.StepImageRecord.StepId.get -> System.Guid
+EventPipelineInspector.Core.Sources.StepImageRecord.StepId.set -> void
+EventPipelineInspector.Core.Sources.StepImageRecord.StepImageRecord() -> void
+EventPipelineInspector.Core.Sources.SystemFormRecord
+EventPipelineInspector.Core.Sources.SystemFormRecord.FormActivationState.get -> int?
+EventPipelineInspector.Core.Sources.SystemFormRecord.FormActivationState.set -> void
+EventPipelineInspector.Core.Sources.SystemFormRecord.FormXml.get -> string
+EventPipelineInspector.Core.Sources.SystemFormRecord.FormXml.set -> void
+EventPipelineInspector.Core.Sources.SystemFormRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.SystemFormRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.SystemFormRecord.IsManaged.get -> bool
+EventPipelineInspector.Core.Sources.SystemFormRecord.IsManaged.set -> void
+EventPipelineInspector.Core.Sources.SystemFormRecord.Name.get -> string
+EventPipelineInspector.Core.Sources.SystemFormRecord.Name.set -> void
+EventPipelineInspector.Core.Sources.SystemFormRecord.ObjectTypeCode.get -> string
+EventPipelineInspector.Core.Sources.SystemFormRecord.ObjectTypeCode.set -> void
+EventPipelineInspector.Core.Sources.SystemFormRecord.SystemFormRecord() -> void
+EventPipelineInspector.Core.Sources.SystemFormRecord.Type.get -> string
+EventPipelineInspector.Core.Sources.SystemFormRecord.Type.set -> void
+EventPipelineInspector.Core.Sources.UserRecord
+EventPipelineInspector.Core.Sources.UserRecord.FullName.get -> string
+EventPipelineInspector.Core.Sources.UserRecord.FullName.set -> void
+EventPipelineInspector.Core.Sources.UserRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.UserRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.UserRecord.IsDisabled.get -> bool
+EventPipelineInspector.Core.Sources.UserRecord.IsDisabled.set -> void
+EventPipelineInspector.Core.Sources.UserRecord.UserRecord() -> void
+EventPipelineInspector.Core.Sources.WorkflowNodes
+EventPipelineInspector.Core.Sources.WorkflowRecord
+EventPipelineInspector.Core.Sources.WorkflowRecord.Category.get -> int?
+EventPipelineInspector.Core.Sources.WorkflowRecord.Category.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.ClientData.get -> string
+EventPipelineInspector.Core.Sources.WorkflowRecord.ClientData.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.CreateStage.get -> int?
+EventPipelineInspector.Core.Sources.WorkflowRecord.CreateStage.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.DeleteStage.get -> int?
+EventPipelineInspector.Core.Sources.WorkflowRecord.DeleteStage.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.Description.get -> string
+EventPipelineInspector.Core.Sources.WorkflowRecord.Description.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.Id.get -> System.Guid
+EventPipelineInspector.Core.Sources.WorkflowRecord.Id.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.IsManaged.get -> bool
+EventPipelineInspector.Core.Sources.WorkflowRecord.IsManaged.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.Mode.get -> int?
+EventPipelineInspector.Core.Sources.WorkflowRecord.Mode.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.Name.get -> string
+EventPipelineInspector.Core.Sources.WorkflowRecord.Name.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.Owner.get -> EventPipelineInspector.Core.Sources.RecordRef
+EventPipelineInspector.Core.Sources.WorkflowRecord.Owner.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.PrimaryEntity.get -> string
+EventPipelineInspector.Core.Sources.WorkflowRecord.PrimaryEntity.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.Rank.get -> int?
+EventPipelineInspector.Core.Sources.WorkflowRecord.Rank.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.ResourceId.get -> System.Guid?
+EventPipelineInspector.Core.Sources.WorkflowRecord.ResourceId.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.RunAs.get -> int?
+EventPipelineInspector.Core.Sources.WorkflowRecord.RunAs.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.Scope.get -> int?
+EventPipelineInspector.Core.Sources.WorkflowRecord.Scope.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.ScopeLabel.get -> string
+EventPipelineInspector.Core.Sources.WorkflowRecord.ScopeLabel.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.StateCode.get -> int?
+EventPipelineInspector.Core.Sources.WorkflowRecord.StateCode.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.TriggerOnCreate.get -> bool
+EventPipelineInspector.Core.Sources.WorkflowRecord.TriggerOnCreate.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.TriggerOnDelete.get -> bool
+EventPipelineInspector.Core.Sources.WorkflowRecord.TriggerOnDelete.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.TriggerOnUpdateAttributeList.get -> string
+EventPipelineInspector.Core.Sources.WorkflowRecord.TriggerOnUpdateAttributeList.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.UniqueName.get -> string
+EventPipelineInspector.Core.Sources.WorkflowRecord.UniqueName.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.UpdateStage.get -> int?
+EventPipelineInspector.Core.Sources.WorkflowRecord.UpdateStage.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.WorkflowIdUnique.get -> System.Guid?
+EventPipelineInspector.Core.Sources.WorkflowRecord.WorkflowIdUnique.set -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.WorkflowRecord() -> void
+EventPipelineInspector.Core.Sources.WorkflowRecord.Xaml.get -> string
+EventPipelineInspector.Core.Sources.WorkflowRecord.Xaml.set -> void
+override EventPipelineInspector.Core.Model.Alert.ToString() -> string
+override EventPipelineInspector.Core.Model.ColumnInfo.ToString() -> string
+override EventPipelineInspector.Core.Model.ConditionNode.ToString() -> string
+override EventPipelineInspector.Core.Model.EntityInfo.ToString() -> string
+override EventPipelineInspector.Core.Model.EventNode.ToString() -> string
+override EventPipelineInspector.Core.Model.ImageInfo.ToString() -> string
+override EventPipelineInspector.Core.Model.ObservedExecution.ToString() -> string
+override EventPipelineInspector.Core.Model.QueryLogEntry.ToString() -> string
+override EventPipelineInspector.Core.Model.SolutionInfo.ToString() -> string
+override EventPipelineInspector.Core.Model.WriteGroup.ToString() -> string
+override EventPipelineInspector.Core.Rules.A01LoopRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A01LoopRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A01LoopRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A02UnfilteredUpdateRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A02UnfilteredUpdateRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A02UnfilteredUpdateRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A03DuplicateRankRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A03DuplicateRankRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A03DuplicateRankRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A04SlowPluginRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A04SlowPluginRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A04SlowPluginRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A05FailureRateRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A05FailureRateRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A05FailureRateRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A06AsyncAutoDeleteRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A06AsyncAutoDeleteRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A06AsyncAutoDeleteRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A07FullImageRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A07FullImageRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A07FullImageRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A08SyncExternalCallRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A08SyncExternalCallRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A08SyncExternalCallRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A09InvalidImpersonationRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A09InvalidImpersonationRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A09InvalidImpersonationRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A10WideFlowRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A10WideFlowRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A10WideFlowRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A11WriteConflictRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A11WriteConflictRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A11WriteConflictRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A12RetrievePluginRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A12RetrievePluginRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A12RetrievePluginRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A13UnmanagedLayerRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A13UnmanagedLayerRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A13UnmanagedLayerRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A14ClassicWorkflowRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A14ClassicWorkflowRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A14ClassicWorkflowRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+override EventPipelineInspector.Core.Rules.A15InactiveRule.Code.get -> string
+override EventPipelineInspector.Core.Rules.A15InactiveRule.DefaultSeverity.get -> EventPipelineInspector.Core.Model.Severity
+override EventPipelineInspector.Core.Rules.A15InactiveRule.Evaluate(EventPipelineInspector.Core.Model.EventGraph graph, EventPipelineInspector.Core.Settings.RuleSettings settings) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert>
+static EventPipelineInspector.Core.Comparison.EnvironmentComparer.Compare(EventPipelineInspector.Core.Export.PipelineDocument source, EventPipelineInspector.Core.Export.PipelineDocument target) -> EventPipelineInspector.Core.Comparison.ComparisonResult
+static EventPipelineInspector.Core.Comparison.EnvironmentComparer.ToHtml(EventPipelineInspector.Core.Comparison.ComparisonResult r) -> string
+static EventPipelineInspector.Core.Comparison.EnvironmentComparer.ToMarkdown(EventPipelineInspector.Core.Comparison.ComparisonResult r) -> string
+static EventPipelineInspector.Core.Engine.AllColumnsSweep.Run(EventPipelineInspector.Core.Engine.EnvironmentSnapshot snapshot, EventPipelineInspector.Core.Rules.RuleEngine rules, EventPipelineInspector.Core.Settings.RuleSettings settings, EventPipelineInspector.Core.Engine.SweepOptions options, System.Threading.CancellationToken cancel = default(System.Threading.CancellationToken)) -> EventPipelineInspector.Core.Engine.SweepResult
+static EventPipelineInspector.Core.Engine.DemoEnvironment.Create() -> EventPipelineInspector.Core.Engine.EnvironmentSnapshot
+static EventPipelineInspector.Core.Engine.EnvironmentSnapshot.MessageOrder(string message) -> string
+static EventPipelineInspector.Core.Engine.EventGraphBuilder.ApplyMicrosoftFlag(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes, EventPipelineInspector.Core.Settings.RuleSettings settings) -> void
+static EventPipelineInspector.Core.Engine.EventGraphBuilder.ApplyOrigins(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes, System.Func<EventPipelineInspector.Core.Model.EventNode, EventPipelineInspector.Core.Model.NodeOrigin?> origin) -> void
+static EventPipelineInspector.Core.Engine.EventGraphBuilder.CoreVersion.get -> string
+static EventPipelineInspector.Core.Engine.EventGraphBuilder.IsVisible(EventPipelineInspector.Core.Model.EventNode node, EventPipelineInspector.Core.Model.PipelineQuery filters) -> bool
+static EventPipelineInspector.Core.Engine.EventGraphBuilder.Merge(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Engine.EventGraphBuilder.ToolVersion.get -> string
+static EventPipelineInspector.Core.Engine.NavigationSummary.Build(EventPipelineInspector.Core.Engine.EnvironmentSnapshot snapshot, EventPipelineInspector.Core.Engine.EventGraphBuilder builder, EventPipelineInspector.Core.Rules.RuleEngine rules, EventPipelineInspector.Core.Settings.RuleSettings settings, EventPipelineInspector.Core.Model.PipelineQuery filters, EventPipelineInspector.Core.Model.PipelineQuery display, System.Threading.CancellationToken cancel = default(System.Threading.CancellationToken)) -> System.Collections.Generic.List<EventPipelineInspector.Core.Engine.NavigationTable>
+static EventPipelineInspector.Core.Engine.PipelineOrderer.NonDeterministicKeys(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes) -> System.Collections.Generic.HashSet<string>
+static EventPipelineInspector.Core.Engine.PipelineOrderer.Order(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Engine.PipelineOrderer.SameRankGroups(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes) -> System.Collections.Generic.IEnumerable<System.Collections.Generic.List<EventPipelineInspector.Core.Model.EventNode>>
+static EventPipelineInspector.Core.Engine.PluginWritesResolver.ApplyAnnotations(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes, EventPipelineInspector.Core.Settings.PluginAnnotations annotations) -> void
+static EventPipelineInspector.Core.Export.ExportHelper.All(params System.Reflection.Assembly[] extraAssemblies) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Export.IExporter>
+static EventPipelineInspector.Core.Export.ExportHelper.ByLane(EventPipelineInspector.Core.Model.EventGraph graph) -> System.Collections.Generic.IEnumerable<System.Linq.IGrouping<EventPipelineInspector.Core.Model.Lane, EventPipelineInspector.Core.Model.EventNode>>
+static EventPipelineInspector.Core.Export.ExportHelper.Duration(EventPipelineInspector.Core.Model.EventNode n) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.Filter(EventPipelineInspector.Core.Model.EventNode n) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.Header(EventPipelineInspector.Core.Model.EventGraph graph) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.Images(EventPipelineInspector.Core.Model.EventNode n) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.LaneTitle(EventPipelineInspector.Core.Model.Lane lane) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.Md(string s) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.None.get -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventGraph>
+static EventPipelineInspector.Core.Export.ExportHelper.Outcome(EventPipelineInspector.Core.Model.SimulationOutcome o) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.Severity(EventPipelineInspector.Core.Model.Severity s) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.SimulationSummary(EventPipelineInspector.Core.Model.SimulationResult sim) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.WaveTitle(EventPipelineInspector.Core.Model.SimulationWave wave) -> string
+static EventPipelineInspector.Core.Export.ExportHelper.Writes(EventPipelineInspector.Core.Model.EventNode n) -> string
+static EventPipelineInspector.Core.Export.HtmlExporter.Build(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IReadOnlyList<EventPipelineInspector.Core.Model.Alert> alerts, EventPipelineInspector.Core.Model.SimulationResult simulation) -> string
+static EventPipelineInspector.Core.Export.JsonExporter.Read(string json) -> EventPipelineInspector.Core.Export.PipelineDocument
+static EventPipelineInspector.Core.Export.JsonExporter.Settings.get -> Newtonsoft.Json.JsonSerializerSettings
+static EventPipelineInspector.Core.Export.JsonExporter.Write(object value, System.IO.Stream output) -> void
+static EventPipelineInspector.Core.Export.MermaidExporter.Build(EventPipelineInspector.Core.Model.EventGraph graph) -> string
+static EventPipelineInspector.Core.Export.MultiTableExporter.EntitiesOfSolution(EventPipelineInspector.Core.Engine.EnvironmentSnapshot snapshot, System.Guid solutionId) -> System.Collections.Generic.IEnumerable<string>
+static EventPipelineInspector.Core.Export.MultiTableExporter.Index(EventPipelineInspector.Core.Engine.EnvironmentSnapshot snapshot, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Export.TableExportSummary> summaries) -> string
+static EventPipelineInspector.Core.Export.PipelineDocument.FromSubgraph(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IEnumerable<string> nodeKeys, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert> alerts) -> EventPipelineInspector.Core.Export.PipelineDocument
+static EventPipelineInspector.Core.Export.TextSummaryExporter.Build(EventPipelineInspector.Core.Model.EventGraph graph, System.Collections.Generic.IReadOnlyList<EventPipelineInspector.Core.Model.Alert> alerts, EventPipelineInspector.Core.Model.SimulationResult simulation, System.Collections.Generic.ICollection<string> selection) -> string
+static EventPipelineInspector.Core.Localization.L.IsFrench.get -> bool
+static EventPipelineInspector.Core.Localization.L.Kind(EventPipelineInspector.Core.Model.EventKind kind) -> string
+static EventPipelineInspector.Core.Localization.L.Language.get -> string
+static EventPipelineInspector.Core.Localization.L.Language.set -> void
+static EventPipelineInspector.Core.Localization.L.Severity(EventPipelineInspector.Core.Model.Severity severity) -> string
+static EventPipelineInspector.Core.Localization.L.State(EventPipelineInspector.Core.Model.NodeState state) -> string
+static EventPipelineInspector.Core.Localization.L.T(string key) -> string
+static EventPipelineInspector.Core.Model.ConditionNode.And(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.ConditionNode> items) -> EventPipelineInspector.Core.Model.ConditionNode
+static EventPipelineInspector.Core.Model.ConditionNode.Compare(string column, string op, params string[] values) -> EventPipelineInspector.Core.Model.ConditionNode
+static EventPipelineInspector.Core.Model.ConditionNode.CompareValues(string a, string b) -> int
+static EventPipelineInspector.Core.Model.ConditionNode.Not(EventPipelineInspector.Core.Model.ConditionNode c) -> EventPipelineInspector.Core.Model.ConditionNode
+static EventPipelineInspector.Core.Model.ConditionNode.Or(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.ConditionNode> items) -> EventPipelineInspector.Core.Model.ConditionNode
+static EventPipelineInspector.Core.Model.ConditionNode.Unknown(string text) -> EventPipelineInspector.Core.Model.ConditionNode
+static EventPipelineInspector.Core.Model.Stages.IsTransactional(int stage, EventPipelineInspector.Core.Model.ExecutionMode mode) -> bool
+static EventPipelineInspector.Core.Model.Stages.Name(int stage) -> string
+static EventPipelineInspector.Core.Parsing.FlowClientDataParser.Messages(int code) -> System.Collections.Generic.IEnumerable<string>
+static EventPipelineInspector.Core.Parsing.FlowClientDataParser.NormalizeColumn(string column) -> string
+static EventPipelineInspector.Core.Parsing.FlowClientDataParser.NormalizeEntity(string entity) -> string
+static EventPipelineInspector.Core.Parsing.FlowClientDataParser.Parse(string clientData) -> EventPipelineInspector.Core.Parsing.FlowDefinition
+static EventPipelineInspector.Core.Parsing.FlowExpressionParser.ColumnOf(string expression) -> string
+static EventPipelineInspector.Core.Parsing.FlowExpressionParser.FromJson(Newtonsoft.Json.Linq.JToken expression) -> EventPipelineInspector.Core.Model.ConditionNode
+static EventPipelineInspector.Core.Parsing.FlowExpressionParser.FromString(string expression) -> EventPipelineInspector.Core.Model.ConditionNode
+static EventPipelineInspector.Core.Parsing.ODataFilterEvaluator.Columns(string expression) -> System.Collections.Generic.List<string>
+static EventPipelineInspector.Core.Parsing.ODataFilterEvaluator.Evaluate(string expression, System.Collections.Generic.IDictionary<string, object> values) -> bool?
+static EventPipelineInspector.Core.Rules.AlertRuleBase.Active(EventPipelineInspector.Core.Model.EventGraph graph) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Rules.AlertRuleBase.F(string key, params object[] args) -> string
+static EventPipelineInspector.Core.Rules.AlertRuleBase.IsStep(EventPipelineInspector.Core.Model.EventNode n) -> bool
+static EventPipelineInspector.Core.Rules.RuleEngine.MaxSeverityByNode(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.Alert> alerts) -> System.Collections.Generic.Dictionary<string, EventPipelineInspector.Core.Model.Severity>
+static EventPipelineInspector.Core.Settings.PluginAnnotations.Load(string path) -> EventPipelineInspector.Core.Settings.PluginAnnotations
+static EventPipelineInspector.Core.Settings.RuleSettings.Load(string path) -> EventPipelineInspector.Core.Settings.RuleSettings
+static EventPipelineInspector.Core.Sources.BusinessRuleNodes.Build(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.WorkflowRecord> workflows, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.ProcessTriggerRecord> triggers, EventPipelineInspector.Core.Model.PipelineQuery query) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.BusinessRuleNodes.Rules(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.WorkflowRecord> workflows, EventPipelineInspector.Core.Model.PipelineQuery query) -> System.Collections.Generic.List<EventPipelineInspector.Core.Sources.WorkflowRecord>
+static EventPipelineInspector.Core.Sources.CloudFlowNodes.Build(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.WorkflowRecord> workflows, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.CallbackRegistrationRecord> callbackRegistrations, System.Collections.Generic.IReadOnlyDictionary<string, string> entitySetNames, EventPipelineInspector.Core.Model.PipelineQuery query) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.CloudFlowNodes.ScopeLabel(int scope) -> string
+static EventPipelineInspector.Core.Sources.Columns.Split(string value) -> System.Collections.Generic.List<string>
+static EventPipelineInspector.Core.Sources.CustomApiNodes.Build(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.CustomApiRecord> apis, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.PluginTypeRecord> types) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.Enrichment.ApplyLayers(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes, System.Collections.Generic.IEnumerable<string> layerSolutionNames) -> void
+static EventPipelineInspector.Core.Sources.Enrichment.ApplySolutions(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.SolutionComponentRecord> components) -> System.Collections.Generic.Dictionary<System.Guid, System.Collections.Generic.List<System.Guid>>
+static EventPipelineInspector.Core.Sources.Enrichment.ApplyStatistics(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.PluginTypeStatisticRecord> statistics) -> void
+static EventPipelineInspector.Core.Sources.Enrichment.ApplyUsers(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.UserRecord> users, System.Collections.Generic.IEnumerable<System.Guid> teamIds) -> void
+static EventPipelineInspector.Core.Sources.Enrichment.IsSystemSolution(string uniqueName) -> bool
+static EventPipelineInspector.Core.Sources.Enrichment.LayerCandidates(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes, int maxComponents) -> System.Collections.Generic.List<(System.Guid ComponentId, string ComponentName, System.Collections.Generic.List<EventPipelineInspector.Core.Model.EventNode> Nodes)>
+static EventPipelineInspector.Core.Sources.Enrichment.ObservedOperations(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.ObservedExecution> executions) -> System.Collections.Generic.List<EventPipelineInspector.Core.Model.ObservedOperation>
+static EventPipelineInspector.Core.Sources.Enrichment.RunAsUserIds(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode> nodes) -> System.Collections.Generic.List<System.Guid>
+static EventPipelineInspector.Core.Sources.InformationalNodes.CalculatedColumns(string entity, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.ColumnInfo> cols, string message) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.InformationalNodes.DuplicateRules(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.DuplicateRuleRecord> rules, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.DuplicateRuleConditionRecord> conditions, EventPipelineInspector.Core.Model.PipelineQuery query) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.InformationalNodes.FormScripts(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.SystemFormRecord> forms, EventPipelineInspector.Core.Model.PipelineQuery query) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.InformationalNodes.RoutingRules(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.RoutingRuleRecord> rules, EventPipelineInspector.Core.Model.PipelineQuery query) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.InformationalNodes.Slas(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.SlaRecord> slas, System.Collections.Generic.IReadOnlyDictionary<int, string> objectTypeCodes, EventPipelineInspector.Core.Model.PipelineQuery query) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.PluginStepNodes.Build(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.PluginStepRecord> steps, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.PluginTypeRecord> types, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.PluginAssemblyRecord> assemblies, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.ServiceEndpointRecord> endpoints, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.PluginPackageRecord> packages, System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.StepImageRecord> images, EventPipelineInspector.Core.Model.PipelineQuery query) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.WorkflowNodes.ApplyFlatWrites(EventPipelineInspector.Core.Model.EventNode node) -> void
+static EventPipelineInspector.Core.Sources.WorkflowNodes.Build(System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Sources.WorkflowRecord> workflows, EventPipelineInspector.Core.Model.PipelineQuery query) -> System.Collections.Generic.IEnumerable<EventPipelineInspector.Core.Model.EventNode>
+static EventPipelineInspector.Core.Sources.WorkflowNodes.RunAsLabel(int runas) -> string
+static readonly EventPipelineInspector.Core.Engine.EnvironmentSnapshot.TableMessages -> System.Collections.Generic.HashSet<string>
+static readonly EventPipelineInspector.Core.Engine.PipelineOrderer.LaneOrder -> EventPipelineInspector.Core.Model.Lane[]

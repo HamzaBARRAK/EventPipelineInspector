@@ -8,29 +8,15 @@ using WorkflowParser = Xrm.Workflow.Core.Parsing.WorkflowXamlParser;
 namespace EventPipelineInspector.Core.Parsing
 {
     /// <summary>
-    /// Columns read and written by a classic workflow, read with Xrm.Workflow.Core: its step tree is turned into the
-    /// <see cref="XamlAnalysis"/> used by the pipeline (reads, write groups with the condition of their branch, child
-    /// workflows, custom activities). The conditions keep the shape of the XAML: the steps of a branch carry its condition
-    /// and the negation of every branch before it; steps inside a wait condition also carry an unknown "wait" condition.
+    /// Columns read and written by a classic workflow, a business rule or a calculated column definition, read with
+    /// Xrm.Workflow.Core: its step tree is turned into the <see cref="XamlAnalysis"/> used by the pipeline (reads, write
+    /// groups with the condition of their branch, child workflows, custom activities). The conditions keep the shape of the
+    /// XAML: the steps of a branch carry its condition and the negation of every branch before it; steps inside a wait
+    /// also carry an unknown "wait" condition, and so do the other branches of the wait.
     /// </summary>
-    public static class WorkflowXamlAnalyzer
+    internal static class WorkflowXamlAnalyzer
     {
-        public static XamlAnalysis Analyze(string xaml, string primaryEntity) => Read(xaml, primaryEntity).Analysis;
-
-        /// <summary>The analysis, with what each reader gave: used by the tests and the comparison tool.</summary>
-        internal static XamlReading Read(string xaml, string primaryEntity)
-        {
-            var reading = new XamlReading
-            {
-                Legacy = ProvisionalXamlReader.Parse(xaml, primaryEntity),
-                Library = FromLibrary(xaml, primaryEntity)
-            };
-            reading.Analysis = XamlReading.Merge(reading);
-            return reading;
-        }
-
-        /// <summary>Analysis computed from the steps read by Xrm.Workflow.Core only.</summary>
-        internal static XamlAnalysis FromLibrary(string xaml, string primaryEntity)
+        public static XamlAnalysis Analyze(string xaml, string primaryEntity)
         {
             var result = new XamlAnalysis();
             if (string.IsNullOrWhiteSpace(xaml)) return result;
@@ -41,7 +27,10 @@ namespace EventPipelineInspector.Core.Parsing
                 result.ParseFailed = true;
                 return result;
             }
-            new Walker(result, primaryEntity).Steps(parsed.Steps, new List<ConditionNode>(), 0);
+            var walker = new Walker(result, primaryEntity);
+            // Every column the definition reads, in document order, then those of the steps.
+            walker.Reads(parsed.FieldsRead);
+            walker.Steps(parsed.Steps, new List<ConditionNode>(), 0);
             return result;
         }
 
@@ -100,6 +89,21 @@ namespace EventPipelineInspector.Core.Parsing
                         }
                         if (wait.Until != null) Reads(wait.Until.Fields);
                         Steps(wait.Steps, own.Concat(outer).ToList(), waits + 1);
+
+                        // Other branches of the wait, as the branches of a condition: each one under the negation of the previous ones.
+                        var previous = own.ToList();
+                        foreach (var branch in wait.OtherBranches)
+                        {
+                            var branchOwn = new List<ConditionNode>();
+                            if (branch.Condition != null)
+                            {
+                                Reads(branch.Condition.Fields);
+                                branchOwn.Add(Condition(branch.Condition));
+                            }
+                            branchOwn.AddRange(previous.AsEnumerable().Reverse().Select(ConditionNode.Not));
+                            previous.AddRange(branchOwn.Take(branch.Condition != null ? 1 : 0));
+                            Steps(branch.Steps, branchOwn.Concat(outer).ToList(), waits + 1);
+                        }
                         return;
                     }
                 }
@@ -118,6 +122,13 @@ namespace EventPipelineInspector.Core.Parsing
                         break;
                     case AssignStep assign:
                         result.WriteGroups.Add(new WriteGroup { Entity = (assign.Record.Entity ?? primary).ToLowerInvariant(), Operation = "Assign", Columns = { "ownerid" }, Condition = Of(outer, waits) });
+                        break;
+                    // Business rules and calculated columns: columns set on the primary record (other tables are not saved by the rule).
+                    case SetFieldValueStep set:
+                        SetOnPrimary(set.Record, set.Assignments, outer, waits);
+                        break;
+                    case ImplicitUpdateStep implicitUpdate:
+                        SetOnPrimary(implicitUpdate.Record, implicitUpdate.Assignments, outer, waits);
                         break;
                     case ChildWorkflowStep child when child.WorkflowId.HasValue:
                         result.ChildWorkflowCalls.Add((child.WorkflowId.Value, (child.Entity ?? primary)?.ToLowerInvariant(), Of(outer, waits)));
@@ -145,11 +156,20 @@ namespace EventPipelineInspector.Core.Parsing
                 });
             }
 
+            private void SetOnPrimary(RecordReference record, IEnumerable<FieldAssignment> assignments, List<ConditionNode> outer, int waits)
+            {
+                if (record.Kind != RecordKind.Primary || (record.Entity != null && !string.Equals(record.Entity, primary, StringComparison.OrdinalIgnoreCase))) return;
+                var columns = assignments.Select(a => a.Attribute.ToLowerInvariant()).Distinct().ToList();
+                if (columns.Count == 0) return;
+                result.BusinessRuleSets.UnionWith(columns);
+                result.WriteGroups.Add(new WriteGroup { Entity = primary?.ToLowerInvariant(), Columns = columns, Condition = Of(outer, waits) });
+            }
+
             private static ConditionNode Of(List<ConditionNode> outer, int waits)
                 => ConditionNode.And(outer.Concat(Enumerable.Range(0, waits).Select(_ => ConditionNode.Unknown("wait"))));
 
             /// <summary>Columns of the primary record read by conditions and values.</summary>
-            private void Reads(IEnumerable<FieldValue> fields)
+            public void Reads(IEnumerable<FieldValue> fields)
             {
                 foreach (var field in fields)
                     if (IsPrimary(field)) result.Reads.Add(field.Attribute.ToLowerInvariant());

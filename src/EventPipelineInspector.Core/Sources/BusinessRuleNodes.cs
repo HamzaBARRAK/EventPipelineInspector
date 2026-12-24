@@ -9,7 +9,7 @@ namespace EventPipelineInspector.Core.Sources
     /// <summary>
     /// Business rules. Entity-scope rules run on the server (Create and Update) and are displayed in the
     /// "server-side declarative logic" banner; form-scope rules only run in the form (client lane).
-    /// Their XAML is read by the PROVISIONAL former reader until Xrm.Workflow.Core reads business rules.
+    /// Their XAML is read with Xrm.Workflow.Core (columns set by "Set field value", with the condition of their branch).
     /// </summary>
     public static class BusinessRuleNodes
     {
@@ -42,7 +42,7 @@ namespace EventPipelineInspector.Core.Sources
                 var isEntityScope = ruleTriggers.Any(t => (t.Scope ?? -1) == ProcessTriggerScopeEntity)
                                     || (ruleTriggers.Count > 0 && ruleTriggers.All(t => t.Form == null) && ruleTriggers.Any(t => (t.Scope ?? -1) != ProcessTriggerScopeForm));
 
-                var analysis = ProvisionalXamlReader.Parse(rule.Xaml, entity);
+                var analysis = WorkflowXamlAnalyzer.Analyze(rule.Xaml, entity);
                 var template = new EventNode
                 {
                     Id = rule.Id,

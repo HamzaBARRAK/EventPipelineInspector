@@ -195,5 +195,36 @@ namespace EventPipelineInspector.Tests
             Assert.Equal("EventPipelineInspector/1", document.Format);
             Assert.Single(document.Snapshot.Nodes);
         }
+
+        [Fact]
+        public void Readme_audit_example_runs()
+        {
+            Core.Localization.L.Language = "en";
+            var snapshot = DemoEnvironment.Create();
+            var settings = new RuleSettings();
+            var graph = new EventGraphBuilder().BuildGraph(snapshot, "account", "Update", new PipelineQuery());
+            var alerts = new RuleEngine().Evaluate(graph, settings);
+            bool IsOurs(EventNode n) => !n.IsMicrosoft;
+            var lines = new List<string>();
+
+            // ---- README ----
+            EventGraphBuilder.ApplyOrigins(snapshot.Nodes, node => IsOurs(node) ? NodeOrigin.Customer : (NodeOrigin?)null);
+
+            string fingerprint = new RuleEngine().Fingerprint(settings);
+            string core = EventGraphBuilder.CoreVersion;
+
+            SweepResult sweep = AllColumnsSweep.Run(snapshot, new RuleEngine(), settings,
+                new SweepOptions { MaxWaves = 8, MaxDurationPerSimulation = TimeSpan.FromSeconds(5), MaxDuration = TimeSpan.FromMinutes(2) });
+            foreach (var entry in sweep.Entries.Where(e => e.Alerts.Count > 0))
+                lines.Add($"{entry.Entity} / {entry.Message}: {string.Join(", ", entry.LoopNodeKeys)}");
+
+            PipelineDocument part = PipelineDocument.FromSubgraph(graph, alerts[0].NodeKeys, alerts);
+            // ---- end of the README ----
+
+            Assert.StartsWith(core + "-", fingerprint);
+            Assert.True(sweep.Completed);
+            Assert.NotEmpty(lines);
+            Assert.Contains(alerts[0], part.Alerts);
+        }
     }
 }

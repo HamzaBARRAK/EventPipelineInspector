@@ -437,9 +437,9 @@ EventPipelineInspector.sln
 │  ├─ Sources/      plain Dataverse records and their conversion into EventNode (pure functions):
 │  │                plugin steps, classic workflows, business rules, cloud flows, Custom APIs,
 │  │                informational elements, form scripts, enrichment (statistics, solutions, users, layers)
-│  ├─ Parsing/      classic workflows through Xrm.Workflow.Core, provisional reader for business rules and
-│  │                calculated columns, flow clientdata, flow expressions, OData filters
-│  ├─ Engine/       EventGraphBuilder, EnvironmentSnapshot, PipelineOrderer, SimulationEngine,
+│  ├─ Parsing/      classic workflows, business rules and calculated columns through Xrm.Workflow.Core,
+│  │                flow clientdata, flow expressions, OData filters
+│  ├─ Engine/       EventGraphBuilder, EnvironmentSnapshot, PipelineOrderer, SimulationEngine, AllColumnsSweep,
 │  │                NavigationSummary, PluginWritesResolver (annotations), DemoEnvironment
 │  ├─ Rules/        RuleEngine and rules A01–A15
 │  ├─ Export/       Markdown, HTML, Mermaid, JSON, text, multi-table
@@ -448,6 +448,8 @@ EventPipelineInspector.sln
 │  └─ Localization/ English and French texts
 ├─ src/EventPipelineInspector.Dataverse/     net48: Dataverse queries (SDK), EnvironmentLoader, assembly scan,
 │                                            Plugin Trace Log
+├─ src/EventPipelineInspector.AssemblyScanner/ netstandard2.0, NuGet package HamzaBarrak.EventPipelineInspector.AssemblyScanner:
+│                                            reads plugin assemblies without loading them (System.Reflection.Metadata)
 ├─ src/EventPipelineInspector.Export.Excel/  netstandard2.0: Excel export (ClosedXML)
 ├─ src/EventPipelineInspector.XTB/           XrmToolBox plugin: timeline, details, tabs, dialogs
 ├─ tests/EventPipelineInspector.Tests/       xUnit: golden master, readers, parsing, engine, rules, export, contract
@@ -457,9 +459,9 @@ EventPipelineInspector.sln
 
 `EnvironmentLoader` (Dataverse project) reads the environment once: each reader runs its queries, turns the rows into plain records and lets the core convert them into `EventNode`. The result is an `EnvironmentSnapshot`. For each table and message, `EventGraphBuilder` selects the elements, including steps registered for all tables and implicit Assign / SetState steps, and `PipelineOrderer` sorts them into lanes. `RuleEngine` then evaluates the alerts on that graph, and `SimulationEngine` replays it wave after wave.
 
-Classic workflows are read with [Xrm.Workflow.Core](https://github.com/HamzaBARRAK/XrmWorkflowCore), the workflow library shared by the author's tools. Business rules and calculated column definitions are still read by an internal, provisional reader until the library reads them ([docs/xrmworkflowcore-gaps.md](docs/xrmworkflowcore-gaps.md)).
+Classic workflows are read with [Xrm.Workflow.Core](https://github.com/HamzaBARRAK/XrmWorkflowCore), the workflow library shared by the author's tools, and so are business rules and calculated column definitions: the tool has no XAML reader of its own ([docs/xrmworkflowcore-gaps.md](docs/xrmworkflowcore-gaps.md)).
 
-The plugin is shipped as one file. ILRepack merges the Core, Dataverse and Export.Excel libraries and Xrm.Workflow.Core into `EventPipelineInspector.dll` and makes them internal (`/internalize`), so they never clash with another version loaded by another tool. Third-party libraries (ClosedXML, OpenXml...) stay in `Plugins\EventPipelineInspector\`.
+The plugin is shipped as one file. ILRepack merges the Core, Dataverse, AssemblyScanner and Export.Excel libraries and Xrm.Workflow.Core into `EventPipelineInspector.dll` and makes them internal (`/internalize`), so they never clash with another version loaded by another tool. Third-party libraries (ClosedXML, OpenXml...) stay in `Plugins\EventPipelineInspector\`.
 
 ### Core package for other tools
 
@@ -468,10 +470,16 @@ The plugin is shipped as one file. ILRepack merges the Core, Dataverse and Expor
 - the model;
 - the conversion of Dataverse records;
 - the rules A01–A15;
-- the simulation by waves;
-- the comparison and the exports.
+- the simulation by waves, and the sweep of every table and message "the caller sends every column";
+- the comparison and the exports;
+- for audits: the fingerprint of the rules and settings, the origin of the nodes set by the caller (customer, Microsoft,
+  third party), the document of a part of a graph, and the version of the core.
 
 The caller reads Dataverse and passes plain records (`PluginStepRecord`, `WorkflowRecord`...): the package has no dependency on the Dataverse SDK, XrmToolBox or ClosedXML. Its public API is a contract: it only changes by additions. See [its README](src/EventPipelineInspector.Core/README.md) for an example and the guarantees: no global state, facts readable by a program on each alert, and the stable document format `EventPipelineInspector/1`. The changes are listed in the [CHANGELOG](CHANGELOG.md).
+
+The assembly scan, which guesses what a plugin writes from the literals of its code, is a separate package:
+`HamzaBarrak.EventPipelineInspector.AssemblyScanner` (.NET Standard 2.0, MIT, [README](src/EventPipelineInspector.AssemblyScanner/README.md)).
+The Dataverse queries stay in the tool and are not part of any package.
 
 ## Extending the tool
 

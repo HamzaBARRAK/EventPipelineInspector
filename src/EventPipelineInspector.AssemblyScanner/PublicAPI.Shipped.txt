@@ -1,0 +1,16 @@
+EventPipelineInspector.Scanning.AssemblyScanner
+EventPipelineInspector.Scanning.TypeScanResult
+EventPipelineInspector.Scanning.TypeScanResult.EarlyBoundWrites.get -> System.Collections.Generic.Dictionary<string, System.Collections.Generic.HashSet<string>>
+EventPipelineInspector.Scanning.TypeScanResult.Literals.get -> System.Collections.Generic.HashSet<string>
+EventPipelineInspector.Scanning.TypeScanResult.ServiceCalls.get -> System.Collections.Generic.HashSet<string>
+EventPipelineInspector.Scanning.TypeScanResult.TypeName.get -> string
+EventPipelineInspector.Scanning.TypeScanResult.TypeName.set -> void
+EventPipelineInspector.Scanning.TypeScanResult.TypeScanResult() -> void
+EventPipelineInspector.Scanning.TypeScanResult.UsesDepth.get -> bool
+EventPipelineInspector.Scanning.TypeScanResult.UsesDepth.set -> void
+EventPipelineInspector.Scanning.TypeScanResult.UsesPreImage.get -> bool
+EventPipelineInspector.Scanning.TypeScanResult.UsesPreImage.set -> void
+EventPipelineInspector.Scanning.TypeScanResult.WrittenColumns.get -> System.Collections.Generic.Dictionary<string, System.Collections.Generic.HashSet<string>>
+static EventPipelineInspector.Scanning.AssemblyScanner.ExtractFromPackage(byte[] nupkg) -> System.Collections.Generic.IEnumerable<(string Name, byte[] Content)>
+static EventPipelineInspector.Scanning.AssemblyScanner.LooksLikeColumn(string s) -> bool
+static EventPipelineInspector.Scanning.AssemblyScanner.Scan(byte[] assembly, System.Func<string, bool> isEntity = null, System.Func<string, string, bool> isColumn = null) -> System.Collections.Generic.Dictionary<string, EventPipelineInspector.Scanning.TypeScanResult>
